@@ -1,0 +1,21 @@
+Selected result: assembly of Block Jacobi correction backward errors
+
+Let n, B, and T be natural numbers, with a bijection from the original
+n coordinates to (block index, within-block coordinate) pairs. Let D_k
+and R_k be real T-by-T matrices, and let D and Rhat be their assembled
+block-diagonal matrices in the original coordinates. Let rhs and c be
+real n-vectors. A subscript k on a vector means its restriction to block k.
+
+Suppose for each k there is a matrix E_k satisfying
+    (D_k + E_k) c_k = rhs_k,
+    |E_k| <= a |R_k^T| |R_k| entrywise.
+Here a is a common real coefficient and the products are ordinary matrix
+products with entrywise absolute values. In the manuscript application, rhs
+is the converted residual and a is the Cholesky solve coefficient c2.
+
+Prove that there is a real n-by-n perturbation E with
+    (D + E) c = rhs,
+    |E| <= a |Rhat^T| |Rhat| entrywise.
+Preserve the layout and coefficient. The intended witness is the reindexed
+block-diagonal matrix with blocks E_k. The inner solve equations are premises
+of this sublemma.

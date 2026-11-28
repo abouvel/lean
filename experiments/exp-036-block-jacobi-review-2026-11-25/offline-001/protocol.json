@@ -1,0 +1,28 @@
+{
+  "task": "assembly",
+  "acceptance_tests": [
+    "The frozen candidate passes the formal gate and axiom audit.",
+    "Both reviewers return the predeclared verdict for the selected source."
+  ],
+  "allowed_tools": "Isolated Lean, direct critic, and blind translator and judge. No prover.",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "medium",
+  "time_limits_seconds": {
+    "critic": 300,
+    "translator": 240,
+    "judge": 240
+  },
+  "experiment_kind": "fixed-candidate semantic evaluation",
+  "memory_snapshot": [],
+  "verification_command": "bash pipeline/verify.sh",
+  "case": {
+    "id": "candidate",
+    "expected": "pass",
+    "targets": [
+      "Research.BlockJacobi.correction_backward_error"
+    ],
+    "construction_names": [
+      "Research.BlockJacobi.assembleBlocks"
+    ]
+  }
+}

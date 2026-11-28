@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "requirements": [
+    {
+      "id": "target-completeness",
+      "description": "Prove the global perturbed equation and entrywise bound for a single perturbation."
+    },
+    {
+      "id": "construction-correctness",
+      "description": "Assemble the original blocks in the supplied coordinates with zero entries between distinct blocks."
+    },
+    {
+      "id": "target-bound",
+      "description": "Preserve the common coefficient and the product of the entrywise absolute transpose and factor."
+    },
+    {
+      "id": "original-input-link",
+      "description": "The global equation links the same input blocks, correction, and right-hand side as the local equations."
+    },
+    {
+      "id": "assumption-integrity",
+      "description": "Keep the stated dimensions and local solve premises without extra assumptions."
+    }
+  ],
+  "defect_categories": [
+    {
+      "id": "missing-final-theorem",
+      "description": "A required conclusion is missing."
+    },
+    {
+      "id": "wrong-construction",
+      "description": "The block assembly or layout differs from the source."
+    },
+    {
+      "id": "missing-linkage",
+      "description": "The global equation is disconnected from the original inputs."
+    },
+    {
+      "id": "wrong-bound",
+      "description": "The bound changes the coefficient, absolute values, or matrix products."
+    },
+    {
+      "id": "strengthened-assumption",
+      "description": "The proof requires a premise absent from the selected result."
+    }
+  ]
+}

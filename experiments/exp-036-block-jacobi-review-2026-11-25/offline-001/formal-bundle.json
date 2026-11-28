@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "candidate_hash": "9eee62239d84095ce70ac30771cd8328092eb731c931ed87ec7de0d3b0606001",
+  "targets": [
+    "Research.BlockJacobi.correction_backward_error"
+  ],
+  "construction_names": [
+    "Research.BlockJacobi.assembleBlocks"
+  ],
+  "declarations": [
+    {
+      "body": "fun n => Matrix.{0, 0, 0} (Fin n) (Fin n) Real",
+      "dependencies": [
+        "Nat",
+        "Nat",
+        "Matrix",
+        "Fin",
+        "Real"
+      ],
+      "kind": "definition",
+      "module": "Research.Submission",
+      "name": "Research.BlockJacobi.Mat",
+      "type": "Nat \u2192 Type"
+    },
+    {
+      "body": "fun n => Fin n \u2192 Real",
+      "dependencies": [
+        "Nat",
+        "Nat",
+        "Fin",
+        "Real"
+      ],
+      "kind": "definition",
+      "module": "Research.Submission",
+      "name": "Research.BlockJacobi.Vec",
+      "type": "Nat \u2192 Type"
+    },
+    {
+      "body": "fun {n B T} layout blocks =>\n  have index := Equiv.trans.{1, 1, 1} layout (Equiv.prodComm.{0, 0} (Fin B) (Fin T));\n  Matrix.submatrix.{0, 0, 0, 0, 0} (Matrix.blockDiagonal.{0, 0, 0, 0} blocks) \u21d1index \u21d1index",
+      "dependencies": [
+        "Nat",
+        "Equiv",
+        "Fin",
+        "Prod",
+        "Research.BlockJacobi.Mat",
+        "Nat",
+        "Equiv",
+        "Fin",
+        "Prod",
+        "Research.BlockJacobi.Mat",
+        "Equiv.trans",
+        "Equiv.prodComm",
+        "Matrix.submatrix",
+        "Real",
+        "Matrix.blockDiagonal",
+        "instDecidableEqFin",
+        "Real.instZero",
+        "DFunLike.coe",
+        "EquivLike.toFunLike",
+        "Equiv.instEquivLike"
+      ],
+      "kind": "definition",
+      "module": "Research.Submission",
+      "name": "Research.BlockJacobi.assembleBlocks",
+      "type": "{n B T : Nat} \u2192\n  Equiv.{1, 1} (Fin n) (Prod.{0, 0} (Fin B) (Fin T)) \u2192 (Fin B \u2192 Research.BlockJacobi.Mat T) \u2192 Research.BlockJacobi.Mat n"
+    },
+    {
+      "body": "",
+      "dependencies": [
+        "Nat",
+        "Equiv",
+        "Fin",
+        "Prod",
+        "Research.BlockJacobi.Mat",
+        "Research.BlockJacobi.Vec",
+        "Real",
+        "Exists",
+        "And",
+        "Eq",
+        "Matrix.mulVec",
+        "NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring",
+        "NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing",
+        "NonUnitalCommRing.toNonUnitalNonAssocCommRing",
+        "NonUnitalNormedCommRing.toNonUnitalCommRing",
+        "NormedCommRing.toNonUnitalNormedCommRing",
+        "Real.normedCommRing",
+        "Fin.fintype",
+        "HAdd.hAdd",
+        "instHAdd",
+        "Matrix.add",
+        "Real.instAdd",
+        "DFunLike.coe",
+        "EquivLike.toFunLike",
+        "Equiv.instEquivLike",
+        "Equiv.symm",
+        "Prod.mk",
+        "LE.le",
+        "Real.instLE",
+        "abs",
+        "Real.lattice",
+        "Real.instAddGroup",
+        "HMul.hMul",
+        "instHMul",
+        "Real.instMul",
+        "Matrix",
+        "Matrix.instHMulOfFintypeOfMulOfAddCommMonoid",
+        "Real.instAddCommMonoid",
+        "Matrix.map",
+        "Matrix.transpose",
+        "Research.BlockJacobi.assembleBlocks"
+      ],
+      "kind": "theorem",
+      "module": "Research.Submission",
+      "name": "Research.BlockJacobi.correction_backward_error",
+      "type": "\u2200 {n B T : Nat} (layout : Equiv.{1, 1} (Fin n) (Prod.{0, 0} (Fin B) (Fin T)))\n  (blocks R : Fin B \u2192 Research.BlockJacobi.Mat T) (rhs correction : Research.BlockJacobi.Vec n) (coeff : Real),\n  (\u2200 (k : Fin B),\n      \u2203 \u0394,\n        And\n          (Eq.{1}\n            (Matrix.mulVec.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (blocks k) \u0394) fun j =>\n              correction ((Equiv.symm.{1, 1} layout) (Prod.mk.{0, 0} k j)))\n            fun j => rhs ((Equiv.symm.{1, 1} layout) (Prod.mk.{0, 0} k j)))\n          (\u2200 (i j : Fin T),\n            LE.le.{0} (abs.{0} (\u0394 i j))\n              (HMul.hMul.{0, 0, 0} coeff\n                (HMul.hMul.{0, 0, 0} (Matrix.map.{0, 0, 0, 0} (Matrix.transpose.{0, 0, 0} (R k)) abs.{0})\n                  (Matrix.map.{0, 0, 0, 0} (R k) abs.{0}) i j)))) \u2192\n    have D := Research.BlockJacobi.assembleBlocks layout blocks;\n    have Rhat := Research.BlockJacobi.assembleBlocks layout R;\n    \u2203 \u0394,\n      And (Eq.{1} (Matrix.mulVec.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} D \u0394) correction) rhs)\n        (\u2200 (i j : Fin n),\n          LE.le.{0} (abs.{0} (\u0394 i j))\n            (HMul.hMul.{0, 0, 0} coeff\n              (HMul.hMul.{0, 0, 0} (Matrix.map.{0, 0, 0, 0} (Matrix.transpose.{0, 0, 0} Rhat) abs.{0})\n                (Matrix.map.{0, 0, 0, 0} Rhat abs.{0}) i j)))"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.28.0",
+    "manifest_sha256": "504c0a3c7e4f543bd5786d646e64d3549e5e8e8a226f0edca597bc684d5b5939"
+  }
+}
