@@ -73,7 +73,8 @@ def execute(engine, condition, *, gate=None):
             builder = build(engine, condition)
     with gate("verification"):
         verification = verify(engine, condition)
-        if revised and verification["formal_gate_passed"]:
+    if revised and verification["formal_gate_passed"]:
+        with gate("formal_audit"):
             from formal_context import extract, protected_declarations
             context, audit = extract(engine, condition, "final", evaluation=True)
             before = read(engine.directory / condition / "formal-audit/formalizer/context.json")
@@ -96,10 +97,12 @@ def execute(engine, condition, *, gate=None):
     if revised:
         from formal_context import translation_bundle, source_hashes
         from roundtrip import evaluate, route
-        bundle = translation_bundle(context, builder["statement"])
+        with gate("translation_bundle"):
+            bundle = translation_bundle(context, builder["statement"])
         rt, evaluator_metrics = evaluate(engine, condition, bundle)
-        if source_hashes(engine.directory / condition / "evaluation-workspace") != context["sources"]:
-            raise RuntimeError("Candidate changed after semantic evaluation")
+        with gate("review_integrity"):
+            if source_hashes(engine.directory / condition / "evaluation-workspace") != context["sources"]:
+                raise RuntimeError("Candidate changed after semantic evaluation")
         status, decision = route(report, rt)
         result.update(critic=metrics, report=decision, status=status,
             direct_report=report, roundtrip=rt, roles={**builder["roles"], **evaluator_metrics})

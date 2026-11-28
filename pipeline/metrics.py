@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+from diagnostics import job_diagnostic
 
 TOKEN_FIELDS = ("input_tokens", "cached_input_tokens", "output_tokens", "reasoning_output_tokens")
 VERDICTS = {"pass", "fail", "uncertain"}
@@ -85,6 +86,7 @@ def summarize_job(result, job_root, elapsed="unknown"):
         "task_id": record.get("task_id", "unknown"),
         "condition": result["condition"],
         "outcome": result["outcome"],
+        "diagnostic": job_diagnostic(result, job_root),
         "automated_success": result["success"],
         "lean_verification": "pass" if formal is True else "fail" if formal is False else "not_run",
         "direct_critic": verdict(direct),

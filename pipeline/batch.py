@@ -15,6 +15,7 @@ import sys
 import time
 
 from artifacts import validate as validate_artifact
+from diagnostics import describe, error_summary, failure, job_diagnostic
 from metrics import summarize_job
 from resources import atomic_json
 from run import ROOT, PIPELINE, contained, digest, initialize, load_config, validate_name
@@ -208,9 +209,11 @@ def validate_result(value, job):
 
 
 def infrastructure(job, error):
+    message = error_summary(error)
     return {"schema_version": 1, "job_id": job["job_id"], "pair_id": job["pair_id"],
             "condition": job["condition"], "success": False,
-            "outcome": "infrastructure_error", "error": str(error)}
+            "outcome": "infrastructure_error", "error": message,
+            "diagnostic": failure("coordinator", message, "worker.log")}
 
 
 def collect(directory, queue, plan):
@@ -327,7 +330,7 @@ async def coordinate(directory, command, *, cleanup=cleanup_containers):
                             await terminate(process)
                             raise RuntimeError("Whole-job timeout") from error
                     value = validate_result(read(root / "result.json"), job)
-                    if code != 0:
+                    if code != 0 and value["outcome"] != "infrastructure_error":
                         raise RuntimeError(f"Worker exited {code}; inspect worker.log")
                 except (OSError, ValueError, KeyError, RuntimeError) as error:
                     value = infrastructure(job, error)
@@ -418,7 +421,12 @@ def main(argv=None):
                     beat = read(heartbeat)
                     detail = f" stage={beat['stage']} heartbeat_age={time.time()-beat['unix']:.1f}s"
                 if row["result"]:
-                    detail = " outcome=" + json.loads(row["result"])["outcome"]
+                    value = json.loads(row["result"])
+                    detail = " outcome=" + value["outcome"]
+                    diagnostic = job_diagnostic(value, directory / job["directory"])
+                    detail += describe(diagnostic)
+                    if diagnostic:
+                        detail += " evidence=" + str(Path(job["directory"]) / diagnostic["evidence"])
                 print(f"{row['job_id']}: {row['state']}{detail}")
         finally:
             queue.close()

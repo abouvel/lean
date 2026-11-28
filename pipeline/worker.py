@@ -1,5 +1,6 @@
 """Run exactly one theorem/trial/condition in a private subprocess."""
 import argparse
+from contextlib import nullcontext
 import hashlib
 import json
 import os
@@ -10,6 +11,7 @@ import sys
 import run as runner
 
 from engine import Engine
+from diagnostics import StageTracker, error_summary, failure, REVISED, LEGACY
 from passes import run_condition
 from resources import Heartbeat, ResourcePool, atomic_json
 from run import checked_record, prerequisites
@@ -27,7 +29,7 @@ def decorate(engine, label, network):
     engine.decorate_child = lambda child: decorate(child, label, network)
 
 
-def run_job(batch, job, lean, packages, auth):
+def run_job(batch, job, lean, packages, auth, tracker):
     plan = json.loads((batch / "plan.json").read_text())
     # This worker executes from the archived implementation, while frozen input
     # paths in the legacy manifests remain relative to the original repository.
@@ -38,7 +40,8 @@ def run_job(batch, job, lean, packages, auth):
     config = json.loads((root / "experiment.json").read_text())
     mode = job["condition"]
     pool = ResourcePool(batch / "leases", json.loads((batch / "plan.json").read_text())["limits"])
-    prerequisites(config, lean, packages, auth, online=True)
+    with tracker.gate("prerequisites"):
+        prerequisites(config, lean, packages, auth, online=True)
     def guard():
         check_plan(batch)
         checked_record(root)
@@ -49,9 +52,9 @@ def run_job(batch, job, lean, packages, auth):
     with Heartbeat(root / "heartbeat.json", job["job_id"]) as heartbeat:
         engine.stage_gate = lambda stage: heartbeat.stage(pool, stage)
         try:
-            with engine.stage_gate("preflight"):
+            with tracker.gate("preflight"), engine.stage_gate("preflight"):
                 engine.preflight()
-            with engine.stage_gate("connectivity"):
+            with tracker.gate("connectivity"), engine.stage_gate("connectivity"):
                 engine.connectivity()
             record = run_condition(engine, mode)
             atomic_json(root / "result.json", {"schema_version": 1,
@@ -59,7 +62,8 @@ def run_job(batch, job, lean, packages, auth):
                 "condition": mode, "success": record["success"],
                 "outcome": record["outcome"], "record": record})
         finally:
-            engine.cleanup()
+            with tracker.gate("cleanup"):
+                engine.cleanup()
 
 
 def main():
@@ -78,15 +82,29 @@ def main():
         raise InterruptedError(f"Worker interrupted by signal {signum}")
 
     signal.signal(signal.SIGTERM, interrupted)
+    tracker = StageTracker(lambda stage: nullcontext())
     try:
-        run_job(batch, job, args.lean.resolve(), args.packages.resolve(), args.auth.resolve())
+        run_job(batch, job, args.lean.resolve(), args.packages.resolve(), args.auth.resolve(), tracker)
     except Exception as error:
         root = batch / job["directory"]
+        stage = tracker.failed or "worker"
+        message = error_summary(error)
+        evidence = {"preflight": "preflight.json", "connectivity": "connectivity/container.log",
+                    "cleanup": "network-proxy.log"}.get(stage, "worker.log")
+        try:
+            config = json.loads((root / "experiment.json").read_text())
+            order = REVISED if config.get("revision") else LEGACY
+        except (OSError, ValueError):
+            order = ()
+        skipped = order if stage in ("prerequisites", "preflight", "connectivity") else ()
+        if not (root / evidence).is_file():
+            evidence = "worker.log"
         atomic_json(root / "result.json", {"schema_version": 1,
             "job_id": job["job_id"], "pair_id": job["pair_id"],
             "condition": job["condition"], "success": False,
-            "outcome": "infrastructure_error", "error": str(error)})
-        print(str(error), file=sys.stderr)
+            "outcome": "infrastructure_error", "error": message,
+            "diagnostic": failure(stage, message, evidence, skipped=skipped)})
+        print(message, file=sys.stderr)
         return 1
     return 0
 

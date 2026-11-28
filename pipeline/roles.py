@@ -175,15 +175,15 @@ def produce(engine, condition):
     roles = {}
     with gate("planner"):
         output, roles["planner"] = launch(engine, condition, "planner", PLANNER)
-    plan = handoff(output, "planner")
+        plan = handoff(output, "planner")
     with gate("formalizer"):
         output, roles["formalizer"] = launch(engine, condition, "formalizer", FORMALIZER,
             payload={"plan.json": plan})
-    statement = handoff(output, "formalizer")
+        statement = handoff(output, "formalizer")
     with gate("formal_context"):
         before, audit = extract(engine, condition, "formalizer")
-    if audit["protected_source_failures"] or set(audit["unapproved_axioms"]) - {"sorryAx"}:
-        raise FormalizationFailure("Formalizer changed protected sources or introduced an unapproved axiom: " + json.dumps(audit))
+        if audit["protected_source_failures"] or set(audit["unapproved_axioms"]) - {"sorryAx"}:
+            raise FormalizationFailure("Formalizer changed protected sources or introduced an unapproved axiom: " + json.dumps(audit))
     with gate("prover"):
         output, roles["prover"] = launch(engine, condition, "prover", PROVER,
             payload={"plan.json": plan, "statement.json": statement})

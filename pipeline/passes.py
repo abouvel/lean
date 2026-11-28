@@ -6,11 +6,14 @@ from pathlib import Path
 import shutil
 import subprocess
 import time
+from contextlib import nullcontext
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
 from engine import Engine, CONFIG_FILES, ownership, save
 from artifacts import write
+from critic import completed_review
+from diagnostics import StageTracker, error_summary, pass_diagnostic
 from stages import execute, repair_feedback
 
 
@@ -101,12 +104,14 @@ def run_pair(engine, attempt=execute):
         started = time.monotonic()
         for number in range(1, engine.config["max_passes"] + 1):
             child = make_pass(engine, condition, number, previous, feedback)
+            tracker = StageTracker(getattr(child, "stage_gate", lambda stage: nullcontext()))
+            child.stage_gate = tracker.gate
             began = time.monotonic()
             try:
                 result = attempt(child, condition)
             except (RuntimeError, OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
                 # Preserve diagnostics locally, but don't manufacture proof feedback.
-                result = {"status": "infrastructure_error", "error": str(error)}
+                result = {"status": "infrastructure_error", "error": error_summary(error)}
                 for label, relative in (("builder", "output/metrics.json"), ("critic", "review/metrics.json"),
                                         ("verification", "evaluation/verification.json")):
                     try:
@@ -120,8 +125,18 @@ def run_pair(engine, attempt=execute):
                             result["roles"][role] = read(child.directory / condition / "roles" / role / "metrics.json")
                         except (OSError, ValueError):
                             pass
+                    if tracker.failed in ("translation_bundle", "translator", "judge", "review_integrity") and result.get("critic"):
+                        try:
+                            result["direct_report"] = completed_review(
+                                child.directory / condition / "review", result["critic"])
+                        except (OSError, ValueError, KeyError, RuntimeError):
+                            pass
             result.update(number=number, wall_time_seconds=time.monotonic() - began,
                           evidence=str(child.directory.relative_to(engine.directory)))
+            diagnostic = pass_diagnostic(result, engine.directory, condition,
+                                         bool(engine.config.get("revision")), tracker.failed)
+            if diagnostic:
+                result["diagnostic"] = diagnostic
             save(child.directory / "pass.json", result)
             passes.append(result)
             if result["status"] not in ("formal_failed", "critic_failed"):

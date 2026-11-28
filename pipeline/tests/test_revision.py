@@ -1,5 +1,6 @@
 """New acceptance boundaries: actual inputs, explicit handoffs, and fail-closed reports."""
 import copy
+from contextlib import nullcontext
 import json
 from pathlib import Path
 import sys
@@ -10,9 +11,10 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from engine import Engine, CONFIG_FILES
+from diagnostics import StageTracker
 from formal_context import parse_extraction, protected_declarations, translation_bundle, protected_sources
 from roles import launch, handoff, validate_settings
-from roundtrip import validate_translation, validate_judgment, route
+from roundtrip import evaluate, validate_translation, validate_judgment, route
 from stages import execute
 from formal_context import FormalizationFailure
 from agent import export_permissions
@@ -59,6 +61,18 @@ def judgment(verdict="pass"):
 
 
 class RevisionTests(unittest.TestCase):
+    def test_invalid_translation_is_attributed_to_translator_before_judge(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "translation.json").write_text("{")
+            tracker = StageTracker(lambda stage: nullcontext())
+            engine = SimpleNamespace(stage_gate=tracker.gate)
+            with patch("roundtrip.launch", return_value=(root, {})) as launch:
+                with self.assertRaises(ValueError):
+                    evaluate(engine, "stateless", bundle())
+            self.assertEqual(tracker.failed, "translator")
+            self.assertEqual(launch.call_count, 1)
+
     def test_final_formal_failure_preserves_invoked_role_accounting(self):
         engine = SimpleNamespace(config={"revision": settings()})
         invoked = {role: {"wall_time_seconds": 2} for role in ("planner", "formalizer", "prover")}

@@ -137,20 +137,20 @@ def evaluate(engine, condition, bundle):
     with gate("translator"):
         output, translator_metrics = launch(engine, condition, "translator", TRANSLATOR,
             payload={"formal-context.json": bundle})
-    translation = validate_translation(report(output, "translation.json"), bundle)
-    catalog_path = engine.directory / engine.config["evaluator"] / "requirements.json"
-    catalog = load_catalog(catalog_path)
-    contract = {"requirements": catalog, "construction_policy": engine.config["revision"].get("construction_policy", "As required by the original source")}
-    shape = {"overall_verdict": "pass|fail|uncertain", "phase": "final", "target_evidence": "string",
-        "requirements": [{"requirement_id": "catalog ID", "requirement": "string", "evidence": "string",
-            "verdict": "pass|fail|uncertain", "defect_categories": [], "correction": "empty string for pass, actionable string for fail"}],
-        "assumptions_added": [], "missing_obligations": [], "limitations": []}
+        translation = validate_translation(report(output, "translation.json"), bundle)
     with gate("judge"):
+        catalog_path = engine.directory / engine.config["evaluator"] / "requirements.json"
+        catalog = load_catalog(catalog_path)
+        contract = {"requirements": catalog, "construction_policy": engine.config["revision"].get("construction_policy", "As required by the original source")}
+        shape = {"overall_verdict": "pass|fail|uncertain", "phase": "final", "target_evidence": "string",
+            "requirements": [{"requirement_id": "catalog ID", "requirement": "string", "evidence": "string",
+                "verdict": "pass|fail|uncertain", "defect_categories": [], "correction": "empty string for pass, actionable string for fail"}],
+            "assumptions_added": [], "missing_obligations": [], "limitations": []}
         output, judge_metrics = launch(engine, condition, "judge", JUDGE,
             payload={"translation.json": translation, "contract.json": contract, "report-contract.json": shape},
             files={"source.txt": engine.directory / engine.config["inputs"] / "source.txt"})
-    value = validate_judgment(output, bundle, translation, catalog)
-    save(engine.directory / condition / "roundtrip-summary.json", value)
+        value = validate_judgment(output, bundle, translation, catalog)
+        save(engine.directory / condition / "roundtrip-summary.json", value)
     return value, {"translator": translator_metrics, "judge": judge_metrics}
 
 

@@ -61,6 +61,13 @@ same queue. Interrupted worker processes and containers are cleaned using the
 exact job identity; no experiment files are removed.
 
 Collected result bundles and candidate lessons are indexed in SQLite FTS5.
+
+`status` reports the failing stage, reason, Lean source location when available,
+evidence path, and skipped stages. For example, a successful Lean build followed
+by an unfinished proof is reported as `verification/placeholder_scan`, before
+either semantic reviewer runs. New runs save these details as `diagnostic` in
+the failed `pass.json` and job scorecard. When an archived run has the relevant
+verification log, `status` can display the same details without rerunning it.
 `search` returns matching job IDs and snippets for a human or a later planning
 agent. Search results are never automatically exposed to running proof jobs.
 

@@ -89,6 +89,32 @@ class PassTests(unittest.TestCase):
                 self.assertEqual(record["outcome"], "infrastructure_error")
                 self.assertEqual(len(record["passes"]), 1)
 
+    def test_placeholder_failure_records_exact_location_and_skipped_reviewers(self):
+        with TemporaryDirectory() as folder:
+            parent = self.fixture(Path(folder))
+            parent.config.update(max_passes=1, revision={"seconds": {}})
+
+            def attempt(child, condition):
+                result = self.attempt(child, condition, "formal_failed")
+                save(child.directory / condition / "evaluation/verification.log",
+                     "Build completed successfully (8028 jobs).\n"
+                     "Research/Submission.lean:923:    sorry\n"
+                     "Verification failed: unresolved proof placeholder found.\n")
+                return result
+
+            comparison = run_pair(parent, attempt)
+            for condition, record in comparison["conditions"].items():
+                item = record["passes"][0]
+                diag = item["diagnostic"]
+                self.assertEqual(diag["stage"], "verification")
+                self.assertEqual(diag["code"], "placeholder_scan")
+                self.assertEqual(diag["location"], "Research/Submission.lean:923")
+                self.assertEqual(diag["skipped_stages"],
+                                 ["formal_audit", "direct_critic", "translation_bundle", "translator", "judge"])
+                self.assertTrue((parent.directory / diag["evidence"]).is_file())
+                saved = json.loads((parent.directory / item["evidence"] / "pass.json").read_text())
+                self.assertEqual(saved["diagnostic"], diag)
+
     def test_pass_inputs_cannot_change_after_freezing(self):
         with TemporaryDirectory() as folder:
             parent = self.fixture(Path(folder))

@@ -12,6 +12,7 @@ import time
 
 from engine import CONFIG_FILES, Engine, ownership, save
 from critic import require_pass, review
+from diagnostics import describe, pass_diagnostic
 
 ROOT = Path(__file__).resolve().parents[1]
 PIPELINE = Path(__file__).resolve().parent
@@ -226,7 +227,9 @@ def main(argv=None):
                       f"formal_gates={verified}/{verification_calls}, critic={verdict}, "
                       f"passes={len(passes)}, "
                       f"builder_seconds={metrics.get('builder_seconds', 'unknown')}, "
-                      f"critic_seconds={critic_seconds}")
+                      f"critic_seconds={critic_seconds}" +
+                      (describe(passes[-1].get("diagnostic") or pass_diagnostic(
+                          passes[-1], source, condition, bool(config.get("revision")))) if passes else ""))
                 continue
             actor, verifier, critic = (item.get(key) for key in ("actor", "verification", "critic"))
             elapsed = actor.get("wall_time_seconds", "unknown") if isinstance(actor, dict) else "unknown"
@@ -261,7 +264,8 @@ def main(argv=None):
             from passes import run_pair
             result = run_pair(engine)
             for condition, item in result["conditions"].items():
-                print(f"{condition}: {item['outcome']}, {item['metrics']['passes_used']} passes")
+                print(f"{condition}: {item['outcome']}, {item['metrics']['passes_used']} passes"
+                      + describe(item["passes"][-1].get("diagnostic")))
             if any(item["outcome"] == "infrastructure_error" for item in result["conditions"].values()):
                 raise RuntimeError("Infrastructure failure recorded; do not interpret it as a memory effect")
             return
