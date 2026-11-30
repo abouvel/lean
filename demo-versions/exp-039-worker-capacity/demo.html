@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Will every job get a slot?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f8f4;color:#203332;font:16px/1.5 "Source Sans 3","Segoe UI",sans-serif}main,header{max-width:880px;margin:auto;padding:0 5%}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #c9d2c9;min-height:54px;font-weight:650;font-size:.9rem}a{color:#155b52;text-underline-offset:3px}h1{font:normal clamp(40px,7vw,68px)/1.02 Georgia,serif;letter-spacing:-.055em;margin:28px 0 12px}h2{font-size:1.14rem;margin:0}p{margin:8px 0}.lead{max-width:62ch;font-size:1.08rem}.board{background:white;border:1px solid #c7d0c6;border-radius:10px;margin:22px 0 16px;overflow:hidden}.top,.controls,.visual,.receipt{padding:15px 22px}.top{background:#e6ede3}.controls{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:8px}button{font:600 .94rem/1.3 "Segoe UI",sans-serif;padding:8px 13px;border-radius:4px;border:1px solid #acb8b2;color:#233b37;background:white;cursor:pointer}button[aria-pressed=true]{color:white;background:#1a554d;border-color:#1a554d}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #377cca;outline-offset:3px}.formula{font: .9rem/1.4 Consolas,monospace;margin:0 22px;color:#41574d}.row{display:flex;gap:6px;align-items:center;margin:5px 0}.row strong{width:84px;font-size:.85rem}.slot{width:36px;height:32px;display:grid;place-items:center;border-radius:4px;font-weight:650;font-variant-numeric:tabular-nums;background:#cee4dc;color:#1d5146}.slot.empty{border:1px dashed #9ab2a8;background:white;color:#52665d}.pending .slot{background:#f2d1bd;color:#702d15}.receipt{border-top:1px solid #d7ddd5;background:#fcf2e9}.receipt.pass{background:#e3efe8}.receipt h2{font-size:1.25rem}.receipt p{margin:4px 0 0}.proof{border-top:2px solid #203332;margin-top:24px;padding-top:13px}.proof p{max-width:71ch}.proof details{border-bottom:1px solid #cad4ce;padding:10px 0}.proof summary{font-weight:650;cursor:pointer}pre{background:#edf1e9;padding:12px;font:13px/1.45 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}footer{margin:18px 0 30px;font-size:.9rem}.visual{padding-top:11px}.muted{font-size:.88rem;color:#465d55}@media(max-width:460px){.top,.controls,.visual,.receipt{padding-left:13px;padding-right:13px}.formula{margin-left:13px}.slot{width:30px}.row strong{width:70px}header a{font-size:.8rem}}
+</style></head><body>
+<header><span>Formal verification demo</span><a href="#proof">Inspect the proof ↓</a></header>
+<main><h1>Will every job get a slot?</h1><p class="lead">You have <strong>10 jobs</strong>. Each worker can handle <strong>4 jobs</strong> in one batch. A scheduler has to decide how many workers to reserve.</p>
+<section class="board" aria-label="Compare scheduling rules"><div class="top"><h2>The requirement</h2><p>Give every job a slot. Use the fewest workers that can fit them all.</p></div>
+<div class="controls" role="group" aria-label="Scheduling rule"><button id="down" aria-pressed="true">Round down</button><button id="up" aria-pressed="false">Try rounding up</button></div>
+<p class="formula" id="formula"></p><div id="workers" class="visual" aria-label="Job assignments"></div>
+<div id="receipt" class="receipt" aria-live="polite"><h2 id="verdict"></h2><p id="reason"></p></div></section>
+<section id="proof" class="proof"><h2>What did the pipeline do?</h2><p>We wrote the requirement and both scheduling rules in Lean. The pipeline built the proofs, checked for unfinished steps, and recorded the axioms used. Lean checked each rule against the same requirement.</p>
+<details><summary>How can one proof cover every batch size?</summary><p>Take any number of jobs and any positive number of slots per worker. Rounding up gives enough slots, including when the last worker is partly empty. Any smaller worker count has too few slots. That is exactly what the checked theorem says. With zero jobs it reserves zero workers.</p></details>
+<details><summary>Read the requirement, both rules and their proofs</summary><pre>import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Tactic.NormNum
+
+namespace Research.WorkerCapacity
+
+/-- All jobs have the same size. Each worker offers exactly capacity slots. -/
+def MeetsSpec (workers : ℕ → ℕ → ℕ) : Prop :=
+  ∀ jobs capacity, 0 &lt; capacity →
+    jobs ≤ capacity * workers jobs capacity ∧
+    ∀ n, jobs ≤ capacity * n → workers jobs capacity ≤ n
+
+def roundDown (jobs capacity : ℕ) : ℕ := jobs / capacity
+
+def roundUp (jobs capacity : ℕ) : ℕ := (jobs + capacity - 1) / capacity
+
+theorem roundDown_refuted : &#172; MeetsSpec roundDown := by
+  intro h
+  have enough := (h 10 4 (by decide)).1
+  norm_num [roundDown] at enough
+
+theorem roundUp_verified : MeetsSpec roundUp := by
+  intro jobs capacity positive
+  have fits (n : ℕ) : roundUp jobs capacity ≤ n ↔ jobs ≤ capacity * n :=
+    ceilDiv_le_iff_le_mul positive
+  exact ⟨(fits _).1 le_rfl, fun n h =&gt; (fits n).2 h⟩
+
+end Research.WorkerCapacity</pre></details>
+<details><summary>See the verification output and replay commands</summary><p>These are the recorded results for both rules. Switching between them displays the corresponding result.</p><pre>✔ [8037/8039] Built Research.Projects.WorkerCapacity (1.9s)
+✔ [8038/8039] Built Research (6.0s)
+Build completed successfully (8039 jobs).
+Verification passed: build succeeds with no proof placeholders or custom axioms.
+
+(2, 3)
+Research.WorkerCapacity.roundDown_refuted : &#172;MeetsSpec roundDown
+Research.WorkerCapacity.roundUp_verified : MeetsSpec roundUp
+&#39;Research.WorkerCapacity.roundDown_refuted&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#39;Research.WorkerCapacity.roundUp_verified&#39; depends on axioms: [propext, Classical.choice, Quot.sound]</pre><p>From the repository root</p><pre>bash pipeline/verify.sh
+lake env lean experiments/exp-039-worker-capacity/Audit.lean</pre></details></section>
+<footer><a href="../exp-038-four-site-flow/demo.html">Explore the Riemann optimization case study →</a></footer>
+</main><script>
+const element=id=>document.getElementById(id);
+function row(label, slots, pending){
+  const line=document.createElement('div');line.className=pending?'row pending':'row';
+  const title=document.createElement('strong');title.textContent=label;line.append(title);
+  for(const n of slots){
+    const slot=document.createElement('span');slot.className=n===null?'slot empty':'slot';
+    slot.textContent=n===null?'–':String(n);slot.setAttribute('aria-label',n===null?'Empty slot':'Job '+n);
+    line.append(slot);
+  }return line;
+}
+function showRule(up){
+  const count=up?Math.ceil(10/4):Math.floor(10/4);
+  element('down').setAttribute('aria-pressed',String(!up));element('up').setAttribute('aria-pressed',String(up));
+  element('formula').textContent='10 ÷ 4 = 2.5 → reserve '+count+' workers';
+  const panel=element('workers');panel.replaceChildren();
+  for(let w=0;w<count;w++)panel.append(row('Worker '+(w+1),Array.from({length:4},(_,j)=>4*w+j+1<=10?4*w+j+1:null),false));
+  if(count*4<10)panel.append(row('No slot',[9,10],true));
+  element('receipt').classList.toggle('pass',up);
+  element('verdict').textContent=up?'Proved for every batch size':'Refuted by a counterexample';
+  element('reason').textContent=up?'Three workers fit these ten jobs. Lean checked that rounding up always gives the smallest sufficient worker count for any number of jobs and any positive worker capacity.':'Two workers have only eight slots. Jobs 9 and 10 cannot run in this batch. Lean checked that this input disproves the rule.';
+}
+element('down').addEventListener('click',()=>showRule(false));
+element('up').addEventListener('click',()=>showRule(true));
+showRule(false);
+</script></body></html>

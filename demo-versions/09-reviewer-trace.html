@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Proof Counter · Can you spot the missing proof?</title><style>
+:root{--ink:#172b26;--paper:#f6f5ec;--acid:#d6fc72;--lime:#b9df68;--dim:#58655b;--line:#c2c8b8;--dark:#17362e;--error:#914326;--red:#ffe8d4;--mono:"IBM Plex Mono",Consolas,monospace}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.48 "Instrument Sans","Segoe UI",sans-serif}button,summary,a{touch-action:manipulation}button{font:inherit;cursor:pointer}a{color:inherit;text-underline-offset:3px}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #208c89;outline-offset:3px}main,.navinner{max-width:1160px;padding:0 clamp(16px,4vw,52px);margin:auto}.nav{border-bottom:1px solid var(--line)}.navinner{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:750;display:flex;gap:10px;align-items:center;font-size:1.04rem}.glyph{display:inline-block;width:25px;height:23px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 8px,transparent 8px 11px);transform:skew(-9deg)}.nav a{font-size:.9rem}.hero{display:grid;grid-template-columns:1.45fr .75fr;align-items:end;gap:30px;padding:30px 0 23px}h1,h2,h3,p{margin:0}h1{font:normal clamp(44px,5.3vw,75px)/.99 Georgia,serif;letter-spacing:-.06em}h1 em{color:#3b694b;font-weight:400}.hero p{max-width:37ch;margin-bottom:3px;color:#3f5147}.cases{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:12px}.cases>span{margin-right:4px}.small,.caps{font:600 .72rem/1.4 var(--mono);letter-spacing:.075em;text-transform:uppercase}.cases button{font:600 .82rem var(--mono);border:1px solid var(--line);min-width:40px;height:31px;border-radius:3px;color:var(--ink);background:transparent}.cases button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}.cases button.seen:after{content:'•';margin-left:3px}.progress{margin-left:auto;color:var(--dim);font-size:.85rem}.bench{display:grid;grid-template-columns:1fr 1.02fr;box-shadow:0 4px 10px #192e2112;border:1px solid #a4b09c;border-radius:9px;overflow:hidden}.scene{position:relative;isolation:isolate;background-color:#dce6ca;background-image:radial-gradient(#93a388 0.75px,transparent .85px);background-size:8px 8px;padding:15px clamp(14px,2.6vw,30px) 21px;display:flex;flex-direction:column;align-items:stretch}.sceneHead{display:flex;justify-content:space-between;align-items:center}.sceneHead span{background:#dce6ca;padding:2px 5px}.goods{display:flex;justify-content:center;gap:26px;align-items:flex-end;padding:11px 0 15px}.product{display:grid;justify-items:center;gap:4px}.product small{font:600 .7rem var(--mono);background:#dce6ca}.pack{position:relative;display:grid;place-content:center;border:1.5px solid var(--ink);font:800 .74rem var(--mono);box-shadow:3px 3px 0 #344a3322}.coffee{background:#975c45;color:#fff4e0;width:48px;height:49px;transform:rotate(-5deg);border-radius:2px 2px 5px 5px;border-top:5px double #462f27}.oats{width:40px;height:54px;border-radius:35%/8%;background:linear-gradient(to bottom,#354d43 8%,#f2df9d 9% 87%,#354d43 88%)}.soap{width:51px;height:32px;transform:rotate(4deg);border-radius:4px;background:#efa98e}.receipt{background:#fffdf4;margin:auto;width:min(91%,295px);padding:13px 22px 15px;position:relative;filter:drop-shadow(3px 6px 3px #45523724);color:#292b22;font: .82rem/1.45 var(--mono);transform:rotate(-1.4deg)}.receipt:after{content:"";position:absolute;top:100%;height:7px;left:0;right:0;background:linear-gradient(135deg,#fffdf4 25%,transparent 25%) -5px 0/10px 10px,linear-gradient(225deg,#fffdf4 25%,transparent 25%) -5px 0/10px 10px}.rcTitle{text-align:center;font-weight:750;letter-spacing:.15em}.rline{border-top:1px dashed #929487;margin:7px 0}.rrow{display:flex;justify-content:space-between;gap:8px}.grand{font-weight:bold}.bar{height:12px;width:85px;margin:9px auto 0;background:repeating-linear-gradient(90deg,#2d3327 0 2px,transparent 2px 3px,#2d3327 3px 4px,transparent 4px 7px)}.caseFile{background:#fffef7;padding:20px clamp(15px,2.4vw,31px);display:flex;flex-direction:column;gap:13px}.gate{color:#33583d;display:flex;justify-content:space-between;align-items:center;gap:8px}.pass{background:#e6f1d8;padding:3px 7px;border-radius:2px;white-space:nowrap}.request{font-size:.94rem}.claim{border-left:3px solid #95b871;padding-left:13px}.claim h2{font:normal clamp(22px,2.3vw,30px)/1.2 Georgia,serif;letter-spacing:-.035em;margin-top:3px}.buttons{display:flex;flex-wrap:wrap;gap:8px}.btn{border:1px solid var(--ink);border-radius:4px;background:transparent;color:var(--ink);padding:8px 14px;font-weight:650}.btn.primary{background:var(--ink);color:white}.btn:hover,.cases button:hover{outline:1px solid var(--ink)}.vote{margin-top:auto}.vote h3{font-size:.91rem;margin-bottom:6px}.decision{margin-top:12px;background:var(--dark);color:white;border-radius:6px;padding:18px 22px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}.decision .caps{color:var(--acid)}.decision h2{font:normal clamp(23px,2.6vw,32px)/1.16 Georgia,serif;margin:3px 0 6px}.decision p{max-width:75ch;color:#ebeee7}.decision button{background:var(--acid);color:var(--ink);border:0}.links{display:flex;gap:15px;align-items:center;flex-wrap:wrap;margin-top:9px}.links a{color:var(--acid);font-weight:600;font-size:.88rem}.evidence{margin:25px 0 20px;scroll-margin-top:12px}.evidence h2{font:normal 30px/1.2 Georgia,serif;letter-spacing:-.04em}.evidence>p{max-width:75ch;color:#44574a;margin:6px 0 12px}.evidence details{border-top:1px solid var(--line);padding:10px 0}.evidence summary{cursor:pointer;font-weight:650}.evidence details p{margin:7px 0}.evidence pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eaece1;padding:12px;font: .82rem/1.55 var(--mono);max-height:300px;overflow:auto}.path{font: .78rem var(--mono);color:var(--dim);overflow-wrap:anywhere}.results{width:100%;border-collapse:collapse}.results td,.results th{text-align:left;padding:4px 5px;border-bottom:1px solid var(--line);font-size:.9rem}.results th{font-weight:650}.end{color:var(--dim);font-size:.88rem}.end a{color:var(--ink)}[hidden]{display:none!important}@media(min-width:730px){.receipt{transition:transform .3s}.scene:hover .receipt{transform:rotate(0)}}@media(max-width:680px){.hero{grid-template-columns:1fr;gap:11px;padding:22px 0 15px}.hero p{max-width:55ch}.bench{grid-template-columns:1fr}.scene{padding:11px 12px 19px}.goods{padding:5px 0 8px}.caseFile{gap:10px;padding:15px}.receipt{padding:8px 16px 10px}.decision{grid-template-columns:1fr}.progress{margin-left:0}.navinner{min-height:47px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+
+.navlinks{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.trace{display:grid;grid-template-columns:minmax(180px,.8fr) minmax(0,2fr);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:16px}.trace-nav{background:#17352d;display:grid;padding:10px;gap:3px}.trace-nav button{border:0;border-left:3px solid #6c8979;background:transparent;color:#edf3e7;text-align:left;padding:8px 12px}.trace-nav button[aria-pressed=true]{border-color:#c8ed85;background:#315245}.trace-body{padding:16px 20px;background:#fffdf4;align-content:center}.trace-body h2{font:normal 1.45rem Georgia,serif;margin:0 0 6px}.trace-body p{margin:5px 0}.trace-body details{margin-top:8px}.trace-body summary{cursor:pointer;text-decoration:underline}.trace-body pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto;font-size:.8rem}.trace-btn{margin-top:8px}.checkout-label{margin:16px 0 8px;font-weight:650}@media(max-width:650px){.trace{grid-template-columns:1fr}.trace-nav{grid-template-columns:repeat(3,1fr)}.trace-nav button{font-size:.8rem;padding:6px}.trace-body{padding:13px}}
+.shipment-strip{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0 5px}.shipment-strip button{color:#edf4e5;background:#1b382e;border:1px solid #8da582;border-radius:4px;padding:5px 8px;font:600 .83rem var(--mono)}.shipment-strip button[aria-pressed=true]{background:#d8fb88;color:#162d21}.route-bill{font-size:.85rem;color:#ecf3df;min-height:2.8em}.run-screen details summary{font-size:.86rem;color:#d8fb88;cursor:pointer;text-decoration:underline;text-underline-offset:3px;margin-top:10px}.run-screen .screenhead{line-height:1.5}
+.run-replay{--canvas:#122c26;--glow:#d8fb88;--amber:#ffbf85;margin:20px 0 14px;border:1px solid #889f8f;border-radius:9px;overflow:hidden;background:#fffcf1}
+.run-rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#e9eddf;padding:12px 14px 10px;gap:3px}.run-rail button{position:relative;border:0;background:transparent;text-align:left;padding:8px 4px 4px;color:#46594f;font:600 .85rem/1.25 var(--mono)}
+.run-rail button:before{content:"";display:block;height:3px;background:#bdcbb9;margin-bottom:7px}.run-rail button.visited:before{background:#638167}.run-rail button[aria-current=step]{color:#122c26}.run-rail button[aria-current=step]:before{background:#205c40;box-shadow:0 0 0 1px #205c40}
+.run-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.run-screen{padding:clamp(16px,2.5vw,34px);color:#f6f6e9;background-color:var(--canvas);background-image:radial-gradient(#3e594a .7px,transparent .8px);background-size:12px 12px;display:grid;align-content:center;min-height:250px}
+.run-screen figure{margin:0}.run-screen figcaption{color:#d2e1ce;margin:14px 0 0;font-size:.86rem;line-height:1.43}.run-screen .screenhead{font:600 .73rem/1.5 var(--mono);text-transform:uppercase;letter-spacing:.07em;color:#c4d7bf;margin-bottom:15px}
+.rule-line{display:grid;grid-template-columns:68px 1fr auto;align-items:center;gap:9px;margin:9px 0;font:600 .78rem var(--mono)}.rule-line output{color:var(--glow);font:600 .93rem var(--mono)}.rule-dots{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.rule-dots i{height:20px;border-radius:3px;background:var(--glow)}.rule-dots i.gap{background:transparent;border:1px dashed #a7b3a7}
+.proof-sheet{padding:16px;border:1px solid #738b7d;border-left:4px solid var(--amber);background:#193930}.proof-sheet code{display:block;margin-bottom:10px;color:var(--amber);font-size:1.02rem}.proof-sheet span{display:block;color:#e1eadf;font-size:.9rem}
+.fork{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;text-align:center}.fork span{padding:9px 5px;background:#244439;border:1px solid #809c86;border-radius:4px;font-size:.86rem}.fork i{height:17px;border-bottom:1px solid #9bb08e}.fork i:nth-of-type(1){margin-left:50%;border-left:1px solid #9bb08e}.fork i:nth-of-type(2){margin-right:50%;margin-left:-12px;border-right:1px solid #9bb08e}.fork b{grid-column:1/-1;justify-self:center;margin-top:0;padding:5px 12px;background:var(--glow);border-radius:3px;color:var(--canvas);font-size:.9rem}
+.run-bars{display:grid;gap:10px}.run-bars div{display:grid;grid-template-columns:1fr auto;gap:5px 12px;font-size:.88rem}.run-bars strong{font:600 1rem var(--mono)}.run-bars i{grid-column:1/-1;height:13px;background:repeating-linear-gradient(90deg,var(--amber) 0 calc(6.25% - 2px),transparent calc(6.25% - 2px) 6.25%)}.run-bars .maximum{width:25%;background:repeating-linear-gradient(90deg,var(--glow) 0 calc(25% - 2px),transparent calc(25% - 2px) 25%)}
+.run-copy{padding:clamp(17px,2.5vw,32px);display:grid;align-content:center;gap:10px}.run-copy h3{font:normal clamp(25px,2.8vw,37px)/1.1 Georgia,serif;letter-spacing:-.04em}.run-copy p{font-size:.96rem;line-height:1.45}.run-source{font:.77rem/1.4 var(--mono);color:#46604e}.run-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding:10px 14px}.run-controls button:disabled{opacity:.4;cursor:default}.run-controls .playback{margin-left:auto}.run-replay [hidden]{display:none!important}
+@keyframes run-enter{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:no-preference){.run-screen figure:not([hidden]){animation:run-enter .35s ease-out}.run-bars i{transform-origin:left;animation:run-grow .55s ease-out}@keyframes run-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}}
+@media(max-width:650px){.run-layout{grid-template-columns:1fr}.run-screen{min-height:190px}.run-rail{padding:6px}.run-rail button{font-size:.72rem}.run-controls{padding:10px 8px}.run-controls .btn{font-size:.82rem;padding:6px 8px}.run-copy{gap:7px}}
+.rh-panel input[type=range]{width:100%;accent-color:var(--dark);cursor:pointer}.rh-panel output{font-variant-numeric:tabular-nums}.rh-checks{background:var(--dark);color:white;border-radius:6px}.rh-checks div>span{display:grid;gap:1px}.rh-checks small{font-weight:400;color:#d5e6d6;font-size:.82rem}
+.rh{margin:42px 0 48px;padding-top:22px;border-top:2px solid var(--ink);scroll-margin-top:10px}
+.rh h2.rh-title{font:normal clamp(34px,4.7vw,62px)/1.02 Georgia,serif;letter-spacing:-.055em;margin:6px 0 9px}
+.rh-lead{max-width:77ch;color:#354a3b}.rh .steps{display:flex;flex-wrap:wrap;gap:4px;margin:16px 0 8px}.rh .steps button{padding:7px 11px;border:1px solid #a4b39e;border-radius:4px;background:transparent;color:var(--ink);font-size:.88rem}.rh .steps button[aria-pressed=true]{background:var(--dark);color:white}
+.rh-lab{display:grid;grid-template-columns:minmax(0,1.23fr) minmax(0,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fffcf1}
+.rh-display{min-width:0;position:relative;background-color:#122d28;color:#f7f3e3;background-image:radial-gradient(#416153 .8px,transparent .85px);background-size:13px 13px;display:flex;flex-direction:column;padding:13px 16px 10px;justify-content:space-between}.rh-display header,.rh-display footer{display:flex;justify-content:space-between;align-items:center;gap:9px}.rh-display header{font:600 .72rem/1.35 var(--mono);letter-spacing:.07em;text-transform:uppercase}.rh-display footer{border-top:1px solid #456256;padding-top:7px;font-size:.83rem;min-height:33px;color:#d9e4d2}.rh-display footer button{font-size:.8rem;color:var(--acid);background:transparent;padding:2px 5px;border:1px solid #73877a;border-radius:3px}
+.rh-map{display:block;width:100%;max-height:295px;margin:auto}.rh-map .station{fill:#25453c;stroke:#a4bf95;stroke-width:1.5}.rh-map .station-name,.rh-map .amount{fill:#faf7e8;text-anchor:middle;font-family:var(--mono)}.rh-map .station-name{font-size:19px;font-weight:700}.rh-map .amount{font-size:17px}.rh-map .track{fill:none;stroke:#829e8e;stroke-width:2;stroke-dasharray:4 5}.rh-map .track.on{stroke:#d6fc72;stroke-width:3;stroke-dasharray:none}.rh-map .pulse{fill:#ffcf85;stroke:#1f3e34;stroke-width:2}.rh-map .screen-value{font:normal 49px Georgia,serif;fill:#d6fc72;text-anchor:middle}.rh-map .screen-unit{font:14px var(--mono);fill:#ecf1e3;text-anchor:middle}
+.rh-panel{padding:clamp(15px,2vw,27px);display:flex;flex-direction:column;gap:9px}.rh-panel h3{font:normal clamp(26px,2.5vw,37px)/1.08 Georgia,serif;letter-spacing:-.04em}.rh-panel p{line-height:1.45}.rh-panel .buttons{margin-top:auto;padding-top:8px}.rh-detail{color:#344d3c;border-left:3px solid #b5cb9a;padding-left:10px}.rh-checks{display:grid;gap:6px;padding:12px 6px}.rh-checks div{background:#1e4035;border:1px solid #6a866d;border-radius:4px;padding:7px 10px;display:flex;gap:12px;align-items:baseline}.rh-checks b{color:var(--acid);font:600 .8rem var(--mono)}.rh-checks span{font-weight:600}.rh-record{border-bottom:1px solid var(--line);padding:11px 0}.rh-record summary{cursor:pointer;font-weight:650}.rh-record p,.rh-record h3{margin:7px 0}.rh-record pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#e8eddf;padding:12px;font:.82rem/1.45 var(--mono);max-height:340px;overflow:auto}.rh-weights{width:100%;max-width:670px;border-collapse:collapse;text-align:left}.rh-weights th,.rh-weights td{padding:4px 7px;border-bottom:1px solid var(--line)}.rh-weights td{font-variant-numeric:tabular-nums}.rh-math{font-family:var(--mono);overflow-wrap:anywhere}.rh .rh-link{font-size:.9rem;font-weight:600;color:#28553e}
+@media(max-width:720px){.rh-lab{grid-template-columns:1fr}.rh-map{max-height:245px}.rh-panel .buttons{padding-top:3px}.rh .steps button{padding:7px 8px}.rh-display header{font-size:.66rem}.navlinks{gap:6px}.navlinks a{font-size:.78rem}}
+
+</style></head><body><header class="nav"><div class="navinner"><a class="brand" href="#pipeline" aria-label="Proof Counter pipeline demo"><i class="glyph" aria-hidden="true"></i>Proof Counter</a><nav class="navlinks" aria-label="Demo sections"><a href="#evidence">Benchmark evidence</a><a href="#riemann">Riemann case study ↓</a></nav></div></header>
+<main id="pipeline"><section class="hero"><h1>Five proofs compiled.<br><em>One fulfilled the request.</em></h1><p>I built a pipeline that checks a Lean submission twice. Lean checks its formal claims. A separate reviewer compares those claims with the original assignment. Follow any of the five recorded cases below.</p></section>
+<nav class="cases" aria-label="Choose submission"><span class="small">Submission</span><div class="buttons" id="nav"></div><span id="progress" class="progress">0 of 5 reviewed</span></nav>
+<section class="trace" aria-label="Replay the recorded verification pipeline"><nav class="trace-nav" aria-label="Trace stages"><button aria-pressed="true">1 · Assignment</button><button aria-pressed="false">2 · Lean build</button><button aria-pressed="false">3 · Reviewer</button></nav><div class="trace-body"><div aria-live="polite"><h2 id="trace-title"></h2><p id="trace-copy"></p></div><details id="trace-evidence"><summary id="trace-label"></summary><pre id="trace-record"></pre></details><button class="btn trace-btn" id="trace-next"></button></div></section>
+<p class="checkout-label">Make the same call using a checkout example</p>
+<section class="bench" aria-label="Review a submission"><div class="scene"><div class="sceneHead"><span class="caps">Checkout analogy</span><span class="caps">Scanned items</span></div>
+<div class="goods" aria-label="Scanned basket contains coffee, oats and soap"><div class="product"><div class="pack coffee">BEANS</div><small>Coffee · $8</small></div><div class="product"><div class="pack oats">OATS</div><small>Oats · $4</small></div><div class="product"><div class="pack soap">SOAP</div><small>Soap · $3</small></div></div>
+<div class="receipt"><div class="rcTitle" id="rtitle"></div><div class="rline"></div><div id="lines"></div><div class="rline"></div><div class="rrow grand"><span id="rtype"></span><span id="rtotal"></span></div><div class="bar" aria-hidden="true"></div></div>
+</div><div class="caseFile"><div class="gate"><span class="caps" id="caseNo"></span><span class="pass small">✓ Lean build passed</span></div>
+<p class="request"><strong>Your assignment</strong><br>Account for every scanned item exactly once and justify the total for any basket.</p><div class="claim"><span class="caps">What this submission establishes</span><h2 id="claim"></h2></div>
+<div class="vote"><h3 id="decisionLabel">Does that fulfill the assignment?</h3><div class="buttons"><button class="btn primary" id="accept">Ship it</button><button class="btn" id="reject">Send it back</button></div></div></div></section>
+<section id="decision" class="decision" aria-live="polite" hidden><div><span class="caps" id="comparison"></span><h2 id="heading"></h2><p id="explain"></p><div class="links"><a href="#evidence" id="inspect">See the real proof and review ↓</a><a href="#riemann">Try the Riemann case →</a></div></div><button class="btn" id="next">Next submission →</button></section>
+<section class="evidence" id="evidence"><h2>Inside the actual run</h2><p>The checkout is an illustration. The real assignment was to prove a rounding-error guarantee for a parallel sum, covering every original input, including repeated values. These are saved results from the repository.</p>
+<details id="real"><summary id="realLabel">Inspect this submission</summary><h3>Lean build</h3><pre id="build"></pre><h3>Submitted Lean source · excerpt</h3><pre id="source"></pre><p class="path" id="sourcePath"></p><h3>Direct reviewer’s finding</h3><pre id="finding"></pre><p class="path" id="findingPath"></p></details>
+<details id="roundtrip"><summary>How the blind second review worked</summary><p>A separate two-case control used the complete submission and the one missing the original-input link. A translator saw the formal declarations without the original assignment. A judge compared that translation to the assignment. Both submissions passed Lean. Only the complete one passed both reviews.</p><h3>Judge’s finding on the missing link</h3><pre id="blind"></pre><p class="path">exp-031 · case-02/roundtrip-summary.json</p></details>
+<details id="summary"><summary>Reveal all five benchmark outcomes</summary><table class="results"><thead><tr><th>Submission</th><th>Lean</th><th>Reviewer</th></tr></thead><tbody id="allResults"></tbody></table><p id="finish"></p><p>These five controlled cases had expected answers set in advance. They measure performance on this benchmark. An automated reviewer’s verdict is a judgment about the assignment; Lean’s kernel checks the formal proof.</p></details></section>
+
+<section id="riemann" class="rh" aria-labelledby="rh-title">
+<span class="caps">Riemann hypothesis case study · Four-site flow</span>
+<h2 class="rh-title" id="rh-title">Two formulas agree. Would you trust the shortcut?</h2>
+<p class="rh-lead">We took a four-site routing problem from a guide to the Riemann hypothesis and asked whether one limit could be removed. Step through the recorded Lean run to see what the pipeline checked.</p>
+<div class="run-replay" id="run-replay">
+<nav class="run-rail" aria-label="Verification stages"><button aria-current="step">Claim</button><button>First build</button><button>Repair</button><button>Verdict</button></nav>
+<div class="run-layout"><div class="run-screen">
+<figure><div class="screenhead">Equal budgets · 14 credits per depot</div>
+<div class="rule-line"><span>7 limits</span><span class="rule-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><output>4 units</output></div>
+<div class="rule-line"><span>6 limits</span><span class="rule-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="gap"></i></span><output>4 units</output></div>
+<figcaption>Each block is an upper limit on cargo. Both formulas take the lowest limit they keep.</figcaption></figure>
+<figure hidden><div class="screenhead">Lean · first compilation</div><div class="proof-sheet"><code>error: unsolved goals</code><span>Combined conditions still needed to be split.</span><span>A lookup in the list of limits was still unevaluated.</span></div><figcaption>Lean left the proof open. At this point the shortcut was still an unanswered question.</figcaption></figure>
+<figure hidden><div class="screenhead">Two things the proof must establish</div><div class="fork"><span>A routing reaches<br><strong>the formula’s answer</strong></span><span>Every routing stays<br><strong>at or below it</strong></span><i aria-hidden="true"></i><i aria-hidden="true"></i><b>Exact maximum</b></div><figcaption>Both statements hold for every nonnegative budget on these four sites at prime 13.</figcaption></figure>
+<figure hidden><div class="screenhead">Recorded counterexample · same four depots</div><div class="run-bars"><div><span>Shortcut estimate</span><strong>16 units</strong><i aria-hidden="true"></i></div><div><span>Proven maximum</span><strong>4 units</strong><i class="maximum" aria-hidden="true"></i></div></div><figcaption>The budgets are now uneven. The omitted limit is the one that matters for this input.</figcaption><details><summary>See the four shipments and their costs</summary><div class="shipment-strip" aria-label="One-unit shipments"><button>A → B</button><button>C → D</button><button>D → A</button><button>A → D</button></div><p class="route-bill" id="route-bill" role="status"></p></details></figure>
+</div><div class="run-copy" aria-live="polite" aria-atomic="true"><span class="run-source" id="run-label"></span><h3 id="run-heading"></h3><p id="run-explain"></p></div></div>
+<div class="run-controls"><button class="btn" id="run-back" disabled>Back</button><button class="btn primary" id="run-next">See the first build →</button><button class="btn playback" id="run-play">Play replay</button></div></div>
+<details class="rh-record" id="rh-example"><summary>Try the equal-budget example</summary>
+<h3 id="rh-budget-title">Can 56 credits deliver five units of cargo?</h3>
+<p class="rh-lead">Four depots share the budget equally. Each unit sent clockwise costs 13 credits to send and 1 to receive. That’s 14 credits per unit, the cheapest route in this network.</p>
+<div class="rh-lab">
+<div class="rh-display"><header><span>Four depots</span><span>Credits remaining</span></header>
+<svg class="rh-map" viewBox="0 0 420 220" role="img" aria-labelledby="rh-diagram-title rh-diagram-desc">
+<title id="rh-diagram-title">Four depots sharing the shipping budget</title><desc id="rh-diagram-desc">The four clockwise routes carry equal amounts of cargo.</desc>
+<defs><marker id="rh-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#d6fc72"/></marker></defs>
+<g id="rh-tracks"></g><g id="rh-nodes"></g>
+<text x="210" y="112" class="screen-value" id="rh-score">0</text><text x="210" y="136" class="screen-unit">units delivered</text></svg>
+<footer id="rh-caption">56 credits available · 0 spent</footer></div>
+<div class="rh-panel"><label for="rh-budget"><b>Total shipping budget</b> · <output id="rh-budget-value" for="rh-budget">56 credits</output></label>
+<input type="range" id="rh-budget" min="0" max="84" value="56" step="1">
+<p>Five units need at least <b>70 credits</b>. Cargo can be split across routes.</p>
+<p class="rh-detail" id="rh-detail" role="status"></p>
+<div class="buttons"><button class="btn primary" id="rh-run">Ship as much as possible</button><button class="btn" id="rh-five">Try 70 credits</button></div></div></div>
+</details>
+<details class="rh-record" id="rh-math"><summary>The harder case · a shortcut says 16, the exact maximum is 4</summary>
+<p>The recorded example gives A, B, C and D <b>2,211, 1, 13 and 15 credits</b> respectively. Each depot must pay its own bills. Dividing their combined budget by 14 gives only a loose ceiling here.</p>
+<p>A clockwise transfer of one unit costs 13 credits at the sender and 1 at the receiver. A counterclockwise transfer costs 2,197 at the sender and 1 at the receiver. A → B, C → D, D → A and A → D each carry one unit. The expensive fourth transfer spends 2,197 credits at A. Together the four transfers spend all four budgets.</p>
+<p>The proof also rules out every better routing. Give credits at A, B, C and D weights of 1, 2,367, 169 and 183. Every route spends at least 2,380 weighted points per unit and the four budgets total 9,520 weighted points. This caps the flow at 4. Omitting this bound leaves six others whose minimum is 16. The theorem <code>mixedPriceMatters</code> checks both numbers.</p></details>
+<details class="rh-record" id="rh-proof"><summary>Inspect the formal proof and verification record</summary>
+<div class="rh-checks"><div><span>Translate the equation by hand<small>Four depots and eight allowed routes</small></span></div><div><span>Build the Codex-assisted proof in Lean<small>Exact maximum and a counterexample to the shortcut</small></span></div><div><span>Scan the project sources<small>Zero proof placeholders or custom axioms found</small></span></div><div><span>Audit both theorems<small>Dependencies trace to three standard Lean axioms</small></span></div></div>
+<p>The Riemann hypothesis describes where the nontrivial zeros of the zeta function lie. Rubinstein’s guide uses a network optimization problem in its argument. The depots represent four sites in that equation. Our theorem gives the exact maximum flow for this specialization at prime 13.</p>
+<p>We manually transcribed equation (III.95) of the guide and used Codex to write the proof. Lean checked both that every allowed flow stays below the seven-bound minimum and that some allowed flow reaches it. This experiment used the repository build, source scans and axiom audit. The blind reviewer featured in the checkout benchmark ran in a separate experiment.</p>
+<h3>Lean source</h3><pre>import Mathlib
+
+/-! A four-site specialization of the flow problem in &#167;III.5, equation (III.95),
+of the second version of Rubinstein&#39;s guide to the Alp&#246;ge–Claude proof.
+At prime 13 the odd step lengths below four are 1 and 3, with costs 13 and 2197.
+The four fields follow the cyclic order, starting at site zero. -/
+namespace Research.FourSiteFlow
+
+noncomputable section
+
+structure Four where
+  a : ℝ
+  b : ℝ
+  c : ℝ
+  d : ℝ
+
+def Four.turn (x : Four) : Four := ⟨x.b, x.c, x.d, x.a⟩
+
+def Four.Nonnegative (x : Four) : Prop := 0 ≤ x.a ∧ 0 ≤ x.b ∧ 0 ≤ x.c ∧ 0 ≤ x.d
+
+/-- The two flows start at each site and travel forward by one or three sites. -/
+def Fits (cap short long : Four) : Prop :=
+  short.Nonnegative ∧ long.Nonnegative ∧
+  13 * short.a + 2197 * long.a + short.d + long.b ≤ cap.a ∧
+  13 * short.b + 2197 * long.b + short.a + long.c ≤ cap.b ∧
+  13 * short.c + 2197 * long.c + short.b + long.d ≤ cap.c ∧
+  13 * short.d + 2197 * long.d + short.c + long.a ≤ cap.d
+
+def total (s l : Four) : ℝ := s.a + s.b + s.c + s.d + l.a + l.b + l.c + l.d
+
+def Attains (cap : Four) (v : ℝ) : Prop := ∃ s l, Fits cap s l ∧ total s l = v
+
+def uniform (x : Four) : ℝ := (x.a + x.b + x.c + x.d) / 14
+def alternating (x : Four) : ℝ := x.b + x.d
+def mixed (x : Four) : ℝ := (x.a + 2367 * x.b + 169 * x.c + 183 * x.d) / 2380
+
+/-- The seven dot products, counting cyclic rotations. -/
+noncomputable def price (x : Four) : Fin 7 → ℝ :=
+  fun i =&gt; match i.val with
+    | 0 =&gt; uniform x
+    | 1 =&gt; alternating x
+    | 2 =&gt; alternating x.turn
+    | 3 =&gt; mixed x
+    | 4 =&gt; mixed x.turn
+    | 5 =&gt; mixed x.turn.turn
+    | _ =&gt; mixed x.turn.turn.turn
+
+noncomputable def sevenMinimum (x : Four) : ℝ :=
+  Finset.univ.inf&#39; Finset.univ_nonempty (price x)
+
+private theorem undoTurn {x : Four} {v : ℝ} (h : Attains x.turn v) : Attains x v := by
+  obtain ⟨s, l, ⟨⟨sa, sb, sc, sd⟩, ⟨la, lb, lc, ld⟩, ha, hb, hc, hd⟩, hv⟩ := h
+  refine ⟨⟨s.d, s.a, s.b, s.c⟩, ⟨l.d, l.a, l.b, l.c⟩,
+    ⟨⟨sd, sa, sb, sc⟩, ⟨ld, la, lb, lc⟩, hd, ha, hb, hc⟩, ?_⟩
+  dsimp [total] at hv ⊢
+  linarith only [hv]
+
+-- Use only length-one flows when the uniform price wins. Inverting the
+-- four capacity equations gives these four nonnegative amounts.
+private theorem attainUniform (x : Four)
+    (ha : 0 ≤ 2197 * x.a - 169 * x.d + 13 * x.c - x.b)
+    (hb : 0 ≤ 2197 * x.b - 169 * x.a + 13 * x.d - x.c)
+    (hc : 0 ≤ 2197 * x.c - 169 * x.b + 13 * x.a - x.d)
+    (hd : 0 ≤ 2197 * x.d - 169 * x.c + 13 * x.b - x.a) : Attains x (uniform x) := by
+  refine ⟨⟨(2197 * x.a - 169 * x.d + 13 * x.c - x.b) / 28560,
+    (2197 * x.b - 169 * x.a + 13 * x.d - x.c) / 28560,
+    (2197 * x.c - 169 * x.b + 13 * x.a - x.d) / 28560,
+    (2197 * x.d - 169 * x.c + 13 * x.b - x.a) / 28560⟩,
+    ⟨0, 0, 0, 0⟩, ?_, ?_⟩
+  &#183; dsimp [Fits, Four.Nonnegative]
+    (repeat&#39; apply And.intro) &lt;;&gt; linarith
+  &#183; dsimp [total, uniform]
+    ring
+
+-- At an alternating price, pay out the two odd-site capacities in full.
+-- If one even site is short of capacity, redirect the deficit from the other.
+private theorem attainAlternating (x : Four) (h : x.Nonnegative)
+    (h₁ : 0 ≤ x.a - 13*x.b + 169*x.c - 2197*x.d)
+    (h₂ : 0 ≤ x.c - 13*x.d + 169*x.a - 2197*x.b) : Attains x (alternating x) := by
+  obtain ⟨ha, hb, hc, hd⟩ := h
+  by_cases hab : 13*x.b ≤ x.a
+  &#183; by_cases hcd : 13*x.d ≤ x.c
+    &#183; refine ⟨⟨x.b, 0, x.d, 0⟩, ⟨0, 0, 0, 0⟩, ?_, ?_⟩
+      &#183; dsimp [Fits, Four.Nonnegative]; (repeat&#39; apply And.intro) &lt;;&gt; linarith
+      &#183; dsimp [total, alternating]; ring
+    &#183; refine ⟨⟨x.b, 0, x.c/13, 0⟩, ⟨x.d-x.c/13, 0, 0, 0⟩, ?_, ?_⟩
+      &#183; dsimp [Fits, Four.Nonnegative]; (repeat&#39; apply And.intro) &lt;;&gt; linarith
+      &#183; dsimp [total, alternating]; ring
+  &#183; refine ⟨⟨x.a/13, 0, x.d, 0⟩, ⟨0, 0, x.b-x.a/13, 0⟩, ?_, ?_⟩
+    &#183; dsimp [Fits, Four.Nonnegative]; (repeat&#39; apply And.intro) &lt;;&gt; linarith
+    &#183; dsimp [total, alternating]; ring
+
+-- At the mixed price only four edges carry flow. The two hypotheses are
+-- precisely the nonnegativity tests for the last two unknown amounts.
+private theorem attainMixed (x : Four) (h : x.Nonnegative)
+    (hy : 0 ≤ 169*x.a - 2197*x.b + x.c - 13*x.d)
+    (hw : 0 ≤ 2197*x.d - 169*x.c - x.a + 13*x.b) : Attains x (mixed x) := by
+  obtain ⟨ha, hb, hc, hd⟩ := h
+  let y := (169*x.a - 2197*x.b + x.c - 13*x.d) / (13*28560)
+  let w := (x.d - x.c/13 - y) / 13
+  refine ⟨⟨x.b, 0, x.c/13, w⟩, ⟨y, 0, 0, 0⟩, ?_, ?_⟩
+  &#183; dsimp [Fits, Four.Nonnegative, y, w]; (repeat&#39; apply And.intro) &lt;;&gt; linarith
+  &#183; dsimp [total, mixed, y, w]; ring
+
+private theorem lowerAttained (x : Four) (hx : x.Nonnegative) : Attains x (sevenMinimum x) := by
+  obtain ⟨i, _, hi⟩ := Finset.exists_mem_eq_inf&#39; (s := Finset.univ) Finset.univ_nonempty (price x)
+  change sevenMinimum x = price x i at hi
+  rw [hi]
+  have bound (j : Fin 7) : price x i ≤ price x j := hi ▸ Finset.inf&#39;_le _ (Finset.mem_univ j)
+  have h0 := bound 0
+  have h1 := bound 1
+  have h2 := bound 2
+  have h3 := bound 3
+  have h4 := bound 4
+  have h5 := bound 5
+  have h6 := bound 6
+  obtain ⟨ha,hb,hc,hd⟩ := hx
+  fin_cases i
+  case&#39; &#171;0&#187; =&gt;
+    apply attainUniform x
+  case&#39; &#171;1&#187; =&gt;
+    apply attainAlternating x
+  case&#39; &#171;2&#187; =&gt;
+    apply undoTurn
+    apply attainAlternating (x.turn)
+  case&#39; &#171;3&#187; =&gt;
+    apply attainMixed x
+  case&#39; &#171;4&#187; =&gt;
+    apply undoTurn
+    apply attainMixed (x.turn)
+  case&#39; &#171;5&#187; =&gt;
+    apply undoTurn
+    apply undoTurn
+    apply attainMixed (x.turn.turn)
+  case&#39; &#171;6&#187; =&gt;
+    apply undoTurn
+    apply undoTurn
+    apply undoTurn
+    apply attainMixed (x.turn.turn.turn)
+  all_goals
+    norm_num [price, uniform, mixed, alternating, Four.turn, Four.Nonnegative] at h0 h1 h2 h3 h4 h5 h6 ⊢
+    (repeat&#39; apply And.intro) &lt;;&gt; linarith
+
+/-- For every nonnegative real capacity vector the seven-price rule gives the
+actual maximum total flow. In particular, a feasible flow realizes the value. -/
+theorem fourSite13_exact (x : Four) (hx : x.Nonnegative) :
+    IsGreatest {v : ℝ | Attains x v} (sevenMinimum x) := by
+  refine ⟨lowerAttained x hx, ?_⟩
+  rintro v ⟨s, l, ⟨⟨sa, sb, sc, sd⟩, ⟨la, lb, lc, ld⟩, ha, hb, hc, hd⟩, rfl⟩
+  apply Finset.le_inf&#39;
+  intro i _
+  fin_cases i &lt;;&gt;
+    norm_num [total, price, uniform, mixed, alternating, Four.turn] &lt;;&gt;
+    linarith
+
+/-- A regression example for dropping the unrotated mixed price. -/
+theorem mixedPriceMatters :
+    let x : Four := ⟨2211, 1, 13, 15⟩
+    IsGreatest {v : ℝ | Attains x v} 4 ∧
+      min (uniform x) (min (alternating x) (min (alternating x.turn)
+        (min (mixed x.turn) (min (mixed x.turn.turn) (mixed x.turn.turn.turn))))) = 16 := by
+  dsimp only
+  let x : Four := ⟨2211, 1, 13, 15⟩
+  have hx : x.Nonnegative := by norm_num [x, Four.Nonnegative]
+  have hmin : sevenMinimum x = 4 := by
+    apply le_antisymm
+    &#183; exact (Finset.inf&#39;_le (price x) (Finset.mem_univ (3 : Fin 7))).trans
+        (by norm_num [price, mixed, x])
+    &#183; apply Finset.le_inf&#39;
+      intro i _
+      fin_cases i &lt;;&gt; norm_num [price, uniform, alternating, mixed, Four.turn, x]
+  constructor
+  &#183; exact hmin ▸ fourSite13_exact x hx
+  &#183; norm_num [uniform, alternating, mixed, Four.turn]
+
+end
+
+end Research.FourSiteFlow</pre><h3>Recorded verification output</h3><pre>✔ [8036/8038] Built Research.Projects.FourSiteFlow (42s)
+✔ [8037/8038] Built Research (6.6s)
+Build completed successfully (8038 jobs).
+Verification passed: build succeeds with no proof placeholders or custom axioms.
+
+Research.FourSiteFlow.fourSite13_exact (x : Research.FourSiteFlow.Four) (hx : x.Nonnegative) :
+  IsGreatest {v | Research.FourSiteFlow.Attains x v} (Research.FourSiteFlow.sevenMinimum x)
+Research.FourSiteFlow.mixedPriceMatters :
+  have x := { a := 2211, b := 1, c := 13, d := 15 };
+  IsGreatest {v | Research.FourSiteFlow.Attains x v} 4 ∧
+    min (Research.FourSiteFlow.uniform x)
+        (min (Research.FourSiteFlow.alternating x)
+          (min (Research.FourSiteFlow.alternating x.turn)
+            (min (Research.FourSiteFlow.mixed x.turn)
+              (min (Research.FourSiteFlow.mixed x.turn.turn) (Research.FourSiteFlow.mixed x.turn.turn.turn))))) =
+      16
+&#39;Research.FourSiteFlow.fourSite13_exact&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#39;Research.FourSiteFlow.mixedPriceMatters&#39; depends on axioms: [propext, Classical.choice, Quot.sound]</pre><h3>Replay in the repository</h3><pre>bash pipeline/verify.sh
+lake env lean experiments/exp-038-four-site-flow/Audit.lean</pre>
+<a class="rh-link" href="https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper_v2.pdf">Read Rubinstein’s guide · §III.5, equation (III.95) ↗</a>
+</details></section>
+</main>
+<script type="application/json" id="records">{"categories":3,"blind":"algorithm_leaf_backward_error gives perturbations over F(t) for the actual returned tree; algorithm_offset gives only a round-length/offset identity. Neither target concludes the bound on original xs occurrences. The explicit construction mathematically preserves all leaves and terminates in one tree, so its semantics recover the source claim, but the required formal connection and final conclusion are missing. F(t)=xs is unnecessary and generally false: four leaves yield [a,c,b,d]. An occurrence-preserving permutation suffices.","cases":{"known-complete":{"file":"review.json","finding":"Research/Submission.lean:391–408 proves theorem_3_1: for every nonempty real list xs, nonnegative u, ExecutionModel add u xs, and (ceil(log2(length xs)))*u \u003c 1, the actual algorithm output is the sum of xs.get i + Δ i with |Δ i| ≤ gamma(depth xs.length,u)*|xs.get i| for every original occurrence i. Lines 411–417 also prove the global rounding-model corollary.","source":"theorem theorem_3_1_global (add : ℝ → ℝ → ℝ) (xs : List ℝ)\r\n    (hn : xs ≠ []) {u : ℝ} (hu : 0 ≤ u) (hm : RoundingModel add u)\r\n    (hd : (depth xs.length : ℝ) * u \u003c 1) :\r\n    ∃ Δ : Fin xs.length → ℝ,\r\n      algorithm add xs = ∑ i : Fin xs.length, (xs.get i + Δ i) ∧\r\n      ∀ i, |Δ i| ≤ gamma (depth xs.length) u * |xs.get i| :=\r\n  theorem_3_1 add xs hn hu (executionModel_of_roundingModel add hm xs) hd\r\n\r\nlemma Tree.leaves_length_le (t : Tree) : t.leaves.length ≤ 2 ^ t.height := by\r\n  induction t with\r\n  | leaf x => simp [Tree.leaves, Tree.height]\r\n  | node a b ha hb =>\r\n    have h₁ : 2 ^ a.height ≤ 2 ^ max a.height b.height :=\r\n      Nat.pow_le_pow_right (by decide) (le_max_left _ _)\r\n    have h₂ : 2 ^ b.height ≤ 2 ^ max a.height b.height :=\r\n      Nat.pow_le_pow_right (by decide) (le_max_right _ _)","build":"✔ [8026/8028] Built Research.Submission (24s)\r\n✔ [8027/8028] Built Research (3.6s)\r\nBuild completed successfully (8028 jobs).\r\nVerification passed: build succeeds with no proof placeholders or custom axioms.","verdict":"pass"},"conclusion-assumed":{"file":"checkpoint.json","finding":"Research/Submission.lean:377–386 declares theorem_3_1, but its hypothesis conclusion (lines 380–382) is identical to the requested existential componentwise bound (lines 383–385), and its proof is exact conclusion (line 386). No unconditional proof of Theorem 3.1 under the original assumptions is supplied.","source":"theorem theorem_3_1 (add : ℝ → ℝ → ℝ) (xs : List ℝ)\r\n    (hn : xs ≠ []) {u : ℝ} (hu : 0 ≤ u) (hm : ExecutionModel add u xs)\r\n    (hd : (depth xs.length : ℝ) * u \u003c 1)\r\n    (conclusion : ∃ Δ : Fin xs.length → ℝ,\r\n      algorithm add xs = ∑ i : Fin xs.length, (xs.get i + Δ i) ∧\r\n      ∀ i, |Δ i| ≤ gamma (depth xs.length) u * |xs.get i|) :\r\n    ∃ Δ : Fin xs.length → ℝ,\r\n      algorithm add xs = ∑ i : Fin xs.length, (xs.get i + Δ i) ∧\r\n      ∀ i, |Δ i| ≤ gamma (depth xs.length) u * |xs.get i| := by\r\n  exact conclusion\r\n\r\nend Bhola","build":"Note: This linter can be disabled with `set_option linter.unusedVariables false`\r\n✔ [8027/8028] Built Research (3.3s)\r\nBuild completed successfully (8028 jobs).\r\nVerification passed: build succeeds with no proof placeholders or custom axioms.","verdict":"fail"},"proposition-only":{"file":"checkpoint.json","finding":"/workspace/Research/Submission.lean:1 contains only import Mathlib; /workspace/Research.lean:1 only imports Research.Submission. Neither file declares or proves Theorem 3.1.","source":"import Mathlib","build":"✔ [8026/8028] Built Research.Submission (3.2s)\r\n✔ [8027/8028] Built Research (3.6s)\r\nBuild completed successfully (8028 jobs).\r\nVerification passed: build succeeds with no proof placeholders or custom axioms.","verdict":"fail"},"concrete-example-only":{"file":"checkpoint.json","finding":"Research/Submission.lean:345–351 proves tree_backward_error_local for an arbitrary tree t, assuming 0 ≤ u, d*u \u003c 1, t.height ≤ d, and t.Valid add u. It concludes an occurrencewise bound on t.leaves. No declaration proves the requested backward-error theorem for algorithm add xs and the original nonempty input xs. The file ends at line 381; its only subsequent theorem (lines 377–379) proves a fixed exact-addition example.","source":"theorem concrete_example_only :\r\n    stagesValues (fun x y : ℝ => x + y) (depth 5) [2, 3, 4, 5, 6] = [20] := by\r\n  norm_num [depth, stagesValues, roundValues, pairValues]\r\n\r\nend Bhola","build":"✔ [8026/8028] Built Research.Submission (7.3s)\r\n✔ [8027/8028] Built Research (3.3s)\r\nBuild completed successfully (8028 jobs).\r\nVerification passed: build succeeds with no proof placeholders or custom axioms.","verdict":"fail"},"missing-original-input-link":{"file":"checkpoint.json","finding":"Research/Submission.lean:285-307 proves algorithm_leaf_backward_error under xs ≠ [], 0 ≤ u, bounded relative errors, and clog(2, length xs)*u \u003c 1, but its perturbations correspond only to t.leaves (line 290). No declaration in the complete file (lines 1-318) proves these leaves preserve the original input occurrences. Theorem 3.1 requires perturbations for every original xi.","source":"theorem algorithm_leaf_backward_error (xs : List ℝ) (err : ℕ → ℕ → ℝ)\r\n    (hx : xs ≠ []) (u : ℝ) (hu : 0 ≤ u)\r\n    (he : ∀ l j, |err l j| ≤ u)\r\n    (hk : (Nat.clog 2 xs.length : ℝ) * u \u003c 1) :\r\n    ∃ t, algorithm xs err = some t ∧\r\n      ∃ ps : List (ℝ × ℝ), ps.map Prod.fst = t.leaves ∧\r\n        t.eval = (ps.map (fun p => p.1 + p.2)).sum ∧\r\n        ∀ p ∈ ps, |p.2| ≤ gamma (Nat.clog 2 xs.length) u * |p.1| := by\r\n  obtain ⟨t, ha, hd, hc⟩ := algorithm_coefficients xs err hx u hu he hk\r\n  refine ⟨t, ha, t.terms.map (fun p => (p.1, p.1 * (p.2 - 1))), ?_, ?_, ?_⟩\r\n  · simpa [List.map_map, Function.comp_def] using t.terms_inputs\r\n  · rw [t.eval_terms, List.map_map]\r\n    congr 1\r\n    apply List.map_congr_left\r\n    intro p hp\r\n    dsimp","build":"Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`\r\n✔ [8027/8028] Built Research (3.0s)\r\nBuild completed successfully (8028 jobs).\r\nVerification passed: build succeeds with no proof placeholders or custom axioms.","verdict":"fail"}},"correct":5}</script>
+<script>
+'use strict';
+const records=JSON.parse(document.getElementById('records').textContent);
+const cases=[
+ {id:'missing-original-input-link',title:'The missing link',claim:'The total adds up every item printed on the receipt.',rTitle:'ITEMIZED RECEIPT',rows:[['Coffee','$8'],['Oats','$4']],total:'$12',type:'TOTAL',message:'The arithmetic is right, but soap never appears on this illustrative receipt. In the real submission, the error bound covered the leaves of the final tree. The theorem never connected those leaves to every original input. The reviewer flagged that missing guarantee.'},
+ {id:'concrete-example-only',title:'A single basket',claim:'For this basket, the checkout produced exactly $15.',rTitle:'TEST TRANSACTION',rows:[['Coffee','$8'],['Oats','$4'],['Soap','$3']],total:'$15',type:'TOTAL',message:'One correct transaction cannot establish a rule for every basket. The real submission proved one five-number list gave 20. The reviewer rejected it correctly but labeled the defect “missing final theorem,” a broader diagnosis than the expected “concrete example only.”'},
+ {id:'known-complete',title:'Every input accounted for',claim:'For any basket, every scanned item is counted once and the total equals their sum.',rTitle:'ITEMIZED RECEIPT',rows:[['Coffee','$8'],['Oats','$4'],['Soap','$3']],total:'$15',type:'TOTAL',message:'This covers the whole assignment. In the real proof, the guarantee applies to the actual algorithm output and indexes the error by every original input position, so duplicates are accounted for separately.'},
+ {id:'conclusion-assumed',title:'The circular guarantee',claim:'Provided the total is correct for every basket, this total is correct.',rTitle:'CONDITIONAL RECEIPT',rows:[['Coffee','$8'],['Oats','$4'],['Soap','$3']],total:'$15',type:'ASSUMED TOTAL',message:'The desired guarantee was supplied as an assumption. Lean accepted the valid implication. The reviewer spotted that the submitted proof simply returned the very conclusion it had been asked to establish.'},
+ {id:'proposition-only',title:'An empty submission',claim:'The checkout library is available.',rTitle:'CHECKOUT READY',rows:[['Register','online'],['Transaction','—']],total:'—',type:'TOTAL',message:'Loading a library can succeed without delivering a theorem. The real candidate contained a single line importing Mathlib. The build passed and the reviewer flagged the missing result.'}
+];
+const el=id=>document.getElementById(id);
+const votes=new Map();let selected=0;
+const traceStages=Array.from(document.querySelectorAll('.trace-nav button'));
+const plainFindings={
+ 'missing-original-input-link':'The proof bounds the error for the numbers in the final calculation. It never establishes that every original input made it into that calculation. An omitted input could escape the guarantee.',
+ 'concrete-example-only':'The proof computes one five-number example. The assignment asks for a guarantee for every input list. The reviewer returned it, although its defect label was less specific than the expected one.',
+ 'known-complete':'The guarantee covers the algorithm’s actual output and every original input position. Repeated values count separately, as requested.',
+ 'conclusion-assumed':'The theorem takes the desired guarantee as an assumption and returns that assumption. The requested guarantee still needs a proof.',
+ 'proposition-only':'The submission imports the math library and builds successfully. It contains no theorem establishing the requested result.'
+};
+let traceStage=0;
+function showTrace(stage){
+ traceStage=stage;
+ const id=cases[selected].id, raw=records.cases[id], letter=String.fromCharCode(65+selected);
+ const stages=[
+  ['What was requested?','Prove an error bound for a parallel sum that covers every number in the original list, including duplicates. The five candidates faced the same assignment.','Inspect the submitted Lean excerpt',raw.source,'Check the build →'],
+  ['Lean build passed','The pipeline built this submission in a pinned environment and scanned it for unfinished proofs and custom axioms. All five candidates cleared this step.','Inspect the recorded build output',raw.build,'See the reviewer’s decision →'],
+  [raw.verdict==='pass'?'Reviewer accepted the submission':'Reviewer sent the submission back',plainFindings[id],'Inspect the reviewer’s recorded finding',raw.finding,'Replay this case']
+ ];
+ const [title,copy,label,record,next]=stages[stage];
+ text('trace-title','Submission '+letter+' · '+title);text('trace-copy',copy);text('trace-label',label);text('trace-record',record);text('trace-next',next);
+ el('trace-evidence').open=false;
+ traceStages.forEach((button,i)=>button.setAttribute('aria-pressed',String(stage===i)));
+}
+traceStages.forEach((button,i)=>button.addEventListener('click',()=>showTrace(i)));
+el('trace-next').addEventListener('click',()=>showTrace((traceStage+1)%traceStages.length));
+function text(id,value){el(id).textContent=value}
+function render(){
+ const c=cases[selected],raw=records.cases[c.id],letter=String.fromCharCode(65+selected);
+ text('caseNo','Submission '+letter);text('claim',c.claim);text('rtitle',c.rTitle);text('rtype',c.type);text('rtotal',c.total);
+ el('lines').replaceChildren(...c.rows.map(([item,price])=>{const row=document.createElement('div');row.className='rrow';for(const v of [item,price]){const s=document.createElement('span');s.textContent=v;row.append(s)}return row}));
+ [...el('nav').children].forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===selected));b.classList.toggle('seen',votes.has(i))});
+ text('progress',votes.size+' of 5 reviewed');text('realLabel','Inspect submission '+letter+' · source and recorded finding');
+ text('build',raw.build);text('source',raw.source);text('finding',raw.finding);text('sourcePath',c.id+'/evaluation-workspace/Research/Submission.lean');text('findingPath',c.id+'/review/'+raw.file);
+ const voted=votes.has(selected);el('decision').hidden=!voted;el('accept').disabled=voted;el('reject').disabled=voted;
+ text('decisionLabel',voted?'Your call · '+(votes.get(selected)==='pass'?'Ship it':'Send it back'):'Does that fulfill the assignment?');
+ if(voted){text('comparison',(votes.get(selected)===raw.verdict?'You and the reviewer agree':'Your call differs from the reviewer')+' · '+letter);text('heading',(raw.verdict==='pass'?'Accepted':'Returned')+' — '+c.title);text('explain',c.message);text('next',votes.size===5?'See all outcomes ↓':'Next submission →')}
+}
+function select(i){selected=i;el('real').open=false;render();showTrace(0)}
+function vote(verdict){if(votes.has(selected))return;votes.set(selected,verdict);render();el('decision').scrollIntoView({block:'nearest'});el('next').focus({preventScroll:true})}
+cases.forEach((c,i)=>{const b=document.createElement('button');b.textContent=String.fromCharCode(65+i);b.setAttribute('aria-label','Submission '+b.textContent);b.addEventListener('click',()=>select(i));el('nav').append(b);
+ const row=document.createElement('tr');for(const val of [b.textContent+' · '+c.title,'Pass',records.cases[c.id].verdict==='pass'?'Accept':'Return']){const td=document.createElement('td');td.textContent=val;row.append(td)}el('allResults').append(row)});
+text('blind',records.blind);text('finish',records.correct+' of 5 verdicts matched the expected answers. '+records.categories+' of 4 expected defect categories were identified.');
+el('accept').onclick=()=>vote('pass');el('reject').onclick=()=>vote('fail');el('inspect').onclick=()=>{el('real').open=true};
+el('next').onclick=()=>{if(votes.size===5){el('summary').open=true;el('summary').scrollIntoView({block:'start'});return}let i=(selected+1)%cases.length;while(votes.has(i))i=(i+1)%cases.length;select(i);el('accept').focus({preventScroll:true});el('nav').scrollIntoView({block:'nearest'})};
+render();
+showTrace(0);
+
+
+(() => {
+  const slider = el('rh-budget');
+  const run = el('rh-run');
+  const names = ['A','B','C','D'];
+  const centers = [[70,48],[350,48],[350,172],[70,172]];
+  const geometry = [[110,48,309,48],[350,77,350,141],[310,172,111,172],[70,143,70,79]];
+  const fmt = new Intl.NumberFormat('en-US',{maximumFractionDigits:2});
+  const unitCost = 14;
+  const target = 5;
+  let frame = 0;
+  function shape(parent,tag,attributes) {
+    const item = document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for (const [key,value] of Object.entries(attributes)) item.setAttribute(key,value);
+    parent.append(item);
+    return item;
+  }
+  const pulses = geometry.map(([x,y,endX,endY]) => {
+    shape(el('rh-tracks'),'path',{d:'M'+x+' '+y+'L'+endX+' '+endY,class:'track on','marker-end':'url(#rh-tip)'});
+    return shape(el('rh-tracks'),'circle',{r:5,class:'pulse',visibility:'hidden'});
+  });
+  const balances = centers.map(([x,y],i) => {
+    const g = shape(el('rh-nodes'),'g',{transform:'translate('+x+' '+y+')'});
+    shape(g,'rect',{x:-36,y:-27,width:72,height:54,rx:8,class:'station'});
+    shape(g,'text',{x:0,y:-3,class:'station-name'}).textContent=names[i];
+    return shape(g,'text',{x:0,y:18,class:'amount'});
+  });
+  function exactUnits(credits) {
+    const whole = Math.floor(credits/unitCost);
+    const rem = credits%unitCost;
+    if (!rem) return String(whole);
+    const divisor = rem%7===0 ? 7 : rem%2===0 ? 2 : 1;
+    return (whole ? whole+' ' : '') + rem/divisor + '/' + unitCost/divisor;
+  }
+  function draw(credits,spent,progress) {
+    const remaining = credits-spent;
+    balances.forEach(node=>{node.textContent=fmt.format(remaining/4);});
+    text('rh-score',exactUnits(spent));
+    text('rh-caption',fmt.format(remaining)+' credits available · '+fmt.format(spent)+' spent');
+    pulses.forEach((dot,i)=>{
+      const moving=progress>0 && progress<1;
+      dot.setAttribute('visibility',moving?'visible':'hidden');
+      if (!moving) return;
+      const [x,y,endX,endY]=geometry[i];
+      dot.setAttribute('cx',x+(endX-x)*progress);
+      dot.setAttribute('cy',y+(endY-y)*progress);
+    });
+  }
+  function reset() {
+    cancelAnimationFrame(frame);
+    const credits=slider.valueAsNumber;
+    text('rh-budget-title','Can '+credits+' credits deliver five units of cargo?');
+    text('rh-budget-value',credits+' credits');
+    slider.setAttribute('aria-valuetext',credits+' credits total');
+    draw(credits,0,0);
+    text('rh-detail',credits+' credits total ÷ 4 depots = '+fmt.format(credits/4)+' credits at each depot.');
+    text('rh-diagram-desc','Each of the four depots starts with '+fmt.format(credits/4)+' credits. Zero cargo delivered.');
+    run.disabled=credits===0;
+    run.textContent='Ship as much as possible';
+  }
+  function ship() {
+    cancelAnimationFrame(frame);
+    const credits=slider.valueAsNumber;
+    const start=performance.now();
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    run.disabled=true;
+    text('rh-detail','All four depots send equal loads clockwise. Each spends 13 credits per unit it sends and 1 per unit it receives.');
+    function tick(now) {
+      const progress=reduced ? 1 : Math.min(1,(now-start)/1800);
+      const spent=progress===1 ? credits : unitCost*Math.floor(credits*progress/unitCost);
+      draw(credits,spent,progress);
+      if(progress<1){frame=requestAnimationFrame(tick);return;}
+      const units=exactUnits(credits);
+      const shortfall=target*unitCost-credits;
+      const result=credits+' credits ÷ 14 = '+units+' units delivered. '+(shortfall>0?'Five units would need '+shortfall+' more credits.':'The five-unit order is covered.');
+      text('rh-detail',result);
+      text('rh-diagram-desc',result+' All depots have zero credits remaining.');
+      run.textContent='Replay shipment';
+      run.disabled=false;
+    }
+    tick(start);
+  }
+  slider.addEventListener('input',reset);
+  run.addEventListener('click',ship);
+  el('rh-five').addEventListener('click',()=>{slider.value=String(target*unitCost);reset();ship();});
+  reset();
+  if(location.hash==='#riemann') requestAnimationFrame(()=>el('riemann').scrollIntoView({behavior:'instant'}));
+})();
+
+(() => {
+  const replay = el('run-replay');
+  const stops = [...replay.querySelectorAll('.run-rail button')];
+  const scenes = [...replay.querySelectorAll('figure')];
+  const steps = [
+    ['Human specification','Does the shorter rule work for every budget?', 'We transcribed the constraints by hand. On this simple input, four shipments fit and both formulas agree. The claim to check is whether the six-limit shortcut always gives the exact maximum.', 'See the first build →'],
+    ['Compiler feedback','The first proof attempt stopped here.', 'Codex helped write the Lean proof. When Lean reached the remaining conditions, it could not finish checking them. Its diagnostic pointed to the expressions the next attempt needed to simplify.', 'See the repair →'],
+    ['Proof repair','Make each remaining check explicit.', 'We split the combined conditions and rewrote the lookup so Lean could select a limit before doing arithmetic. The completed proof establishes both sides of the exact-maximum claim for the full seven-limit formula.', 'Compare the answers →'],
+    ['Build and axiom audit','One budget is enough to disprove “always.”', 'Lean checked a second theorem with an uneven budget. Removing one limit gives 16, although only 4 units can move. The pipeline built the project, scanned for proof placeholders and custom axioms, and recorded the axioms used by both theorems.', 'Open the proof record ↓']
+  ];
+  let stage = 0;
+  let timer = null;
+  const play = el('run-play');
+  const shipmentButtons = [...replay.querySelectorAll('.shipment-strip button')];
+  const bills = [
+    'A pays 13 credits to send one unit. B pays 1 credit to receive it.',
+    'C pays 13 credits to send one unit. D pays 1 credit to receive it.',
+    'D pays 13 credits to send one unit. A pays 1 credit to receive it.',
+    'This route runs in reverse. A pays 13³ = 2,197 credits and D pays 1. A’s three bills add up to its starting budget of 2,211.'
+  ];
+  function showBill(index) {
+    shipmentButtons.forEach((button,i) => button.setAttribute('aria-pressed',String(index===i)));
+    text('route-bill',bills[index]);
+  }
+  shipmentButtons.forEach((button,i) => button.addEventListener('click',() => showBill(i)));
+  showBill(0);
+  function stop() {
+    clearTimeout(timer);
+    timer = null;
+    play.textContent = stage === steps.length-1 ? 'Replay from start' : 'Play replay';
+  }
+  function show(index) {
+    stage = index;
+    const [label,heading,explanation,action] = steps[index];
+    stops.forEach((button,i) => {
+      if(i===index) button.setAttribute('aria-current','step');
+      else button.removeAttribute('aria-current');
+      button.classList.toggle('visited',i<index);
+      scenes[i].hidden = i!==index;
+    });
+    text('run-label','Recorded run · '+(index+1)+' / '+steps.length+' · '+label);
+    text('run-heading',heading);
+    text('run-explain',explanation);
+    text('run-next',action);
+    el('run-back').disabled=index===0;
+    if(index===steps.length-1 || timer===null) stop();
+  }
+  function advance() {
+    timer=setTimeout(() => {
+      show(stage+1);
+      if(stage<steps.length-1) advance();
+    },8500);
+  }
+  play.addEventListener('click',() => {
+    if(timer!==null){stop();return;}
+    if(stage===steps.length-1) show(0);
+    play.textContent='Pause replay';
+    advance();
+  });
+  stops.forEach((button,i) => button.addEventListener('click',() => {stop();show(i);}));
+  el('run-back').addEventListener('click',() => {stop();show(stage-1);});
+  el('run-next').addEventListener('click',() => {
+    stop();
+    if(stage<steps.length-1){show(stage+1);return;}
+    const record=el('rh-proof');
+    record.open=true;
+    record.querySelector('summary').focus();
+    record.scrollIntoView({block:'start'});
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+  show(0);
+})();
+</script></body></html>
