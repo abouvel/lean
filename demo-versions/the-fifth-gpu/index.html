@@ -24,6 +24,12 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 .walk-controls .primary:hover{background:#2b6249}
 .walk-controls .primary:active{transform:none}
 .walk-controls .reset{grid-column:1;grid-row:1;min-height:44px}
+.run-evidence{max-width:780px;margin:0 auto 32px}
+.evidence-section{padding:22px 0;border-top:1px solid var(--line)}
+.evidence-section h2{margin:0 0 8px;font-size:clamp(24px,3.5vw,32px);letter-spacing:-.04em}
+.evidence-section p{max-width:65ch;margin:0 0 12px;color:var(--dim)}
+.evidence-section .release{margin:16px 0}
+.evidence-section pre{padding:10px 12px;background:#e9eee6;border-radius:5px}
 </style>
 </head>
 <body>
@@ -39,7 +45,32 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 <div class="after" id="after"><h2 id="whyTitle"></h2><p id="why"></p></div>
 <section class="release" id="summary" hidden><h2>Same four assignments. Same fifth GPU.</h2><table><thead><tr><th>Team</th><th>Before</th><th>Original rule</th><th>With the fix</th></tr></thead><tbody id="splits"></tbody></table></section>
 <section class="walk" id="walk" hidden><div class="eyebrow" id="progress"></div><h2 tabindex="-1" id="walkTitle"></h2><p id="walkText"></p><p id="takeaway" hidden>Here, both proofs accounted for all five GPUs. Only one established that adding capacity preserves every team’s allocation. The pipeline flagged the missing guarantee and saved the proof and both reviews so you can inspect the decision.</p><div class="release" id="release" hidden><h3>What passed?</h3><table><thead><tr><th>What the submission proved</th><th>Math checked</th><th>Code review</th><th>Translation review</th></tr></thead><tbody id="results"></tbody></table></div></section>
-<details class="trace" id="receipt"><summary>Inspect the pipeline run</summary><div class="receipts"><p id="credit"></p><ul id="checks"></ul><h3>What the proof covers</h3><p id="scope"></p><details class="source"><summary>Read the Lean implementation and theorems</summary><pre><code id="proof"></code></pre></details><p id="provenance"></p><div class="links" id="links"></div></div></details>
+<section class="run-evidence" id="receipt" hidden>
+  <section class="evidence-section" aria-labelledby="proofTitle">
+    <h2 id="proofTitle" tabindex="-1">The proof</h2>
+    <p>Every new GPU goes to exactly one team. The proof checks each possible recipient and shows that the other teams keep their counts. Repeating that step accounts for every GPU and preserves each team’s allocation, however large the pool gets.</p>
+    <details class="source">
+      <summary>Read the pipeline’s Lean proof</summary>
+      <pre tabindex="0"><code id="proof"></code></pre>
+    </details>
+    <details class="source">
+      <summary>Read the checked proof for the live replay</summary>
+      <p>This extension applies the same step to any starting allocation, including the four assignments already in service.</p>
+      <pre tabindex="0"><code id="rolloutProof"></code></pre>
+    </details>
+  </section>
+  <section class="evidence-section" aria-labelledby="outputTitle">
+    <h2 id="outputTitle">Pipeline output</h2>
+    <p id="runMetrics"></p>
+    <div class="release" id="outputResults"></div>
+    <p>Both reviewers flagged the same gap in the total-only submission. It contained no theorem proving that each team keeps its GPUs when capacity grows.</p>
+    <details class="source">
+      <summary>Read the saved build and review reports (JSON)</summary>
+      <pre tabindex="0"><code id="output"></code></pre>
+    </details>
+    <div class="links" id="links"></div>
+  </section>
+</section>
 <noscript>This interactive replay requires JavaScript. The experiment folder contains the proof and verification log.</noscript>
 <div class="sr" role="status" aria-live="polite" id="announce"></div>
 </main>
@@ -79,7 +110,6 @@ function paint() {
   get('stage').hidden=walking;get('walk').hidden=!walking;
   get('top').hidden=!conclusion;
   get('receipt').hidden=!conclusion;
-  if(!conclusion) get('receipt').open=false;
   get('summary').hidden=step!==2;
   get('after').hidden=step!==2;
   get('backReview').hidden=!walking;
@@ -146,14 +176,38 @@ for(const [i,team] of teams.entries()){
   for(const split of [data.old[4],data.old[5],data.fixed[5]])row.append(element('td','',split[i]));
   get('splits').append(row);
 }
-get('openEvidence').onclick=()=>{get('receipt').open=true;get('receipt').scrollIntoView({block:'start'});get('receipt').querySelector('summary').focus({preventScroll:true});};
-for (const key of ['credit','scope','proof','provenance']) get(key).textContent=data[key];
-for (const check of data.checks) get('checks').append(element('li','',check));
+get('openEvidence').onclick=()=>{
+  get('receipt').scrollIntoView({block:'start'});
+  get('proofTitle').focus({preventScroll:true});
+};
+const {reports, measured_run_metrics: metrics, rollout_extension: rollout} = data.receipt;
+const candidate = reports['Full proof'].candidate_source;
+get('proof').textContent = candidate.slice(
+  candidate.indexOf('theorem sequentialStep_invariants'), candidate.indexOf('\nend Research.GPU')
+).trimEnd();
+get('rolloutProof').textContent = rollout.slice(
+  rollout.indexOf('theorem growPool_guarantee'), rollout.indexOf('\n/-- The old and repaired')
+).trimEnd();
+get('runMetrics').textContent = 'The full submission passed on its first attempt in ' + data.duration +
+  ' from the first proof pass through both reviews. The checked submission was ' +
+  metrics.final_source_lines + ' lines of Lean.';
+const savedReports = Object.fromEntries(Object.entries(reports).map(([label, report])=>[
+  label, {
+    verification: report.verification,
+    direct_review: report.direct_review,
+    roundtrip_judgment: report.roundtrip_judgment,
+    blind_translation: report.blind_translation
+  }
+]));
+get('output').textContent=JSON.stringify(savedReports,null,2);
 for (const result of data.reviews) {
   const row=element('tr','');row.append(element('th','',result[0]==='Full proof'?'Total + each team keeps its GPUs':'Total GPUs assigned'));
   for(const value of result.slice(1)) row.append(element('td','',value));
   get('results').append(row);
 }
+const outputTable = get('results').closest('table').cloneNode(true);
+outputTable.tBodies[0].removeAttribute('id');
+get('outputResults').append(outputTable);
 for (const [name,path] of data.links) {const a=element('a','',name);a.href=path;get('links').append(a);}
 const download=element('a','','Download run evidence (.json)');
 download.href=URL.createObjectURL(new Blob([JSON.stringify(data.receipt,null,2)],{type:'application/json'}));
