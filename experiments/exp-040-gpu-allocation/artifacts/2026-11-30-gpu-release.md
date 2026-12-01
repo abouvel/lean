@@ -22,7 +22,7 @@ success: true
 
 ## Request
 
-Build a founder-facing demo that shows what the proof pipeline contributes. Use a new task with a result the audience can see immediately. [Interactive demo](../../../demo-versions/12-the-fifth-gpu.html)
+Build a founder-facing demo that shows what the proof pipeline contributes. Use a new task with a result the audience can see immediately. [Interactive demo](../../../demo-versions/the-fifth-gpu/README.md)
 
 ## Target
 
@@ -57,12 +57,12 @@ Exact accounting and customer-level preservation are separate promises. A useful
 
 ## Evidence
 
-The standalone HTML includes the executable replay data, both candidate sources, both direct decisions, both blind translations and judgments, the English brief, and the library verification log. The browser shows the four-to-five replay from the Lean export, which records both rules for capacities 4 through 16. [Lean export](../Export.lean) · [Library gate](../library-verification.log)
+The standalone HTML includes the executable replay data, both candidate sources, both direct decisions, both blind translations and judgments, the English brief, and the library verification log. The browser shows the four-to-five replay from the Lean export, which records both rules for capacities 4 through 16. [Lean export](../../../demo-versions/the-fifth-gpu/Export.lean) · [Library gate](../library-verification.log)
 
 From the repository root, verify the shipped file offline with the installed toolchain and cache.
 
 ```bash
-python3 experiments/exp-040-gpu-allocation/build_demo.py --check
+python3 demo-versions/the-fifth-gpu/build_demo.py --check
 ```
 
 The original run and the review control can be launched again into fresh directories. The control uses the frozen pass-one candidate from run-001.

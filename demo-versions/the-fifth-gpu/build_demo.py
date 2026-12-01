@@ -8,9 +8,10 @@ import subprocess
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-HTML = ROOT / "demo-versions/12-the-fifth-gpu.html"
-RUN = HERE / "run-001"
-CONTROL = HERE / "control-001"
+HTML = HERE / "index.html"
+EXPERIMENT = ROOT / "experiments/exp-040-gpu-allocation"
+RUN = EXPERIMENT / "run-001"
+CONTROL = EXPERIMENT / "control-001"
 STEP = RUN / "stateless/passes/pass-001/stateless"
 STANDARD = ROOT / "lean/Research/Projects/GPUAllocation.lean"
 ROLLOUT = ROOT / "lean/Research/Projects/GPURollout.lean"
@@ -61,12 +62,12 @@ def evidence():
             "blind_translation": read(root / "roles/translator/translation.json"),
             "candidate_source": (root / "evaluation-workspace/Research/Submission.lean").read_text()}
     receipt = {
-        "experiment": HERE.name, "protocol": read(HERE / "protocol.json"),
-        "original_english_brief": (HERE / "source.txt").read_text(),
+        "experiment": EXPERIMENT.name, "protocol": read(EXPERIMENT / "protocol.json"),
+        "original_english_brief": (EXPERIMENT / "source.txt").read_text(),
         "control_protocol": read(CONTROL / "protocol.json"), "measured_run_metrics": record["metrics"],
         "production_sha256": hashlib.sha256(STANDARD.read_bytes()).hexdigest(), "reports": reports,
         "rollout_extension": ROLLOUT.read_text(), "lean_replay": table,
-        "library_gate": (HERE / "library-verification.log").read_text()}
+        "library_gate": (EXPERIMENT / "library-verification.log").read_text()}
     minutes, seconds = divmod(round(record["metrics"]["wall_time_seconds"]), 60)
     return {**values, "weights": table["weights"], "fifthWinner": "A", "reviews": reviews,
             "duration": f"{minutes} min {seconds} sec",

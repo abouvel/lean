@@ -1,6 +1,6 @@
 # Demo versions
 
-Open [The fifth GPU](12-the-fifth-gpu.html). Add one GPU, watch a team lose its only one, then replay the same upgrade with a proved fix. The file opens offline and includes downloadable run evidence.
+Open [The Fifth GPU](the-fifth-gpu/README.md). Add one GPU, watch a team lose its only one, then replay the same upgrade with a proved fix. The walkthrough runs offline and includes downloadable evidence.
 
 | Version | Demo | What changed |
 | --- | --- | --- |
@@ -15,6 +15,6 @@ Open [The fifth GPU](12-the-fifth-gpu.html). Add one GPU, watch a team lose its 
 | 09 | [Reviewer trace](09-reviewer-trace.html) | Follow each benchmark submission from its assignment to its review. |
 | 10 | [Seven ceilings](10-seven-ceilings.html) | Remove or restore the fourth ceiling on the recorded counterexample. |
 | 11 | [Round-trip pipeline](11-round-trip-pipeline.html) | Inspect the blind translator and judge in the parallel-sum control, and compare the separate Lean verification of the Riemann-related theorem. |
-| 12 | [The fifth GPU](12-the-fifth-gpu.html) | A new pipeline run found an allocation failure and proved the repair. Both review paths rejected a compiling accounting-only control. |
+| 12 | [The Fifth GPU](the-fifth-gpu/README.md) | A new pipeline run found an allocation failure and proved the repair. Both review paths rejected a compiling accounting-only control. |
 
 The two standalone demos and version 11 are copies of the experiment files. Versions 03–10 were recovered from the recorded editing history as end-of-iteration snapshots.
