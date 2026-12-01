@@ -1,0 +1,30 @@
+{
+  "requirements": {
+    "schema_version": 1,
+    "requirements": [
+      {
+        "id": "counterexample",
+        "description": "Exhibit a tie-free 4-to-5 counterexample for the executable largest-remainder rule."
+      },
+      {
+        "id": "construction",
+        "description": "Implement the stated weighted priority repair with the fixed tie order."
+      },
+      {
+        "id": "guarantee",
+        "description": "Prove exact capacity and customer-by-customer monotonicity on the implemented repair for every capacity and every fixed positive weight triple."
+      }
+    ],
+    "defect_categories": [
+      {
+        "id": "missing-obligation",
+        "description": "Missing or weakened target."
+      },
+      {
+        "id": "incorrect-policy",
+        "description": "Different allocation rule."
+      }
+    ]
+  },
+  "construction_policy": "Implement both specified rules for arbitrary positive weight triples."
+}

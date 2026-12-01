@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check the shortcut · Four-site flow</title>
+<style>
+:root{--ink:#182c2d;--teal:#065d55;--paper:#f9f8f2;--line:#c6cfc5;--pale:#e3eee2;--warm:#f8e4d3;--rust:#8b3c21}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Source Sans 3","Segoe UI",sans-serif}main,header{max-width:1020px;margin:auto;padding:0 5%}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);min-height:62px;font-size:.9rem}header strong{display:flex;gap:11px;align-items:center}header strong:before{content:"";width:14px;height:14px;background:var(--teal);border-radius:0 8px 0 0}a{color:var(--teal);text-underline-offset:3px}header a{font-weight:600}h1,h2,p{margin:0}h1{font:normal clamp(42px,7vw,76px)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.055em;margin-bottom:14px}h2{font-size:1.12rem;letter-spacing:-.025em}.intro{padding:38px 0 23px}.intro p{max-width:69ch}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}button{font:600 .94rem/1.25 inherit;font-family:inherit;font-size:.94rem;font-weight:600;padding:9px 16px;border:1px solid var(--teal);border-radius:5px;background:var(--teal);color:white;cursor:pointer}button.quiet{color:var(--ink);background:transparent;border-color:var(--line)}button:hover{filter:brightness(.93)}:focus-visible{outline:3px solid #1f78c2;outline-offset:3px}
+.lab{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fffffc}.inputs{display:grid;grid-template-columns:1.2fr 2fr;align-items:center;gap:14px;padding:18px 24px}.inputs p{font-size:.85rem;color:#4d605b}.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}label{font-size:.77rem;font-weight:600;display:grid;gap:3px}input{width:100%;min-width:0;padding:7px 5px 7px 9px;border:1px solid #a8b7af;border-radius:4px;color:var(--ink);font:600 1.05rem/1.2 "IBM Plex Mono",Consolas,monospace;background:var(--paper)}.scores{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--line)}.score{padding:16px 24px;background:#efefe7;min-width:0}.score+.score{background:var(--pale);border-left:1px solid var(--line)}.score.wrong{background:var(--warm);color:var(--rust)}.number{display:block;font:normal clamp(42px,6vw,62px)/1.15 Georgia,serif;letter-spacing:-.05em;overflow-wrap:anywhere;margin-top:7px}.note{padding:12px 24px;font-weight:600;min-height:48px}.bounds{padding:13px 24px 17px;border-top:1px solid var(--line)}.bounds summary,.evidence summary{cursor:pointer;font-weight:650}.bounds p,.evidence p{margin:10px 0}.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:5px;list-style:none;padding:0}.prices li{border:1px solid var(--line);border-radius:3px;padding:6px;font-size:.8rem}.prices b{display:block;font-family:Consolas,monospace;overflow-wrap:anywhere}.prices li.skip{border-style:dashed}.prices li.low{background:var(--pale)}.small{font-size:.87rem;color:#40544e}.evidence{margin:28px 0 32px;border-top:2px solid var(--ink);padding-top:16px}.evidence h2{font:normal 30px Georgia,serif;letter-spacing:-.04em}.evidence details{border-bottom:1px solid var(--line);padding:11px 0}.evidence pre{padding:14px;background:#ecf0e8;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.45 Consolas,monospace;max-height:370px;overflow:auto}.evidence>p{max-width:78ch}footer{margin:0 0 30px;font-size:.85rem} @media(max-width:620px){.intro{padding-top:24px}.inputs{grid-template-columns:1fr}.score,.inputs,.note,.bounds{padding-left:13px;padding-right:13px}.score h2{font-size:.98rem}.inputs{gap:9px}.number{font-size:40px}}
+</style></head>
+<body><header><strong>Four-site flow</strong><a href="#evidence">Proof &amp; build log ↓</a></header>
+<main><section class="intro"><h1>Can you trust the shortcut?</h1>
+<p>Two rules predict how much flow four stations can carry. They agree when every station has the same budget. Try the input that separates them.</p>
+<div class="controls"><button type="button" id="challenge">Try the counterexample →</button><button type="button" class="quiet" id="balanced">Reset budgets</button></div></section>
+<section class="lab" aria-label="Flow calculator"><div class="inputs"><div><h2>Station budgets</h2><p>Enter whole numbers from 0 to 999,999.</p></div><div class="four">
+<label>Station A<input id="cap0" type="number" min="0" max="999999" step="1" value="14" required></label><label>Station B<input id="cap1" type="number" min="0" max="999999" step="1" value="14" required></label><label>Station C<input id="cap2" type="number" min="0" max="999999" step="1" value="14" required></label><label>Station D<input id="cap3" type="number" min="0" max="999999" step="1" value="14" required></label>
+</div></div><div class="scores"><div class="score" id="shortCard"><h2>Six-bound shortcut</h2><span class="number" id="short">4</span></div>
+<div class="score"><h2>Proved maximum</h2><span class="number" id="right">4</span></div></div>
+<p class="note" id="note" aria-live="polite">Both give 4 units for these budgets.</p>
+<details class="bounds" id="breakdown"><summary>See the seven bounds</summary><p class="small">Each number is a ceiling on the total flow. The proof constructs a routing that reaches the lowest ceiling. The shortcut leaves out the fourth one.</p><ol class="prices" id="prices"></ol></details></section>
+<section class="evidence" id="evidence"><h2>What the pipeline checked</h2><p>The proof uses a four-station optimization problem from a guide to the Riemann hypothesis proof. We transcribed the problem at prime 13, then used Codex to write a Lean proof. The repository built the proof, scanned for unfinished steps and checked the axioms it relies on.</p>
+<details><summary>What do four units look like?</summary><p>For budgets (2211, 1, 13, 15), send one unit along each of A → B, C → D, D → A and A → D. A one-step move costs the sender 13. A three-step move costs 2197. Either move costs the receiver 1. Add up the costs at each station and you get exactly its budget.</p><p>The fourth bound caps total flow at 4 for this input. The four moves reach it, so 4 is the maximum.</p></details>
+<details><summary>Read the checked theorem and source</summary><p>The seven-bound rule gives the exact maximum for every nonnegative real budget at these four sites and this prime, including ties and zero budgets. The calculator above implements the formulas for whole-number inputs.</p><pre>import Mathlib
+
+/-! A four-site specialization of the flow problem in &#167;III.5, equation (III.95),
+of the second version of Rubinstein&#39;s guide to the Alp&#246;ge–Claude proof.
+At prime 13 the odd step lengths below four are 1 and 3, with costs 13 and 2197.
+The four fields follow the cyclic order, starting at site zero. -/
+namespace Research.FourSiteFlow
+
+noncomputable section
+
+structure Four where
+  a : ℝ
+  b : ℝ
+  c : ℝ
+  d : ℝ
+
+def Four.turn (x : Four) : Four := ⟨x.b, x.c, x.d, x.a⟩
+
+def Four.Nonnegative (x : Four) : Prop := 0 ≤ x.a ∧ 0 ≤ x.b ∧ 0 ≤ x.c ∧ 0 ≤ x.d
+
+/-- The two flows start at each site and travel forward by one or three sites. -/
+def Fits (cap short long : Four) : Prop :=
+  short.Nonnegative ∧ long.Nonnegative ∧
+  13 * short.a + 2197 * long.a + short.d + long.b ≤ cap.a ∧
+  13 * short.b + 2197 * long.b + short.a + long.c ≤ cap.b ∧
+  13 * short.c + 2197 * long.c + short.b + long.d ≤ cap.c ∧
+  13 * short.d + 2197 * long.d + short.c + long.a ≤ cap.d
+
+def total (s l : Four) : ℝ := s.a + s.b + s.c + s.d + l.a + l.b + l.c + l.d
+
+def Attains (cap : Four) (v : ℝ) : Prop := ∃ s l, Fits cap s l ∧ total s l = v
+
+def uniform (x : Four) : ℝ := (x.a + x.b + x.c + x.d) / 14
+def alternating (x : Four) : ℝ := x.b + x.d
+def mixed (x : Four) : ℝ := (x.a + 2367 * x.b + 169 * x.c + 183 * x.d) / 2380
+
+/-- The seven dot products, counting cyclic rotations. -/
+noncomputable def price (x : Four) : Fin 7 → ℝ :=
+  fun i =&gt; match i.val with
+    | 0 =&gt; uniform x
+    | 1 =&gt; alternating x
+    | 2 =&gt; alternating x.turn
+    | 3 =&gt; mixed x
+    | 4 =&gt; mixed x.turn
+    | 5 =&gt; mixed x.turn.turn
+    | _ =&gt; mixed x.turn.turn.turn
+
+noncomputable def sevenMinimum (x : Four) : ℝ :=
+  Finset.univ.inf&#39; Finset.univ_nonempty (price x)
+
+private theorem undoTurn {x : Four} {v : ℝ} (h : Attains x.turn v) : Attains x v := by
+  obtain ⟨s, l, ⟨⟨sa, sb, sc, sd⟩, ⟨la, lb, lc, ld⟩, ha, hb, hc, hd⟩, hv⟩ := h
+  refine ⟨⟨s.d, s.a, s.b, s.c⟩, ⟨l.d, l.a, l.b, l.c⟩,
+    ⟨⟨sd, sa, sb, sc⟩, ⟨ld, la, lb, lc⟩, hd, ha, hb, hc⟩, ?_⟩
+  dsimp [total] at hv ⊢
+  linarith only [hv]
+
+-- Use only length-one flows when the uniform price wins. Inverting the
+-- four capacity equations gives these four nonnegative amounts.
+private theorem attainUniform (x : Four)
+    (ha : 0 ≤ 2197 * x.a - 169 * x.d + 13 * x.c - x.b)
+    (hb : 0 ≤ 2197 * x.b - 169 * x.a + 13 * x.d - x.c)
+    (hc : 0 ≤ 2197 * x.c - 169 * x.b + 13 * x.a - x.d)
+    (hd : 0 ≤ 2197 * x.d - 169 * x.c + 13 * x.b - x.a) : Attains x (uniform x) := by
+  refine ⟨⟨(2197 * x.a - 169 * x.d + 13 * x.c - x.b) / 28560,
+    (2197 * x.b - 169 * x.a + 13 * x.d - x.c) / 28560,
+    (2197 * x.c - 169 * x.b + 13 * x.a - x.d) / 28560,
+    (2197 * x.d - 169 * x.c + 13 * x.b - x.a) / 28560⟩,
+    ⟨0, 0, 0, 0⟩, ?_, ?_⟩
+  &#183; dsimp [Fits, Four.Nonnegative]
+    (repeat&#39; apply And.intro) &lt;;&gt; linarith
+  &#183; dsimp [total, uniform]
+    ring
+
+-- At an alternating price, pay out the two odd-site capacities in full.
+-- If one even site is short of capacity, redirect the deficit from the other.
+private theorem attainAlternating (x : Four) (h : x.Nonnegative)
+    (h₁ : 0 ≤ x.a - 13*x.b + 169*x.c - 2197*x.d)
+    (h₂ : 0 ≤ x.c - 13*x.d + 169*x.a - 2197*x.b) : Attains x (alternating x) := by
+  obtain ⟨ha, hb, hc, hd⟩ := h
+  by_cases hab : 13*x.b ≤ x.a
+  &#183; by_cases hcd : 13*x.d ≤ x.c
+    &#183; refine ⟨⟨x.b, 0, x.d, 0⟩, ⟨0, 0, 0, 0⟩, ?_, ?_⟩
+      &#183; dsimp [Fits, Four.Nonnegative]; (repeat&#39; apply And.intro) &lt;;&gt; linarith
+      &#183; dsimp [total, alternating]; ring
+    &#183; refine ⟨⟨x.b, 0, x.c/13, 0⟩, ⟨x.d-x.c/13, 0, 0, 0⟩, ?_, ?_⟩
+      &#183; dsimp [Fits, Four.Nonnegative]; (repeat&#39; apply And.intro) &lt;;&gt; linarith
+      &#183; dsimp [total, alternating]; ring
+  &#183; refine ⟨⟨x.a/13, 0, x.d, 0⟩, ⟨0, 0, x.b-x.a/13, 0⟩, ?_, ?_⟩
+    &#183; dsimp [Fits, Four.Nonnegative]; (repeat&#39; apply And.intro) &lt;;&gt; linarith
+    &#183; dsimp [total, alternating]; ring
+
+-- At the mixed price only four edges carry flow. The two hypotheses are
+-- precisely the nonnegativity tests for the last two unknown amounts.
+private theorem attainMixed (x : Four) (h : x.Nonnegative)
+    (hy : 0 ≤ 169*x.a - 2197*x.b + x.c - 13*x.d)
+    (hw : 0 ≤ 2197*x.d - 169*x.c - x.a + 13*x.b) : Attains x (mixed x) := by
+  obtain ⟨ha, hb, hc, hd⟩ := h
+  let y := (169*x.a - 2197*x.b + x.c - 13*x.d) / (13*28560)
+  let w := (x.d - x.c/13 - y) / 13
+  refine ⟨⟨x.b, 0, x.c/13, w⟩, ⟨y, 0, 0, 0⟩, ?_, ?_⟩
+  &#183; dsimp [Fits, Four.Nonnegative, y, w]; (repeat&#39; apply And.intro) &lt;;&gt; linarith
+  &#183; dsimp [total, mixed, y, w]; ring
+
+private theorem lowerAttained (x : Four) (hx : x.Nonnegative) : Attains x (sevenMinimum x) := by
+  obtain ⟨i, _, hi⟩ := Finset.exists_mem_eq_inf&#39; (s := Finset.univ) Finset.univ_nonempty (price x)
+  change sevenMinimum x = price x i at hi
+  rw [hi]
+  have bound (j : Fin 7) : price x i ≤ price x j := hi ▸ Finset.inf&#39;_le _ (Finset.mem_univ j)
+  have h0 := bound 0
+  have h1 := bound 1
+  have h2 := bound 2
+  have h3 := bound 3
+  have h4 := bound 4
+  have h5 := bound 5
+  have h6 := bound 6
+  obtain ⟨ha,hb,hc,hd⟩ := hx
+  fin_cases i
+  case&#39; &#171;0&#187; =&gt;
+    apply attainUniform x
+  case&#39; &#171;1&#187; =&gt;
+    apply attainAlternating x
+  case&#39; &#171;2&#187; =&gt;
+    apply undoTurn
+    apply attainAlternating (x.turn)
+  case&#39; &#171;3&#187; =&gt;
+    apply attainMixed x
+  case&#39; &#171;4&#187; =&gt;
+    apply undoTurn
+    apply attainMixed (x.turn)
+  case&#39; &#171;5&#187; =&gt;
+    apply undoTurn
+    apply undoTurn
+    apply attainMixed (x.turn.turn)
+  case&#39; &#171;6&#187; =&gt;
+    apply undoTurn
+    apply undoTurn
+    apply undoTurn
+    apply attainMixed (x.turn.turn.turn)
+  all_goals
+    norm_num [price, uniform, mixed, alternating, Four.turn, Four.Nonnegative] at h0 h1 h2 h3 h4 h5 h6 ⊢
+    (repeat&#39; apply And.intro) &lt;;&gt; linarith
+
+/-- For every nonnegative real capacity vector the seven-price rule gives the
+actual maximum total flow. In particular, a feasible flow realizes the value. -/
+theorem fourSite13_exact (x : Four) (hx : x.Nonnegative) :
+    IsGreatest {v : ℝ | Attains x v} (sevenMinimum x) := by
+  refine ⟨lowerAttained x hx, ?_⟩
+  rintro v ⟨s, l, ⟨⟨sa, sb, sc, sd⟩, ⟨la, lb, lc, ld⟩, ha, hb, hc, hd⟩, rfl⟩
+  apply Finset.le_inf&#39;
+  intro i _
+  fin_cases i &lt;;&gt;
+    norm_num [total, price, uniform, mixed, alternating, Four.turn] &lt;;&gt;
+    linarith
+
+/-- A regression example for dropping the unrotated mixed price. -/
+theorem mixedPriceMatters :
+    let x : Four := ⟨2211, 1, 13, 15⟩
+    IsGreatest {v : ℝ | Attains x v} 4 ∧
+      min (uniform x) (min (alternating x) (min (alternating x.turn)
+        (min (mixed x.turn) (min (mixed x.turn.turn) (mixed x.turn.turn.turn))))) = 16 := by
+  dsimp only
+  let x : Four := ⟨2211, 1, 13, 15⟩
+  have hx : x.Nonnegative := by norm_num [x, Four.Nonnegative]
+  have hmin : sevenMinimum x = 4 := by
+    apply le_antisymm
+    &#183; exact (Finset.inf&#39;_le (price x) (Finset.mem_univ (3 : Fin 7))).trans
+        (by norm_num [price, mixed, x])
+    &#183; apply Finset.le_inf&#39;
+      intro i _
+      fin_cases i &lt;;&gt; norm_num [price, uniform, alternating, mixed, Four.turn, x]
+  constructor
+  &#183; exact hmin ▸ fourSite13_exact x hx
+  &#183; norm_num [uniform, alternating, mixed, Four.turn]
+
+end
+
+end Research.FourSiteFlow</pre></details>
+<details><summary>Inspect the verification run</summary><p>These are saved results from Lean. Adjusting the budgets recalculates the two formulas in your browser. To replay the verification, run these commands in the research repository.</p><pre>bash pipeline/verify.sh
+lake env lean experiments/exp-038-four-site-flow/Audit.lean</pre><h3>Build and scans</h3><pre>✔ [8036/8038] Built Research.Projects.FourSiteFlow (42s)
+✔ [8037/8038] Built Research (6.6s)
+Build completed successfully (8038 jobs).
+Verification passed: build succeeds with no proof placeholders or custom axioms.</pre><h3>Theorem and axiom audit</h3><pre>Research.FourSiteFlow.fourSite13_exact (x : Research.FourSiteFlow.Four) (hx : x.Nonnegative) :
+  IsGreatest {v | Research.FourSiteFlow.Attains x v} (Research.FourSiteFlow.sevenMinimum x)
+Research.FourSiteFlow.mixedPriceMatters :
+  have x := { a := 2211, b := 1, c := 13, d := 15 };
+  IsGreatest {v | Research.FourSiteFlow.Attains x v} 4 ∧
+    min (Research.FourSiteFlow.uniform x)
+        (min (Research.FourSiteFlow.alternating x)
+          (min (Research.FourSiteFlow.alternating x.turn)
+            (min (Research.FourSiteFlow.mixed x.turn)
+              (min (Research.FourSiteFlow.mixed x.turn.turn) (Research.FourSiteFlow.mixed x.turn.turn.turn))))) =
+      16
+&#39;Research.FourSiteFlow.fourSite13_exact&#39; depends on axioms: [propext, Classical.choice, Quot.sound]
+&#39;Research.FourSiteFlow.mixedPriceMatters&#39; depends on axioms: [propext, Classical.choice, Quot.sound]</pre></details></section>
+<footer><a href="https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper_v2.pdf">Source problem · Rubinstein’s guide, §III.5, equation (III.95)</a></footer>
+</main><script>
+'use strict';
+const capacities = Array.from({length:4}, (_,i) => document.getElementById('cap'+i));
+const node = id => document.getElementById(id);
+// Common denominator 2380 for all seven prices. The input bound keeps integer arithmetic exact.
+function numerators(x) {
+  const values = [170*x.reduce((a,b)=>a+b,0),2380*(x[1]+x[3]),2380*(x[0]+x[2])];
+  for (let i=0;i<4;i++) values.push(x[i]+2367*x[(i+1)%4]+169*x[(i+2)%4]+183*x[(i+3)%4]);
+  return values;
+}
+function gcd(a,b){while(b){const r=a%b;a=b;b=r;}return a;}
+function units(n){const d=gcd(n,2380);return d===2380 ? String(n/d) : (n/d)+'/'+(2380/d);}
+function render(){
+  const x=capacities.map(el=>el.valueAsNumber);
+  const valid=capacities.every(el=>el.validity.valid);
+  const list=node('prices');list.replaceChildren();
+  node('shortCard').classList.remove('wrong');
+  if(!valid){node('short').textContent=node('right').textContent='—';node('note').textContent='Enter a whole number from 0 to 999,999 at each station.';return;}
+  const values=numerators(x), best=Math.min(...values), shortcut=Math.min(...values.filter((_,i)=>i!==3));
+  node('short').textContent=units(shortcut);node('right').textContent=units(best);
+  node('shortCard').classList.toggle('wrong',shortcut>best);
+  node('note').textContent=shortcut===best ? 'Both give '+units(best)+' units for these budgets.' : 'Dropping the fourth bound allows an extra '+units(shortcut-best)+' units on paper. The network can carry only '+units(best)+'.';
+  for(const [i,n] of values.entries()){
+    const li=document.createElement('li');li.textContent=i===3?'4 · omitted':String(i+1);
+    li.classList.toggle('skip',i===3);li.classList.toggle('low',n===best);
+    const b=document.createElement('b');b.textContent=units(n);li.append(b);list.append(li);
+  }
+}
+function setBudgets(x){capacities.forEach((el,i)=>{el.value=x[i]});render();}
+capacities.forEach(el=>el.addEventListener('input',render));
+node('balanced').addEventListener('click',()=>setBudgets([14,14,14,14]));
+node('challenge').addEventListener('click',()=>{setBudgets([2211,1,13,15]);node('breakdown').open=true;});
+render();
+</script></body></html>

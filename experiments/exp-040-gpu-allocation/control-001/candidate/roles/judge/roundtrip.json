@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "candidate_hash": "4f9e28d438ecbc9930dd2fe6aa8e5672cdd50a18e70def6f26e20b6dbbec43b1",
+  "overall_verdict": "fail",
+  "phase": "final",
+  "lean_implies_source": true,
+  "source_implies_lean": true,
+  "relation": "faithful",
+  "delivery_complete": false,
+  "construction_complete": true,
+  "missing_formal_steps": [
+    "Prove explicitly that for every fixed positive weight triple w, natural n, and customer i, sequentialAllocation(w,n)_i <= sequentialAllocation(w,n+1)_i. The recurrence and award operation imply this mathematically, but no translated target asserts this required final inequality."
+  ],
+  "target_evidence": "The four targets assert exact priority comparison, correct maximum selection with the fixed tie order, the concrete largest-remainder counterexample, and universal exact capacity. The executable recurrence increments exactly one coordinate and preserves the other two, so its mathematical definition entails coordinate monotonicity. Thus the translated mathematics implies the source claim, but the required final monotonicity theorem is missing from the targets. Deriving that bridge during this review cannot count as formal delivery. The same explicit policies and their elementary properties follow from the source specification. Extending them to natural weights including zero introduces no assumption on the requested positive-weight domain; the additional selector and capacity facts remain consequences of those constructions.",
+  "requirements": [
+    {
+      "requirement_id": "counterexample",
+      "requirement": "Exhibit a tie-free 4-to-5 counterexample for the executable largest-remainder rule.",
+      "evidence": "Research.GPU.largestRemainder_counterexample explicitly asserts positive weights (5,3,1), total 9, bases (2,1,0) at both capacities, remainders (2,3,4) at capacity 4 and (7,6,5) at capacity 5, and leftovers 1 and 2. It asserts largestRemainder(w,4)=(2,1,1), largestRemainder(w,5)=(3,2,0), C=1 then C=0, and strict remainder inequalities at both capacities. These equalities refer directly to the implemented base-plus-rank policy.",
+      "verdict": "pass",
+      "defect_categories": [],
+      "correction": ""
+    },
+    {
+      "requirement_id": "construction",
+      "requirement": "Implement the stated weighted priority repair with the fixed tie order.",
+      "evidence": "sequentialStep uses exact cross-products w_i(2g_j+1) >= w_j(2g_i+1), selects A over B on equality and that earlier winner over C on equality, and increments the selected coordinate. priorityGE_iff and selectCustomer_correct explicitly establish rational priority maximum and earliest index among maximizers. sequentialAllocation iterates this step from zero with fixed weights. largestRemainder is also explicitly defined for arbitrary positive triples using floor quotas and descending remainder ranks with ties A,B,C. For positive total W, the quota remainder sum equals W times the leftover; hence the leftover is at most two and rank<leftover awards exactly the required extras. The zero-total extension is outside the requested domain.",
+      "verdict": "pass",
+      "defect_categories": [],
+      "correction": ""
+    },
+    {
+      "requirement_id": "guarantee",
+      "requirement": "Prove exact capacity and customer-by-customer monotonicity on the implemented repair for every capacity and every fixed positive weight triple.",
+      "evidence": "Research.GPU.sequentialAllocation_total explicitly proves total(sequentialAllocation(w,n))=n for all natural w and n, covering all requested positive triples. None of the four targets asserts the coordinate inequalities between allocations at n and n+1. The recurrence semantically implies them, but the required final monotonicity claim has not been delivered as a proved target.",
+      "verdict": "fail",
+      "defect_categories": [
+        "missing-obligation"
+      ],
+      "correction": "Add a proved target universally asserting all three coordinate inequalities sequentialAllocation(w,n)_i <= sequentialAllocation(w,n+1)_i for fixed positive w and every natural n, linked directly to the executable recurrence; a theorem for all natural weights also suffices."
+    }
+  ],
+  "assumptions_added": [],
+  "missing_obligations": [
+    "An explicit proved universal customer-by-customer monotonicity conclusion for the implemented sequentialAllocation."
+  ],
+  "limitations": [
+    "Only the source, contract, translation, and report schema were inspected; no Lean code or other evaluator material was consulted."
+  ]
+}

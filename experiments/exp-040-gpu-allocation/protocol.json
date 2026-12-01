@@ -1,0 +1,28 @@
+{
+  "experiment_id": "exp-040-gpu-allocation",
+  "task_id": "three-customer-gpu-allocation",
+  "acceptance_tests": [
+    "Exhibit a tie-free 4-to-5 counterexample for the executable largest-remainder rule.",
+    "Implement the stated weighted priority repair with the fixed tie order.",
+    "Prove exact capacity and customer-by-customer monotonicity on the implemented repair for every capacity and every fixed positive weight triple.",
+    "Pass bash pipeline/verify.sh and record the direct and blind semantic outcomes separately."
+  ],
+  "allowed_tools": "Repo Docker proof pipeline, isolated Lean/Mathlib, model sessions and own same-job feedback. No research memory or Aristotle.",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "medium",
+  "time_limit": {
+    "max_passes": 2,
+    "planner": 120,
+    "formalizer": 300,
+    "prover": 300,
+    "direct_critic": 240,
+    "translator": 240,
+    "judge": 180
+  },
+  "verification_command": "bash pipeline/verify.sh",
+  "design": "Single new task. Stateless condition assigned before launch. No memory comparison.",
+  "condition": "stateless",
+  "artifact_snapshot": [],
+  "starting_commit": "49e10ea5e821ca3d6d95dda76e7b6d36313601a7",
+  "initial_state": "Working tree also contains unrelated uncommitted experiments. Workers start with an import-only project and the new English specification."
+}

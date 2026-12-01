@@ -1,0 +1,34 @@
+{
+  "overall_verdict": "pass",
+  "phase": "final",
+  "target_evidence": "Research/Submission.lean:124-143 proves largestRemainder_counterexample for positive weights (5,3,1). Research/Submission.lean:157-172 proves sequentialAllocation_guarantees for every Triple w, each positive coordinate assumption, and every natural n: exact total n and all three coordinate inequalities from n to n+1, on sequentialAllocation defined at lines 88-90. The positivity assumptions are satisfiable and unnecessary for these invariants; there are no circular assumptions. selectCustomer_correct at lines 106-120 links the executable selector to the required rational priority and tie order.",
+  "requirements": [
+    {
+      "requirement_id": "counterexample",
+      "requirement": "Exhibit a tie-free 4-to-5 counterexample for the executable largest-remainder rule.",
+      "evidence": "Research/Submission.lean:37-61 implements natural-number quota floors, modulo remainders, leftovers and decreasing remainder ranks, with A before B before C on ties. largestRemainder_counterexample at lines 124-143 proves positivity of (5,3,1), total weight 9, bases (2,1,0) at both capacities, remainders (2,3,4) at 4 and (7,6,5) at 5, strict orders at both capacities, leftovers 1 and 2, and complete executable allocations (2,1,1) and (3,2,0). Independent Lean evaluation reproduced both allocations; the counterexample theorem has no axioms.",
+      "verdict": "pass",
+      "defect_categories": [],
+      "correction": ""
+    },
+    {
+      "requirement_id": "construction",
+      "requirement": "Implement the stated weighted priority repair with the fixed tie order.",
+      "evidence": "Research/Submission.lean:64-69 defines rational w/(2*g+1) and exact natural cross multiplication. priorityGE_iff at lines 96-102 proves agreement using positive denominators. selectCustomer at lines 75-77 retains A on an A/B tie, then retains the earlier winner on a tie with C. selectCustomer_correct at lines 106-120 proves maximal rational priority and minimal customer index among tied maximizers. award, sequentialStep and sequentialAllocation at lines 79-90 start empty and award exactly one GPU to that selector per step.",
+      "verdict": "pass",
+      "defect_categories": [],
+      "correction": ""
+    },
+    {
+      "requirement_id": "guarantee",
+      "requirement": "Prove exact capacity and customer-by-customer monotonicity on the implemented repair for every capacity and every fixed positive weight triple.",
+      "evidence": "Research/Submission.lean:146-152 proves exact total increment and coordinate monotonicity for sequentialStep itself. sequentialAllocation_guarantees at lines 157-172 quantifies arbitrary natural-coordinate weights with only 0<w.A, 0<w.B and 0<w.C, and arbitrary n. Induction proves total n; the actual recurrence and step lemma establish all three customer inequalities at n+1. The positive weight hypotheses are unused because these structural guarantees also hold for zero weights, which strengthens rather than weakens the result. Offline /evaluation/verification.json and verification.log report a successful build, no placeholders or unapproved axioms; an independent lake env lean Research/Submission.lean run exited 0. Independent axiom inspection found only standard propext, Classical.choice and Quot.sound dependencies for the selector and guarantee.",
+      "verdict": "pass",
+      "defect_categories": [],
+      "correction": ""
+    }
+  ],
+  "assumptions_added": [],
+  "missing_obligations": [],
+  "limitations": []
+}

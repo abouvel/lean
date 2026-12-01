@@ -1,0 +1,13 @@
+Research.FourSiteFlow.fourSite13_exact (x : Research.FourSiteFlow.Four) (hx : x.Nonnegative) :
+  IsGreatest {v | Research.FourSiteFlow.Attains x v} (Research.FourSiteFlow.sevenMinimum x)
+Research.FourSiteFlow.mixedPriceMatters :
+  have x := { a := 2211, b := 1, c := 13, d := 15 };
+  IsGreatest {v | Research.FourSiteFlow.Attains x v} 4 ∧
+    min (Research.FourSiteFlow.uniform x)
+        (min (Research.FourSiteFlow.alternating x)
+          (min (Research.FourSiteFlow.alternating x.turn)
+            (min (Research.FourSiteFlow.mixed x.turn)
+              (min (Research.FourSiteFlow.mixed x.turn.turn) (Research.FourSiteFlow.mixed x.turn.turn.turn))))) =
+      16
+'Research.FourSiteFlow.fourSite13_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.FourSiteFlow.mixedPriceMatters' depends on axioms: [propext, Classical.choice, Quot.sound]

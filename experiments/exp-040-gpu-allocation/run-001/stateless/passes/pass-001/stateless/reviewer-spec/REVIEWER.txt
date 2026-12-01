@@ -1,0 +1,3 @@
+Audit /spec/source.txt against the candidate. Inspect rounding, ties, the witness and the unrestricted theorems on the actual priority allocation.
+
+Controller hard critic limit: 240 seconds.

@@ -1,0 +1,1 @@
+Formalize /spec/source.txt in Research/Submission.lean. Use kernel-checkable proofs.

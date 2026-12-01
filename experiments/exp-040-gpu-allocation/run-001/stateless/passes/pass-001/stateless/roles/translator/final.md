@@ -1,0 +1,1 @@
+Atomically saved [translation.json](/output/translation.json) with status `complete`, covering all 5 targets and 14 constructions, preserving the exact input hash.

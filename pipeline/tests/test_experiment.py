@@ -232,13 +232,24 @@ class RunnerTests(unittest.TestCase):
         for name in ("projects", "artifacts", "Research", "Research.lean", "output"):
             self.assertFalse((runner.ROOT / name).exists(), name)
 
-    def test_library_sources_preserved_byte_for_byte(self):
+    def test_library_sources_preserved_with_new_project_imports(self):
         before = "bf9b1d012f5a20d1e932d79d5d86a0709f25e69c"
         tree = subprocess.run(["git", "-C", str(runner.ROOT), "ls-tree", "-r", before,
                                "--", "Research", "Research.lean"], check=True, capture_output=True, text=True).stdout
         checked = 0
         for line in tree.splitlines():
             metadata, old = line.split("\t", 1)
+            if old == "Research.lean":
+                historical = subprocess.check_output(
+                    ["git", "show", f"{before}:{old}"], cwd=runner.ROOT)
+                current = (runner.ROOT / "lean" / old).read_bytes()
+                original_lines = set(historical.splitlines(keepends=True))
+                preserved = b"".join(line for line in current.splitlines(keepends=True)
+                                     if not line.startswith(b"import Research.Projects.")
+                                     or line in original_lines)
+                self.assertEqual(preserved, historical)
+                checked += 1
+                continue
             actual = subprocess.run(["git", "-C", str(runner.ROOT), "hash-object", "lean/" + old],
                                     check=True, capture_output=True, text=True).stdout.strip()
             self.assertEqual(actual, metadata.split()[2], old)

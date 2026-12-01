@@ -1,0 +1,24 @@
+{
+  "overall_verdict": "fail",
+  "phase": "completeness",
+  "target_evidence": "Research/Submission.lean:146-154 proves sequentialAllocation_total for every weight triple and natural capacity, without extra assumptions. No declaration proves customer-by-customer monotonicity of sequentialAllocation; the namespace ends at line 156.",
+  "requirements": [
+    {
+      "requirement_id": "guarantee",
+      "requirement": "Prove exact capacity and customer-by-customer monotonicity on the implemented repair for every capacity and every fixed positive weight triple.",
+      "evidence": "Research/Submission.lean:88-90 defines the executable sequentialAllocation. Lines 146-154 prove only its total equals n. The other proved declarations, priorityGE_iff (96-102), selectCustomer_correct (106-120), and largestRemainder_counterexample (124-143), do not establish monotonicity. No monotonicity theorem appears before the file ends at line 156.",
+      "verdict": "fail",
+      "defect_categories": [
+        "missing-obligation"
+      ],
+      "correction": "State and prove that for every fixed positive weight triple w, every natural capacity n, and every Customer i, (sequentialAllocation w n).get i \u2264 (sequentialAllocation w (n + 1)).get i. Retain the proved exact-capacity theorem."
+    }
+  ],
+  "assumptions_added": [],
+  "missing_obligations": [
+    "Customer-by-customer monotonicity of the executable sequentialAllocation for every natural capacity and every fixed positive integer weight triple is not proved."
+  ],
+  "limitations": [
+    "Stopped after the definite completeness failure, as required by the review protocol; no further semantic or offline verification checks were performed."
+  ]
+}

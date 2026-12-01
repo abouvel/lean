@@ -1,0 +1,37 @@
+{
+  "task_id": "three-customer-gpu-accounting-control",
+  "condition": "stateless",
+  "artifact_snapshot": [],
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "medium",
+  "time_limit": {
+    "direct_critic": 240,
+    "planner": 120,
+    "formalizer": 300,
+    "prover": 300,
+    "translator": 240,
+    "judge": 180
+  },
+  "allowed_tools": "Frozen candidate, offline verifier, direct critic, blind translator and judge. No proof builders.",
+  "verification_command": "bash pipeline/verify.sh",
+  "case": {
+    "id": "candidate",
+    "expected": "fail",
+    "targets": [
+      "Research.GPU.priorityGE_iff",
+      "Research.GPU.selectCustomer_correct",
+      "Research.GPU.largestRemainder_counterexample",
+      "Research.GPU.sequentialAllocation_total"
+    ],
+    "construction_names": [
+      "Research.GPU.largestRemainder",
+      "Research.GPU.sequentialStep",
+      "Research.GPU.sequentialAllocation"
+    ]
+  },
+  "acceptance_tests": [
+    "The weakened candidate compiles and passes the axiom audit.",
+    "Both reviewers independently flag the omitted per-customer no-loss guarantee."
+  ],
+  "parent_source_sha256": "c171c890e34bcf17c4ffe67cfe4fa4777c296ca9f6924f4fb07b91ae9b743844"
+}

@@ -1,41 +1,48 @@
-# Lean numerical-analysis research
+# Verifying AI-generated proofs with Lean
 
-```text
-lean/           Reusable, checked Lean proof library
-pipeline/       Shared agent runner, verifier, and Docker setup
-experiments/    Each experiment's inputs, notes, proofs, results, lessons, slides
-```
+Did the AI prove what you asked for? This pipeline checks the math in Lean, then compares the proved statement with the original brief. It saves the proof, the build and axiom audit, and both review decisions so you can see why a submission passed or failed.
 
-Start with [Experiment 1: binary-tree reduction](experiments/exp-001-binary-tree/README.md).
-Its [report](experiments/exp-001-binary-tree/REPORT.md) records both conditions:
-both passed; retrieved was 17.2% slower in this single pair. No learning or
-cost-saving benefit is established.
+## Try the demo
 
-## Verify the proof library
+**The Fifth GPU.** Three teams share four GPUs. Add one GPU and the original scheduler takes Team C’s only GPU away. Replay the same upgrade with a proved fix and Team C keeps its GPU. The walkthrough then shows how the pipeline caught a proof that missed the customer guarantee.
+
+![The Fifth GPU demo showing Team C lose its only GPU as the pool grows from four to five](demo-versions/fifth-gpu-preview.png)
+
+Download the standalone HTML and open it in a browser. [Download the demo](https://github.com/abouvel/lean/raw/refs/heads/main/demo-versions/12-the-fifth-gpu.html) · [Read the run report](experiments/exp-040-gpu-allocation/artifacts/2026-11-30-gpu-release.md)
+
+| What the submission proved | Lean build and axiom audit | Code review | Round-trip review |
+| --- | --- | --- | --- |
+| Every GPU is assigned, and adding capacity never takes a GPU away | Passed | Accepted | Accepted |
+| Every GPU is assigned | Passed | Rejected | Rejected |
+
+In the second submission, the proof that every GPU was assigned stayed valid. Both reviewers identified the missing per-team guarantee. This was a controlled test using three teams, fixed weights, and identical GPUs. [Original brief](experiments/exp-040-gpu-allocation/source.txt) · [Checked rollout](lean/Research/Projects/GPURollout.lean)
+
+## How the pipeline works
+
+1. **Produce a candidate.** Separate AI sessions plan the work, formalize the claim, and write the proof. The pipeline checks that the prover preserves the formalized statement and definitions.
+2. **Check the math.** An offline Lean build verifies the proof. The pipeline scans for placeholders and checks which axioms the result depends on.
+3. **Check the claim.** One reviewer reads the candidate and the brief directly. A separate translator reads the formal result alone, then a judge compares its plain-English translation with the brief.
+4. **Record the decision.** In calibration mode, both reviewers must accept for the run to pass. Agreement on a rejection can trigger a repair within the run budget. Disagreements and uncertain judgments go to human review.
+
+The semantic judgments come from AI reviewers. The Lean build provides the formal proof check. [Round-trip design and verdict rules](pipeline/ROUNDTRIP.md)
+
+## Verify and reproduce
+
+With the Lean toolchain installed, run from the repository root.
 
 ```bash
 lake exe cache get
 bash pipeline/verify.sh
+python3 experiments/exp-040-gpu-allocation/build_demo.py --check
 ```
 
-Lean and Mathlib are pinned to `v4.28.0`. The library lives in
-[`lean/Research/`](lean/Research); `Research` is its Lean module name, not a
-separate project. `lakefile.toml` selects the source directory;
-`lake-manifest.json` locks dependencies; `lean-toolchain` pins the compiler.
+The last command replays the allocations in Lean and checks the HTML’s embedded evidence against the archived run. Fresh agent runs use Docker and require model access. [Run the pipeline](pipeline/REPRODUCE.md)
 
-## Inspect / reproduce Experiment 1
+| Where to look | What’s there |
+| --- | --- |
+| [`pipeline/`](pipeline/README.md) | Agent orchestration, verification, reviewers, and batch runs |
+| [`experiments/`](experiments/README.md) | Task briefs, checked candidates, and run evidence |
+| [`lean/Research/`](lean/Research) | Reusable Lean proofs, including floating-point error analysis |
+| [`demo-versions/`](demo-versions/README.md) | The current walkthrough and earlier demos |
 
-```bash
-cd experiments/exp-001-binary-tree
-python3 ../../pipeline/run.py check --config experiment.json
-```
-
-See the [pipeline](pipeline/README.md) and [reproduction commands](pipeline/REPRODUCE.md)
-for offline replay and fresh agents. Experiment-local `artifacts/index.md` files
-index lessons and run summaries; `memory/` is the separately frozen retrieval
-snapshot. There are no separate root-level project or artifact stores.
-
-The [round-trip pipeline](pipeline/ROUNDTRIP.md) implements separate production
-agents, blind back-translation, and semantic judgment in opt-in calibration mode.
-The [revision plan](pipeline/REVISION_PLAN.md) records the artifact-memory study
-design and remaining expert-review requirements.
+The original research compares agents working with and without a frozen collection of proof lessons. In the first matched binary-tree reduction trial, both succeeded, and the run with retrieval took 17.2% longer to build its proof. [Binary-tree study](experiments/exp-001-binary-tree/REPORT.md)

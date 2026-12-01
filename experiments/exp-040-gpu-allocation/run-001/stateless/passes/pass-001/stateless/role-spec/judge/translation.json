@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "candidate_hash": "d1dcd556a467d2b76764865d9c1949424b1fdea861789b45dcf08069184d2954",
+  "status": "complete",
+  "statement": "The data define three customer labels and unconstrained natural-number triples, a quota-and-remainder allocation formula, and a sequential allocation that repeatedly increments the label maximizing w_i/(2g_i+1), with ties ordered A,B,C. The targets state equivalence of integer and rational priority comparison, correctness of the selector, explicit numerical results showing a decrease in C under the quota construction from n=4 to n=5, and total and coordinate monotonicity properties for sequential updates and their recurrence. Throughout, N={0,1,2,...}, I={A,B,C}, t_i denotes the field of triple t at label i, T(t)=t_A+t_B+t_C, and [P] is the indicator of P. All triples range over N^3 unless a hypothesis is explicitly stated.",
+  "targets": [
+    {
+      "name": "Research.GPU.priorityGE_iff",
+      "statement": "For every w,g in N^3 and i,j in I, priorityGE(w,g,i,j) if and only if priority(w,g,j)<=priority(w,g,i). Explicitly, w_i(2g_j+1)>=w_j(2g_i+1) if and only if w_j/(2g_j+1)<=w_i/(2g_i+1), with fractions in Q. No positivity hypotheses are imposed."
+    },
+    {
+      "name": "Research.GPU.selectCustomer_correct",
+      "statement": "For every w,g in N^3, put x=selectCustomer(w,g). Both assertions hold: for every i in I, priority(w,g,i)<=priority(w,g,x); and for every i in I, if priority(w,g,i)=priority(w,g,x), then index(x)<=index(i). Here index(A)=0, index(B)=1, index(C)=2. Thus the defined two-comparison selector maximizes rational priority and chooses the earliest label among ties. There are no positivity hypotheses."
+    },
+    {
+      "name": "Research.GPU.largestRemainder_counterexample",
+      "statement": "A closed conjunction with no parameters or hypotheses: for w=exampleWeights=(5,3,1), PositiveWeights(w) holds, meaning 0<w_A, 0<w_B, 0<w_C; T(w)=9; quotaBases(w,4)=(2,1,0); quotaBases(w,5)=(2,1,0); quotaRemainders(w,4)=(2,3,4); quotaRemainders(w,5)=(7,6,5); leftover(w,4)=1; leftover(w,5)=2. Writing r4=quotaRemainders(w,4), r5=quotaRemainders(w,5), it also asserts r4_A<r4_B, r4_B<r4_C, r5_C<r5_B, r5_B<r5_A. For the actual rank-based construction it asserts largestRemainder(w,4)=(2,1,1) and largestRemainder(w,5)=(3,2,0). It further explicitly asserts (largestRemainder(w,4))_C=1, (largestRemainder(w,5))_C=0, and (largestRemainder(w,5))_C<(largestRemainder(w,4))_C. Thus this concrete increase of n from 4 to 5 decreases the C coordinate."
+    },
+    {
+      "name": "Research.GPU.sequentialStep_invariants",
+      "statement": "For every w,g in N^3, both T(sequentialStep(w,g))=T(g)+1 and, for every i in I, g_i<=(sequentialStep(w,g))_i. These statements concern precisely the update award(g,selectCustomer(w,g)). No positivity hypotheses are imposed."
+    },
+    {
+      "name": "Research.GPU.sequentialAllocation_guarantees",
+      "statement": "For every w in N^3, if 0<w_A, 0<w_B, and 0<w_C, then for every n in N all four assertions hold: T(sequentialAllocation(w,n))=n; (sequentialAllocation(w,n))_A<=(sequentialAllocation(w,n+1))_A; (sequentialAllocation(w,n))_B<=(sequentialAllocation(w,n+1))_B; and (sequentialAllocation(w,n))_C<=(sequentialAllocation(w,n+1))_C. This concerns the recurrence starting at the zero triple and applying sequentialStep once per increment of n. There is no upper bound on n or any other hypothesis."
+    }
+  ],
+  "constructions": [
+    {
+      "name": "Research.GPU.Customer",
+      "description": "An inductive data type with exactly three distinct nullary constructors Customer.A, Customer.B, Customer.C. It represents the label set I={A,B,C}, with no fields or attached numerical data. The supplied auxiliary index maps A,B,C to 0,1,2 respectively. It is a data type, not an allocation algorithm."
+    },
+    {
+      "name": "Research.GPU.Triple",
+      "description": "A record presented as an inductive type with one constructor Triple.mk : N -> N -> N -> Triple and fields A,B,C, all in N. It represents an arbitrary ordered triple (t_A,t_B,t_C). The supplied get(t,i) selects the corresponding coordinate, and total(t)=t_A+t_B+t_C. No positivity or fixed-total constraint is part of this data type, which is used for weights, counts, bases, and remainders. It is not an algorithm."
+    },
+    {
+      "name": "Research.GPU.quotaBases",
+      "description": "A function N^3 x N -> N^3. For every w,n, with W=T(w), coordinate i is (n*w_i) div W using natural-number division. When W>0 this equals floor(n*w_i/W). It has no positivity or nonzero-total precondition. Natural-number division by zero is 0, so the zero weight triple gives the zero output triple for every n."
+    },
+    {
+      "name": "Research.GPU.quotaRemainders",
+      "description": "A function N^3 x N -> N^3. For every w,n, coordinate i is (n*w_i) mod T(w), using natural-number remainder. For positive T(w), these integer remainders satisfy 0<=r_i<T(w); they are not normalized fractions. Modulo zero returns the dividend; since T(w)=0 forces all w_i=0, zero weights give the zero triple. There is no positivity precondition."
+    },
+    {
+      "name": "Research.GPU.leftover",
+      "description": "A function N^3 x N -> N: leftover(w,n)=n-T(quotaBases(w,n)), using truncated natural-number subtraction, equivalently max(n-T(quotaBases(w,n)),0). No input restrictions are imposed. For zero weights this equals n."
+    },
+    {
+      "name": "Research.GPU.remainderRank",
+      "description": "A function N^3 x I -> N. For any r in N^3: remainderRank(r,A)=[r_B>r_A]+[r_C>r_A]; remainderRank(r,B)=[r_A>=r_B]+[r_C>r_B]; remainderRank(r,C)=[r_A>=r_C]+[r_B>=r_C]. Here [P] is 1 when P holds and 0 otherwise. This counts labels ahead of the given label in descending coordinate order, breaking equalities by A before B before C. Ranks are zero based, in {0,1,2}. The input need not come from quotaRemainders."
+    },
+    {
+      "name": "Research.GPU.largestRemainder",
+      "description": "A function N^3 x N -> N^3. Given w,n, compute b=quotaBases(w,n), r=quotaRemainders(w,n), l=leftover(w,n). Return coordinate b_i+[remainderRank(r,i)<l] for every i in I. It adds at most one to each coordinate, by this formula, with no positivity restriction or assumption l<=3. It does not repeatedly award l units. For zero weights the output is ([0<n],[1<n],[2<n]), so its entire domain carries no automatic total-n guarantee. The counterexample target evaluates this exact construction at (5,3,1), for n=4 and n=5."
+    },
+    {
+      "name": "Research.GPU.priority",
+      "description": "A function N^3 x N^3 x I -> Q: priority(w,g,i)=w_i/(2g_i+1), interpreting numerator and denominator in Q. It is defined for all nonnegative integer triples w,g, including zero weights. The denominator is always at least 1."
+    },
+    {
+      "name": "Research.GPU.priorityGE",
+      "description": "A proposition-valued relation: for every w,g in N^3 and i,j in I, priorityGE(w,g,i,j) means w_i*(2g_j+1)>=w_j*(2g_i+1), using natural-number arithmetic. This is a relation, not a selection or update algorithm. The priorityGE_iff target identifies it with the corresponding rational priority comparison."
+    },
+    {
+      "name": "Research.GPU.selectCustomer",
+      "description": "A function N^3 x N^3 -> I. For given w,g, first choose f=A if priorityGE(w,g,A,B), otherwise f=B. Then return f if priorityGE(w,g,f,C), otherwise C. It uses two integer cross-product comparisons. The selectCustomer_correct target says this actual procedure chooses maximum rational priority and breaks ties in the order A,B,C, for arbitrary w,g."
+    },
+    {
+      "name": "Research.GPU.award",
+      "description": "A function N^3 x I -> N^3: award(g,A)=(g_A+1,g_B,g_C), award(g,B)=(g_A,g_B+1,g_C), award(g,C)=(g_A,g_B,g_C+1). It increments the specified coordinate only, and performs no weight comparison or selection."
+    },
+    {
+      "name": "Research.GPU.sequentialStep",
+      "description": "A function N^3 x N^3 -> N^3 defined for all w,g by sequentialStep(w,g)=award(g,selectCustomer(w,g)). It chooses from the current counts g using weights w and increments the selected coordinate by one. Its invariants target concerns this single update."
+    },
+    {
+      "name": "Research.GPU.sequentialAllocation",
+      "description": "A function N^3 x N -> N^3 defined recursively for all w by sequentialAllocation(w,0)=(0,0,0) and, for every n in N, sequentialAllocation(w,n+1)=sequentialStep(w,sequentialAllocation(w,n)). It performs n updates with fixed w, recomputing the selected label from the current triple on each update. The definition requires no positivity; the guarantees target separately assumes all three weights positive."
+    },
+    {
+      "name": "Research.GPU.exampleWeights",
+      "description": "The fixed triple with fields A=5, B=3, C=1, made by Triple.mk. This exact triple is used throughout largestRemainder_counterexample."
+    }
+  ],
+  "assumptions": [
+    "All natural-number parameters and fields are nonnegative integers; all customer parameters range over exactly A,B,C; priorities are rational numbers. There are no additional implicit parameters or domain restrictions.",
+    "The only hypotheses in the listed target statements are w_A>0, w_B>0, w_C>0 in sequentialAllocation_guarantees, followed by universal quantification over n in N. PositiveWeights(w) is defined as the conjunction of these three inequalities.",
+    "priorityGE_iff, selectCustomer_correct, and sequentialStep_invariants have no positivity hypotheses and quantify over all their inputs. largestRemainder_counterexample has no parameters or hypotheses; positivity of its concrete weights is a conclusion.",
+    "Natural-number subtraction is truncated at zero, division by zero is zero, and remainder modulo zero is the dividend. The quota definitions impose no nonzero-total assumption."
+  ],
+  "missing_context": []
+}

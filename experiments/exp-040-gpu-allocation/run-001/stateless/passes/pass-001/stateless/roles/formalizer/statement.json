@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "targets": [
+    "Research.GPU.priorityGE_iff",
+    "Research.GPU.selectCustomer_correct",
+    "Research.GPU.largestRemainder_counterexample",
+    "Research.GPU.sequentialStep_invariants",
+    "Research.GPU.sequentialAllocation_guarantees"
+  ],
+  "construction_names": [
+    "Research.GPU.Customer",
+    "Research.GPU.Triple",
+    "Research.GPU.quotaBases",
+    "Research.GPU.quotaRemainders",
+    "Research.GPU.leftover",
+    "Research.GPU.remainderRank",
+    "Research.GPU.largestRemainder",
+    "Research.GPU.priority",
+    "Research.GPU.priorityGE",
+    "Research.GPU.selectCustomer",
+    "Research.GPU.award",
+    "Research.GPU.sequentialStep",
+    "Research.GPU.sequentialAllocation",
+    "Research.GPU.exampleWeights"
+  ],
+  "source_mapping": "Original /spec/source.txt and /spec/source.pdf copied unchanged to Research/source.txt and Research/source.pdf. All definitions and theorem statements are in Research/Submission.lean. largestRemainder implements integer quota bases, decreasing remainder rank, A/B/C ties, and at most one extra per customer. largestRemainder_counterexample proves positive weights (5,3,1), both base/remainder triples, strict remainder orders (hence pairwise distinctness), leftovers, complete allocations (2,1,1) at 4 and (3,2,0) at 5, and C loss from 1 to 0. priorityGE_iff and selectCustomer_correct specify exact rational priority maximization and A/B/C tie order for the executable cross-multiplication tournament. sequentialStep_invariants states one-unit total increase and coordinate monotonicity. sequentialAllocation_guarantees states total n and all three successor inequalities for the executable recursion, with three explicit positive-weight hypotheses and arbitrary n. Statement revision record: initial formalization, no prior statement revised; /spec/feedback.json was absent. The concrete counterexample is proved by decide; remaining theorem proofs are temporary sorry scaffolding for the next proof role. No construction definition contains sorry."
+}

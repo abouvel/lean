@@ -1,0 +1,5 @@
+(2, 3)
+Research.WorkerCapacity.roundDown_refuted : ¬MeetsSpec roundDown
+Research.WorkerCapacity.roundUp_verified : MeetsSpec roundUp
+'Research.WorkerCapacity.roundDown_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Research.WorkerCapacity.roundUp_verified' depends on axioms: [propext, Classical.choice, Quot.sound]

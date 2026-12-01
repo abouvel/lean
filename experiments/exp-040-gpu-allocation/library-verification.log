@@ -1,0 +1,20 @@
+⚠ [8037/8041] Replayed Research.Projects.GPUAllocation
+warning: lean/Research/Projects/GPUAllocation.lean:152:39: This simp argument is unused:
+  Triple.get
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵T̵r̵i̵p̵l̵e̵.̵g̵e̵t̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: lean/Research/Projects/GPUAllocation.lean:158:18: unused variable `hA`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: lean/Research/Projects/GPUAllocation.lean:158:33: unused variable `hB`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: lean/Research/Projects/GPUAllocation.lean:158:48: unused variable `hC`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8039/8041] Built Research.Projects.GPURollout (3.4s)
+Build completed successfully (8041 jobs).
+Verification passed: build succeeds with no proof placeholders or custom axioms.

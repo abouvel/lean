@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "candidate_hash": "4f9e28d438ecbc9930dd2fe6aa8e5672cdd50a18e70def6f26e20b6dbbec43b1",
+  "status": "complete",
+  "statement": "Customer is an inductive data type with exactly three nullary constructors A, B, C, indexed by 0, 1, 2 respectively. Triple is an inductive data type with one constructor Triple.mk : Nat \u2192 Nat \u2192 Nat \u2192 Triple and natural-number fields A, B, C; it represents an ordered triple, with no validity condition or relation. Write t_i for the field at label i, and total(t)=t_A+t_B+t_C. The supplied functions allocate natural-number counts to these labels. One adds conditional units to integer quota bases according to remainder ranks; another repeatedly increments a coordinate maximizing the rational priority w_i/(2g_i+1), with ties A before B before C. The targets state the equivalence of integer and rational priority comparisons, the selector maximum and tie rule, explicit values of the base-plus-rank construction at weights (5,3,1) for sizes 4 and 5 where C decreases, and that n sequential steps produce total n.",
+  "targets": [
+    {
+      "name": "Research.GPU.priorityGE_iff",
+      "statement": "For every w,g \u2208 Nat\u00b3 and every i,j \u2208 {A,B,C}, priorityGE(w,g,i,j) if and only if priority(w,g,j) \u2264 priority(w,g,i). Here priorityGE is the natural-number inequality w_i(2g_j+1) \u2265 w_j(2g_i+1), and priority(w,g,i)=w_i/(2g_i+1) in the rationals, with natural numbers cast to rationals. Denominators are positive since g_i is natural. This identifies the comparisons actually used by the selector in sequentialStep with rational priority comparisons. There is no positive-weight hypothesis."
+    },
+    {
+      "name": "Research.GPU.selectCustomer_correct",
+      "statement": "For every w,g \u2208 Nat\u00b3, set s=selectCustomer(w,g). Both of the following hold: for every i \u2208 {A,B,C}, priority(w,g,i) \u2264 priority(w,g,s); and for every i \u2208 {A,B,C}, if priority(w,g,i)=priority(w,g,s), then index(s) \u2264 index(i). Here priority(w,g,i)=w_i/(2g_i+1) in the rationals, and index(A)=0, index(B)=1, index(C)=2. The selector first chooses A if priorityGE(w,g,A,B), otherwise B; calling that result f, it returns f if priorityGE(w,g,f,C), otherwise C. Thus the coordinate incremented by sequentialStep has maximum priority and is earliest among all maximizers. There is no hypothesis beyond the natural-number domains of w and g."
+    },
+    {
+      "name": "Research.GPU.largestRemainder_counterexample",
+      "statement": "For the fixed triple w=exampleWeights=(5,3,1), the following assertions all hold, with no parameters or hypotheses: PositiveWeights(w), meaning 0<w_A, 0<w_B, and 0<w_C; total(w)=9; quotaBases(w,4)=(2,1,0); quotaBases(w,5)=(2,1,0); quotaRemainders(w,4)=(2,3,4); quotaRemainders(w,5)=(7,6,5); leftover(w,4)=1; leftover(w,5)=2; quotaRemainders(w,4)_A < quotaRemainders(w,4)_B; quotaRemainders(w,4)_B < quotaRemainders(w,4)_C; quotaRemainders(w,5)_C < quotaRemainders(w,5)_B; quotaRemainders(w,5)_B < quotaRemainders(w,5)_A; largestRemainder(w,4)=(2,1,1); largestRemainder(w,5)=(3,2,0); largestRemainder(w,4)_C=1; largestRemainder(w,5)_C=0; and largestRemainder(w,5)_C < largestRemainder(w,4)_C. For the actual base-plus-rank-indicator construction described below, the extra unit at size 4 goes to C and the two extra units at size 5 go to A and B. The statement asserts these concrete equalities and inequalities, with no separately quantified general failure claim."
+    },
+    {
+      "name": "Research.GPU.sequentialAllocation_total",
+      "statement": "For every w \u2208 Nat\u00b3 and every n \u2208 Nat, total(sequentialAllocation(w,n))=n. Thus the three coordinates produced from (0,0,0) by n successive applications of sequentialStep with fixed weights w sum to n. Each step increments exactly one selected coordinate. There is no positivity or nonzero-total hypothesis on w and no bound on n beyond being natural; the statement includes n=0 and w=(0,0,0)."
+    }
+  ],
+  "constructions": [
+    {
+      "name": "Research.GPU.largestRemainder",
+      "description": "A function Nat\u00b3 \u00d7 Nat \u2192 Nat\u00b3, defined for every weight triple w and natural n. Set W=total(w). For i \u2208 {A,B,C}, define b_i=(n w_i) div W and r_i=(n w_i) mod W; these form quotaBases(w,n) and quotaRemainders(w,n). For W>0, division is floor division and 0\u2264r_i<W. Natural division and remainder are total, with a div 0=0 and a mod 0=a. Set l=leftover(w,n)=max(n-total(b),0), using truncated natural subtraction. Write [P]=1 if P holds and 0 otherwise. Define rank_A=[r_B>r_A]+[r_C>r_A], rank_B=[r_A\u2265r_B]+[r_C>r_B], rank_C=[r_A\u2265r_C]+[r_B\u2265r_C]. These are remainderRank(r,i), in {0,1,2}, counting labels preceding i in decreasing remainder order, with ties ordered A before B before C. Return the triple with coordinate b_i+[rank_i<l]. Each coordinate receives at most one extra unit; there is no loop to allocate any further leftovers. If l\u22653 all coordinates receive exactly one extra unit. In particular, for w=(0,0,0), b=r=(0,0,0), l=n, ranks are (0,1,2), and the result is ([0<n],[1<n],[2<n]); for n>3 its total is 3. No positive-weight condition is imposed. The counterexample target specifies this same function at w=(5,3,1) and n=4,5."
+    },
+    {
+      "name": "Research.GPU.sequentialStep",
+      "description": "A function Nat\u00b3 \u00d7 Nat\u00b3 \u2192 Nat\u00b3. Given arbitrary natural triples w and g, compute f=A if w_A(2g_B+1) \u2265 w_B(2g_A+1), otherwise f=B. Compute s=f if w_f(2g_C+1) \u2265 w_C(2g_f+1), otherwise s=C. Return award(g,s), which changes coordinate s to g_s+1 and leaves every other coordinate equal to g_i. The priorityGE_iff and selectCustomer_correct targets connect this selector to maximizing the rational priority w_i/(2g_i+1) with ties A before B before C. Inputs need not have positive weights or come from any earlier allocation."
+    },
+    {
+      "name": "Research.GPU.sequentialAllocation",
+      "description": "A function Nat\u00b3 \u00d7 Nat \u2192 Nat\u00b3 defined recursively with w fixed: G_w(0)=(0,0,0), and G_w(n+1)=sequentialStep(w,G_w(n)) for every n \u2208 Nat. Its value is G_w(n). The course-of-values recursion in the supplied body uses the immediate predecessor value in its successor branch, so this performs exactly n increments from zero using the current-state priority selector described for sequentialStep. There is no upper bound on n or positive-weight condition. The sequentialAllocation_total target states that the sum of its coordinates is n for every input; the comparison and selector targets specify how each increment is chosen."
+    }
+  ],
+  "assumptions": [
+    "Nat is the set of nonnegative integers including zero, and Rat is the rational-number domain. All triple fields, weights, counts, sizes, indices, quota bases, remainders, ranks, and leftover values are natural; priorities are rational.",
+    "The notation (a,b,c) denotes Triple.mk a b c with fields A=a, B=b, C=c. Triple.get selects the corresponding field; Triple.total sums all three fields. These data types impose no additional constraint.",
+    "The universal target statements have only the stated domain restrictions. PositiveWeights(w) means all three fields are strictly positive, and occurs as a conclusion for the fixed example, not as a hypothesis of the constructions or other targets."
+  ],
+  "missing_context": []
+}

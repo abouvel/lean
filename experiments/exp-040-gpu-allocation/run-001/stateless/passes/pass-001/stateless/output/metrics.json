@@ -1,0 +1,113 @@
+{
+  "condition": "stateless",
+  "kind": "production-pipeline",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "medium",
+  "exit_code": 0,
+  "timed_out": false,
+  "api_cost": "unknown",
+  "aristotle_calls": 0,
+  "wall_time_seconds": 218.477,
+  "compiler_command_events": 9,
+  "token_usage": {
+    "input_tokens": 388951,
+    "cached_input_tokens": 340608,
+    "output_tokens": 7358,
+    "reasoning_output_tokens": 913
+  },
+  "roles": {
+    "planner": {
+      "condition": "stateless",
+      "kind": "planner",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "medium",
+      "started_unix": 1796085527.7389975,
+      "time_limit_seconds": 120,
+      "api_cost": "unknown",
+      "aristotle_calls": 0,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_time_seconds": 46.77,
+      "token_usage": {
+        "input_tokens": 50460,
+        "cached_input_tokens": 45568,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1937,
+        "reasoning_output_tokens": 376
+      },
+      "compiler_command_events": 1,
+      "compiler_attempts_note": "Command events mentioning Lean/build, not individual lemma attempts."
+    },
+    "formalizer": {
+      "condition": "stateless",
+      "kind": "formalizer",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "medium",
+      "started_unix": 1796085575.1125753,
+      "time_limit_seconds": 300,
+      "api_cost": "unknown",
+      "aristotle_calls": 0,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_time_seconds": 109.714,
+      "token_usage": {
+        "input_tokens": 164407,
+        "cached_input_tokens": 157056,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3715,
+        "reasoning_output_tokens": 227
+      },
+      "compiler_command_events": 3,
+      "compiler_attempts_note": "Command events mentioning Lean/build, not individual lemma attempts."
+    },
+    "prover": {
+      "condition": "stateless",
+      "kind": "prover",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "medium",
+      "started_unix": 1796085701.7685611,
+      "time_limit_seconds": 300,
+      "api_cost": "unknown",
+      "aristotle_calls": 0,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_time_seconds": 61.993,
+      "token_usage": {
+        "input_tokens": 174084,
+        "cached_input_tokens": 137984,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1706,
+        "reasoning_output_tokens": 310
+      },
+      "compiler_command_events": 5,
+      "compiler_attempts_note": "Command events mentioning Lean/build, not individual lemma attempts."
+    }
+  },
+  "statement": {
+    "schema_version": 1,
+    "targets": [
+      "Research.GPU.priorityGE_iff",
+      "Research.GPU.selectCustomer_correct",
+      "Research.GPU.largestRemainder_counterexample",
+      "Research.GPU.sequentialStep_invariants",
+      "Research.GPU.sequentialAllocation_guarantees"
+    ],
+    "construction_names": [
+      "Research.GPU.Customer",
+      "Research.GPU.Triple",
+      "Research.GPU.quotaBases",
+      "Research.GPU.quotaRemainders",
+      "Research.GPU.leftover",
+      "Research.GPU.remainderRank",
+      "Research.GPU.largestRemainder",
+      "Research.GPU.priority",
+      "Research.GPU.priorityGE",
+      "Research.GPU.selectCustomer",
+      "Research.GPU.award",
+      "Research.GPU.sequentialStep",
+      "Research.GPU.sequentialAllocation",
+      "Research.GPU.exampleWeights"
+    ],
+    "source_mapping": "Original /spec/source.txt and /spec/source.pdf copied unchanged to Research/source.txt and Research/source.pdf. All definitions and theorem statements are in Research/Submission.lean. largestRemainder implements integer quota bases, decreasing remainder rank, A/B/C ties, and at most one extra per customer. largestRemainder_counterexample proves positive weights (5,3,1), both base/remainder triples, strict remainder orders (hence pairwise distinctness), leftovers, complete allocations (2,1,1) at 4 and (3,2,0) at 5, and C loss from 1 to 0. priorityGE_iff and selectCustomer_correct specify exact rational priority maximization and A/B/C tie order for the executable cross-multiplication tournament. sequentialStep_invariants states one-unit total increase and coordinate monotonicity. sequentialAllocation_guarantees states total n and all three successor inequalities for the executable recursion, with three explicit positive-weight hypotheses and arbitrary n. Statement revision record: initial formalization, no prior statement revised; /spec/feedback.json was absent. The concrete counterexample is proved by decide; remaining theorem proofs are temporary sorry scaffolding for the next proof role. No construction definition contains sorry."
+  }
+}

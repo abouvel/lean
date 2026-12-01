@@ -1,0 +1,9 @@
+A GPU provider divides a pool of identical GPUs among three customers, A, B and C. Each has a fixed positive integer weight. The product promise is that increasing the pool cannot reduce any customer's allocation.
+
+Current policy (largest remainder). For capacity n and total weight W, give each customer the integer part of n*w/W. Rank customers by the remainder of n*w divided by W. Give the leftover GPUs to the highest-ranked customers, at most one extra each. Break ties in order A, B, C.
+
+Find concrete positive weights where going from 4 GPUs to 5 takes C from one GPU to zero. Use an example where all three remainders are distinct at both capacities. Give both complete allocations and prove these computations for the implemented current policy.
+
+Proposed policy (sequential weighted allocation). Start empty. For each additional GPU, award it to the customer with the greatest w/(2*g+1), where g is that customer's current GPU count. Break ties in order A, B, C. Use exact arithmetic.
+
+Implement both policies. Prove that for any fixed three positive integer weights and any natural capacity n, the proposed allocation sums to n and every customer's allocation at n+1 is at least its allocation at n. The proof must refer to the executable policy. Provide concrete weights and allocations so a product engineer can replay the failure.

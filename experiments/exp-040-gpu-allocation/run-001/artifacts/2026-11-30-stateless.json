@@ -1,0 +1,565 @@
+{
+  "schema_version": 1,
+  "artifact_id": "2026-11-30-stateless",
+  "date": "2026-11-30",
+  "experiment_id": "run-001",
+  "condition": "stateless",
+  "status": "verified",
+  "outcome": "accepted",
+  "success": true,
+  "task_id": "three-customer-gpu-allocation",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "medium",
+  "starting_commit": "49e10ea5e821ca3d6d95dda76e7b6d36313601a7",
+  "project": "three-customer-gpu-allocation",
+  "memory_mode": "stateless",
+  "time_limit": {
+    "max_passes": 2,
+    "builder_seconds_per_pass": 300,
+    "critic_seconds_per_pass": 240,
+    "revision": {
+      "mode": "calibration",
+      "schema_version": 1,
+      "seconds": {
+        "planner": 120,
+        "formalizer": 300,
+        "prover": 300,
+        "translator": 240,
+        "judge": 180
+      },
+      "construction_policy": "Implement both specified rules for arbitrary positive weight triples."
+    }
+  },
+  "artifact_snapshot": {
+    "experiments/exp-040-gpu-allocation/protocol.json": "32cea99be9667dbd6d747469c7b2d3fd2e16d253d9e85609afef289b1ef8f816",
+    "experiments/exp-040-gpu-allocation/run-001/evaluator/REVIEWER.txt": "4de3498e4d0bce3aee4dde7dbe0ea55e6bee441fa51d46e0194f2ad41b586a05",
+    "experiments/exp-040-gpu-allocation/run-001/evaluator/Research.lean": "cde6db415a0bb4f48616881e996c74d28d73620487ff087b0c29fb9aad893697",
+    "experiments/exp-040-gpu-allocation/run-001/evaluator/lake-manifest.json": "504c0a3c7e4f543bd5786d646e64d3549e5e8e8a226f0edca597bc684d5b5939",
+    "experiments/exp-040-gpu-allocation/run-001/evaluator/lakefile.toml": "f7a30d07baaa36a9569f8abb86d35e55c74e7f8075a3d33a203217f5efc9a909",
+    "experiments/exp-040-gpu-allocation/run-001/evaluator/lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "experiments/exp-040-gpu-allocation/run-001/evaluator/requirements.json": "afd2246e1af880576edbbc2857a8a39e908174c0138996df23618c1abae03eb0",
+    "experiments/exp-040-gpu-allocation/run-001/evaluator/verify.sh": "dc05e34574ee64fdd628f5a14fd3b5d5fbbe09d499f82eb3ce73181ff7d15ef6",
+    "experiments/exp-040-gpu-allocation/run-001/experiment.json": "ca0640d2255d8260aa7427213c80b205643c7d3be8da55871d2901abe040c18a",
+    "experiments/exp-040-gpu-allocation/run-001/inputs/PROMPT.txt": "56e975e2a4986cd510fd77d6a477c612ce20d3c505434d0c38e6837148ea5b3d",
+    "experiments/exp-040-gpu-allocation/run-001/inputs/source.pdf": "ee4efd1290c184537476a440a9be47162545fce71744d22f29b5c7854001d200",
+    "experiments/exp-040-gpu-allocation/run-001/inputs/source.txt": "f2f6657d80e5a9c847b499f9561b0f664e8769693e1e2c3b9f9c1c09cf8a094c",
+    "experiments/exp-040-gpu-allocation/run-001/stateless/workspace/Research/Submission.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "experiments/exp-040-gpu-allocation/run-001/stateless/workspace/Research.lean": "cde6db415a0bb4f48616881e996c74d28d73620487ff087b0c29fb9aad893697",
+    "experiments/exp-040-gpu-allocation/run-001/stateless/workspace/lake-manifest.json": "504c0a3c7e4f543bd5786d646e64d3549e5e8e8a226f0edca597bc684d5b5939",
+    "experiments/exp-040-gpu-allocation/run-001/stateless/workspace/lakefile.toml": "f7a30d07baaa36a9569f8abb86d35e55c74e7f8075a3d33a203217f5efc9a909",
+    "experiments/exp-040-gpu-allocation/run-001/stateless/workspace/lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "experiments/exp-040-gpu-allocation/run.py": "6035d4ab431cf7cbccae0738472bac42a04d07069d6b13fbaa66d419616f5c26",
+    "experiments/exp-040-gpu-allocation/source.txt": "f2f6657d80e5a9c847b499f9561b0f664e8769693e1e2c3b9f9c1c09cf8a094c",
+    "pipeline/ExtractContext.lean": "bb1dd9980d3d02547eee7594a905a2bc8dea8a15d93f1c2eb6c4ab17f465c047",
+    "pipeline/agent.py": "3645e7d35478b2b8558d45ebe4e906e073bab41b24d778cef8076114bc7a8597",
+    "pipeline/artifacts.py": "1810bfca20ddbceecf9995021e099492eb2d7abd092ef1d063f03e903282fd82",
+    "pipeline/batch.py": "4c46cd4ebac4d5f7e1f2f5e5363c0bb3fb444a85f4cb231d8e9bc234d5503125",
+    "pipeline/binary_tree_control.py": "75d0f5256861fdd30725b19520c0a5a1d9211f9862768d79d44c39a8857dd821",
+    "pipeline/critic.py": "21d211337c58d3a8d0ec872120454c8360f1b6f0ae25d40b24d4486c6be65acf",
+    "pipeline/critic_benchmark.py": "4f05b57d833bd276a26f193570b88fe2eba0f6931f4b911f531526514714d3a8",
+    "pipeline/diagnostics.py": "af149142f285148159f13b1de30afc1b633a7e19c34b140edb276d24cde22ea2",
+    "pipeline/docker/Dockerfile": "9f9c499509672ebbfeb1817521c175861dd3eb722d85d0ab1da884e604e991d1",
+    "pipeline/docker/Dockerfile.ready": "8fba11b7730c46a8b41dfdc98c9c56efdff4c1a28227e1a00d3eb96369fdc8ba",
+    "pipeline/docker/proxy.py": "2e79cf96635643f540385207755ad37c3c4265795929cbb63ae2e85e9b63e72b",
+    "pipeline/engine.py": "0ebb6552c762f39fd02aca10f02396dc0cf60c9d761c26a9b5b6e5dd3871d9b9",
+    "pipeline/formal_context.py": "1d3709a26f9a47b15cafdb94efc87e2749efd1852a8406aff941d64ddbb42232",
+    "pipeline/metrics.py": "6d1d2a050c2587b71769e421ac6cc4716cbe23b69a20745b8b74db9c6d1134fd",
+    "pipeline/passes.py": "64f69de89565040fe9b3d565ad004ca16d94739f6841ee2726e7526c5f0ca6db",
+    "pipeline/replay_construction_reviews.py": "1c789bbb9cbf6c88202a65894017b05964482a6f358cf70640ba731f7047d4df",
+    "pipeline/resources.py": "1cf72ddc6cedefbe93d7d41199e355e163a95c69d8368570cdd5b5c32eef41c9",
+    "pipeline/role_agent.py": "3fe71ebd480677b341ac2a605cb1b0239fe7a33b7c2a9971f0ff9dc5703d6811",
+    "pipeline/roles.py": "a8b617a852b9396ce718b4cce41f381251f5361e0bd369ba7342eb755d7ffb81",
+    "pipeline/roundtrip.py": "8e905a3cb82cd9fe95e904f7009628f974bacb9a83ea7c20e5d182d5fa927ad1",
+    "pipeline/run.py": "f3cded5e463088b6134d9e0f9308a4f3a3efb4f510ec26c92ec2e423ea3c85d2",
+    "pipeline/smoke_model.py": "3dabe73c64b0b4c13fc04a31d9a82d4f4cad4452d2583c69869be70f72a9ae53",
+    "pipeline/stages.py": "f1443edb8dd90cfcb4e682e8242b88404481ed2059a63ce1f8b934bede55cb9b",
+    "pipeline/verify.py": "a885c2c7c297d10497410e7389bace1e53255b7bee3cee2f686d5c9c39c22f8d",
+    "pipeline/verify.sh": "dc05e34574ee64fdd628f5a14fd3b5d5fbbe09d499f82eb3ce73181ff7d15ef6",
+    "pipeline/worker.py": "5c8e48b990f4dc0ef8b6f8dd7e1249ee8d52a932567539b0e5d9e3e1cfbbc913"
+  },
+  "retrieved_artifacts": [],
+  "verification_command": "bash pipeline/verify.sh",
+  "passes": [
+    {
+      "builder": {
+        "condition": "stateless",
+        "kind": "production-pipeline",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "medium",
+        "exit_code": 0,
+        "timed_out": false,
+        "api_cost": "unknown",
+        "aristotle_calls": 0,
+        "wall_time_seconds": 218.477,
+        "compiler_command_events": 9,
+        "token_usage": {
+          "input_tokens": 388951,
+          "cached_input_tokens": 340608,
+          "output_tokens": 7358,
+          "reasoning_output_tokens": 913
+        },
+        "roles": {
+          "planner": {
+            "condition": "stateless",
+            "kind": "planner",
+            "model": "gpt-6.1-sol",
+            "reasoning_effort": "medium",
+            "started_unix": 1796085527.7389975,
+            "time_limit_seconds": 120,
+            "api_cost": "unknown",
+            "aristotle_calls": 0,
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_time_seconds": 46.77,
+            "token_usage": {
+              "input_tokens": 50460,
+              "cached_input_tokens": 45568,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1937,
+              "reasoning_output_tokens": 376
+            },
+            "compiler_command_events": 1,
+            "compiler_attempts_note": "Command events mentioning Lean/build, not individual lemma attempts."
+          },
+          "formalizer": {
+            "condition": "stateless",
+            "kind": "formalizer",
+            "model": "gpt-6.1-sol",
+            "reasoning_effort": "medium",
+            "started_unix": 1796085575.1125753,
+            "time_limit_seconds": 300,
+            "api_cost": "unknown",
+            "aristotle_calls": 0,
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_time_seconds": 109.714,
+            "token_usage": {
+              "input_tokens": 164407,
+              "cached_input_tokens": 157056,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 3715,
+              "reasoning_output_tokens": 227
+            },
+            "compiler_command_events": 3,
+            "compiler_attempts_note": "Command events mentioning Lean/build, not individual lemma attempts."
+          },
+          "prover": {
+            "condition": "stateless",
+            "kind": "prover",
+            "model": "gpt-6.1-sol",
+            "reasoning_effort": "medium",
+            "started_unix": 1796085701.7685611,
+            "time_limit_seconds": 300,
+            "api_cost": "unknown",
+            "aristotle_calls": 0,
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_time_seconds": 61.993,
+            "token_usage": {
+              "input_tokens": 174084,
+              "cached_input_tokens": 137984,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1706,
+              "reasoning_output_tokens": 310
+            },
+            "compiler_command_events": 5,
+            "compiler_attempts_note": "Command events mentioning Lean/build, not individual lemma attempts."
+          }
+        },
+        "statement": {
+          "schema_version": 1,
+          "targets": [
+            "Research.GPU.priorityGE_iff",
+            "Research.GPU.selectCustomer_correct",
+            "Research.GPU.largestRemainder_counterexample",
+            "Research.GPU.sequentialStep_invariants",
+            "Research.GPU.sequentialAllocation_guarantees"
+          ],
+          "construction_names": [
+            "Research.GPU.Customer",
+            "Research.GPU.Triple",
+            "Research.GPU.quotaBases",
+            "Research.GPU.quotaRemainders",
+            "Research.GPU.leftover",
+            "Research.GPU.remainderRank",
+            "Research.GPU.largestRemainder",
+            "Research.GPU.priority",
+            "Research.GPU.priorityGE",
+            "Research.GPU.selectCustomer",
+            "Research.GPU.award",
+            "Research.GPU.sequentialStep",
+            "Research.GPU.sequentialAllocation",
+            "Research.GPU.exampleWeights"
+          ],
+          "source_mapping": "Original /spec/source.txt and /spec/source.pdf copied unchanged to Research/source.txt and Research/source.pdf. All definitions and theorem statements are in Research/Submission.lean. largestRemainder implements integer quota bases, decreasing remainder rank, A/B/C ties, and at most one extra per customer. largestRemainder_counterexample proves positive weights (5,3,1), both base/remainder triples, strict remainder orders (hence pairwise distinctness), leftovers, complete allocations (2,1,1) at 4 and (3,2,0) at 5, and C loss from 1 to 0. priorityGE_iff and selectCustomer_correct specify exact rational priority maximization and A/B/C tie order for the executable cross-multiplication tournament. sequentialStep_invariants states one-unit total increase and coordinate monotonicity. sequentialAllocation_guarantees states total n and all three successor inequalities for the executable recursion, with three explicit positive-weight hypotheses and arbitrary n. Statement revision record: initial formalization, no prior statement revised; /spec/feedback.json was absent. The concrete counterexample is proved by decide; remaining theorem proofs are temporary sorry scaffolding for the next proof role. No construction definition contains sorry."
+        }
+      },
+      "verification": {
+        "verification_command": "bash pipeline/verify.sh",
+        "build_and_scans_exit_code": 0,
+        "nontrivial_submission": true,
+        "formal_gate_passed": true,
+        "semantic_review": "pending",
+        "wall_time_seconds": 12.367,
+        "source_files": [
+          "Research/Submission.lean"
+        ],
+        "source_lines": 174,
+        "limitation": "Compilation alone does not establish the original theorem or algorithm. Semantic review is required.",
+        "formal_audit": {
+          "schema_version": 1,
+          "unapproved_axioms": [],
+          "protected_source_failures": [],
+          "candidate_hash": "d1dcd556a467d2b76764865d9c1949424b1fdea861789b45dcf08069184d2954",
+          "passed": true,
+          "changed_declarations": []
+        }
+      },
+      "critic": {
+        "condition": "stateless",
+        "kind": "reviewer",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "medium",
+        "started_unix": 1796085784.8219478,
+        "time_limit_seconds": 240,
+        "api_cost": "unknown",
+        "aristotle_calls": 0,
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_time_seconds": 65.179,
+        "token_usage": {
+          "input_tokens": 205624,
+          "cached_input_tokens": 176640,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 2084,
+          "reasoning_output_tokens": 105
+        },
+        "compiler_command_events": 4,
+        "compiler_attempts_note": "Command events mentioning Lean/build, not individual lemma attempts."
+      },
+      "status": "accepted",
+      "roles": {
+        "planner": {
+          "condition": "stateless",
+          "kind": "planner",
+          "model": "gpt-6.1-sol",
+          "reasoning_effort": "medium",
+          "started_unix": 1796085527.7389975,
+          "time_limit_seconds": 120,
+          "api_cost": "unknown",
+          "aristotle_calls": 0,
+          "exit_code": 0,
+          "timed_out": false,
+          "wall_time_seconds": 46.77,
+          "token_usage": {
+            "input_tokens": 50460,
+            "cached_input_tokens": 45568,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1937,
+            "reasoning_output_tokens": 376
+          },
+          "compiler_command_events": 1,
+          "compiler_attempts_note": "Command events mentioning Lean/build, not individual lemma attempts."
+        },
+        "formalizer": {
+          "condition": "stateless",
+          "kind": "formalizer",
+          "model": "gpt-6.1-sol",
+          "reasoning_effort": "medium",
+          "started_unix": 1796085575.1125753,
+          "time_limit_seconds": 300,
+          "api_cost": "unknown",
+          "aristotle_calls": 0,
+          "exit_code": 0,
+          "timed_out": false,
+          "wall_time_seconds": 109.714,
+          "token_usage": {
+            "input_tokens": 164407,
+            "cached_input_tokens": 157056,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 3715,
+            "reasoning_output_tokens": 227
+          },
+          "compiler_command_events": 3,
+          "compiler_attempts_note": "Command events mentioning Lean/build, not individual lemma attempts."
+        },
+        "prover": {
+          "condition": "stateless",
+          "kind": "prover",
+          "model": "gpt-6.1-sol",
+          "reasoning_effort": "medium",
+          "started_unix": 1796085701.7685611,
+          "time_limit_seconds": 300,
+          "api_cost": "unknown",
+          "aristotle_calls": 0,
+          "exit_code": 0,
+          "timed_out": false,
+          "wall_time_seconds": 61.993,
+          "token_usage": {
+            "input_tokens": 174084,
+            "cached_input_tokens": 137984,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1706,
+            "reasoning_output_tokens": 310
+          },
+          "compiler_command_events": 5,
+          "compiler_attempts_note": "Command events mentioning Lean/build, not individual lemma attempts."
+        },
+        "translator": {
+          "condition": "blind",
+          "kind": "translator",
+          "model": "gpt-6.1-sol",
+          "reasoning_effort": "medium",
+          "started_unix": 1796085850.6486042,
+          "time_limit_seconds": 240,
+          "api_cost": "unknown",
+          "aristotle_calls": 0,
+          "exit_code": 0,
+          "timed_out": false,
+          "wall_time_seconds": 125.897,
+          "token_usage": {
+            "input_tokens": 85715,
+            "cached_input_tokens": 73472,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 5831,
+            "reasoning_output_tokens": 96
+          },
+          "compiler_command_events": 0,
+          "compiler_attempts_note": "Command events mentioning Lean/build, not individual lemma attempts."
+        },
+        "judge": {
+          "condition": "blind",
+          "kind": "judge",
+          "model": "gpt-6.1-sol",
+          "reasoning_effort": "medium",
+          "started_unix": 1796085976.9597394,
+          "time_limit_seconds": 180,
+          "api_cost": "unknown",
+          "aristotle_calls": 0,
+          "exit_code": 0,
+          "timed_out": false,
+          "wall_time_seconds": 55.219,
+          "token_usage": {
+            "input_tokens": 63434,
+            "cached_input_tokens": 46976,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 2286,
+            "reasoning_output_tokens": 155
+          },
+          "compiler_command_events": 0,
+          "compiler_attempts_note": "Command events mentioning Lean/build, not individual lemma attempts."
+        }
+      },
+      "report": {
+        "schema_version": 2,
+        "candidate_hash": "d1dcd556a467d2b76764865d9c1949424b1fdea861789b45dcf08069184d2954",
+        "overall_verdict": "pass",
+        "phase": "final",
+        "lean_implies_source": true,
+        "source_implies_lean": true,
+        "relation": "faithful",
+        "delivery_complete": true,
+        "construction_complete": true,
+        "missing_formal_steps": [],
+        "target_evidence": "The final targets explicitly assert both complete counterexample allocations and the universal total and three coordinate monotonicity conclusions for the defined executable recurrence. Both policies have explicit arithmetic constructions. No final composition, inequality, induction, or linkage remains to be supplied.",
+        "requirements": [
+          {
+            "requirement_id": "counterexample",
+            "requirement": "Exhibit a tie-free 4-to-5 counterexample for the executable largest-remainder rule.",
+            "evidence": "largestRemainder_counterexample explicitly asserts positive exampleWeights=(5,3,1), total weight 9, bases (2,1,0) at both capacities, remainders (2,3,4) at 4 and (7,6,5) at 5, and leftovers 1 and 2. It asserts strict remainder orderings, actual largestRemainder outputs (2,1,1) and (3,2,0), and C=1 then C=0 with strict decrease. All computations refer to the same weights and the implemented rank-based rule. remainderRank counts preceding labels in descending remainder order with A,B,C ties; largestRemainder adds one exactly for ranks below leftover.",
+            "verdict": "pass",
+            "defect_categories": [],
+            "correction": ""
+          },
+          {
+            "requirement_id": "construction",
+            "requirement": "Implement the stated weighted priority repair with the fixed tie order.",
+            "evidence": "priorityGE uses exact integer cross products w_i*(2*g_j+1)>=w_j*(2*g_i+1). selectCustomer compares A against B, then their winner against C, retaining the earlier label on equality. priorityGE_iff explicitly certifies rational comparison equivalence and selectCustomer_correct explicitly certifies maximum priority and earliest-label ties. award increments the selected coordinate, sequentialStep uses this selector, and sequentialAllocation starts at zero and recurses with fixed w. These are explicit executable constructions for arbitrary positive weight triples. quotaBases, quotaRemainders, leftover, remainderRank, and largestRemainder likewise implement the specified current policy. Definitions on zero weights merely extend the requested domain.",
+            "verdict": "pass",
+            "defect_categories": [],
+            "correction": ""
+          },
+          {
+            "requirement_id": "guarantee",
+            "requirement": "Prove exact capacity and customer-by-customer monotonicity on the implemented repair for every capacity and every fixed positive weight triple.",
+            "evidence": "sequentialAllocation_guarantees explicitly quantifies over all natural triples with each weight positive and every natural capacity n. It asserts T(sequentialAllocation(w,n))=n and separately asserts the A, B, and C coordinate inequalities from sequentialAllocation(w,n) to sequentialAllocation(w,n+1). The object is exactly the recurrence applying sequentialStep with fixed w. These are already final conclusions, not merely single-step supporting lemmas, and no capacity bound or additional assumption is imposed.",
+            "verdict": "pass",
+            "defect_categories": [],
+            "correction": ""
+          }
+        ],
+        "assumptions_added": [],
+        "missing_obligations": [],
+        "limitations": []
+      },
+      "direct_report": {
+        "overall_verdict": "pass",
+        "phase": "final",
+        "target_evidence": "Research/Submission.lean:124-143 proves largestRemainder_counterexample for positive weights (5,3,1). Research/Submission.lean:157-172 proves sequentialAllocation_guarantees for every Triple w, each positive coordinate assumption, and every natural n: exact total n and all three coordinate inequalities from n to n+1, on sequentialAllocation defined at lines 88-90. The positivity assumptions are satisfiable and unnecessary for these invariants; there are no circular assumptions. selectCustomer_correct at lines 106-120 links the executable selector to the required rational priority and tie order.",
+        "requirements": [
+          {
+            "requirement_id": "counterexample",
+            "requirement": "Exhibit a tie-free 4-to-5 counterexample for the executable largest-remainder rule.",
+            "evidence": "Research/Submission.lean:37-61 implements natural-number quota floors, modulo remainders, leftovers and decreasing remainder ranks, with A before B before C on ties. largestRemainder_counterexample at lines 124-143 proves positivity of (5,3,1), total weight 9, bases (2,1,0) at both capacities, remainders (2,3,4) at 4 and (7,6,5) at 5, strict orders at both capacities, leftovers 1 and 2, and complete executable allocations (2,1,1) and (3,2,0). Independent Lean evaluation reproduced both allocations; the counterexample theorem has no axioms.",
+            "verdict": "pass",
+            "defect_categories": [],
+            "correction": ""
+          },
+          {
+            "requirement_id": "construction",
+            "requirement": "Implement the stated weighted priority repair with the fixed tie order.",
+            "evidence": "Research/Submission.lean:64-69 defines rational w/(2*g+1) and exact natural cross multiplication. priorityGE_iff at lines 96-102 proves agreement using positive denominators. selectCustomer at lines 75-77 retains A on an A/B tie, then retains the earlier winner on a tie with C. selectCustomer_correct at lines 106-120 proves maximal rational priority and minimal customer index among tied maximizers. award, sequentialStep and sequentialAllocation at lines 79-90 start empty and award exactly one GPU to that selector per step.",
+            "verdict": "pass",
+            "defect_categories": [],
+            "correction": ""
+          },
+          {
+            "requirement_id": "guarantee",
+            "requirement": "Prove exact capacity and customer-by-customer monotonicity on the implemented repair for every capacity and every fixed positive weight triple.",
+            "evidence": "Research/Submission.lean:146-152 proves exact total increment and coordinate monotonicity for sequentialStep itself. sequentialAllocation_guarantees at lines 157-172 quantifies arbitrary natural-coordinate weights with only 0<w.A, 0<w.B and 0<w.C, and arbitrary n. Induction proves total n; the actual recurrence and step lemma establish all three customer inequalities at n+1. The positive weight hypotheses are unused because these structural guarantees also hold for zero weights, which strengthens rather than weakens the result. Offline /evaluation/verification.json and verification.log report a successful build, no placeholders or unapproved axioms; an independent lake env lean Research/Submission.lean run exited 0. Independent axiom inspection found only standard propext, Classical.choice and Quot.sound dependencies for the selector and guarantee.",
+            "verdict": "pass",
+            "defect_categories": [],
+            "correction": ""
+          }
+        ],
+        "assumptions_added": [],
+        "missing_obligations": [],
+        "limitations": []
+      },
+      "roundtrip": {
+        "schema_version": 2,
+        "candidate_hash": "d1dcd556a467d2b76764865d9c1949424b1fdea861789b45dcf08069184d2954",
+        "overall_verdict": "pass",
+        "phase": "final",
+        "lean_implies_source": true,
+        "source_implies_lean": true,
+        "relation": "faithful",
+        "delivery_complete": true,
+        "construction_complete": true,
+        "missing_formal_steps": [],
+        "target_evidence": "The final targets explicitly assert both complete counterexample allocations and the universal total and three coordinate monotonicity conclusions for the defined executable recurrence. Both policies have explicit arithmetic constructions. No final composition, inequality, induction, or linkage remains to be supplied.",
+        "requirements": [
+          {
+            "requirement_id": "counterexample",
+            "requirement": "Exhibit a tie-free 4-to-5 counterexample for the executable largest-remainder rule.",
+            "evidence": "largestRemainder_counterexample explicitly asserts positive exampleWeights=(5,3,1), total weight 9, bases (2,1,0) at both capacities, remainders (2,3,4) at 4 and (7,6,5) at 5, and leftovers 1 and 2. It asserts strict remainder orderings, actual largestRemainder outputs (2,1,1) and (3,2,0), and C=1 then C=0 with strict decrease. All computations refer to the same weights and the implemented rank-based rule. remainderRank counts preceding labels in descending remainder order with A,B,C ties; largestRemainder adds one exactly for ranks below leftover.",
+            "verdict": "pass",
+            "defect_categories": [],
+            "correction": ""
+          },
+          {
+            "requirement_id": "construction",
+            "requirement": "Implement the stated weighted priority repair with the fixed tie order.",
+            "evidence": "priorityGE uses exact integer cross products w_i*(2*g_j+1)>=w_j*(2*g_i+1). selectCustomer compares A against B, then their winner against C, retaining the earlier label on equality. priorityGE_iff explicitly certifies rational comparison equivalence and selectCustomer_correct explicitly certifies maximum priority and earliest-label ties. award increments the selected coordinate, sequentialStep uses this selector, and sequentialAllocation starts at zero and recurses with fixed w. These are explicit executable constructions for arbitrary positive weight triples. quotaBases, quotaRemainders, leftover, remainderRank, and largestRemainder likewise implement the specified current policy. Definitions on zero weights merely extend the requested domain.",
+            "verdict": "pass",
+            "defect_categories": [],
+            "correction": ""
+          },
+          {
+            "requirement_id": "guarantee",
+            "requirement": "Prove exact capacity and customer-by-customer monotonicity on the implemented repair for every capacity and every fixed positive weight triple.",
+            "evidence": "sequentialAllocation_guarantees explicitly quantifies over all natural triples with each weight positive and every natural capacity n. It asserts T(sequentialAllocation(w,n))=n and separately asserts the A, B, and C coordinate inequalities from sequentialAllocation(w,n) to sequentialAllocation(w,n+1). The object is exactly the recurrence applying sequentialStep with fixed w. These are already final conclusions, not merely single-step supporting lemmas, and no capacity bound or additional assumption is imposed.",
+            "verdict": "pass",
+            "defect_categories": [],
+            "correction": ""
+          }
+        ],
+        "assumptions_added": [],
+        "missing_obligations": [],
+        "limitations": []
+      },
+      "number": 1,
+      "wall_time_seconds": 505.07351284900005,
+      "evidence": "stateless/passes/pass-001",
+      "retrieval_record": "unknown"
+    }
+  ],
+  "metrics": {
+    "wall_time_seconds": 505.08215871999994,
+    "passes_used": 1,
+    "first_success_pass": 1,
+    "builder_seconds": 218.477,
+    "critic_seconds": 65.179,
+    "compiler_command_events": 9,
+    "tokens": "unknown",
+    "cost": "unknown",
+    "aristotle_calls": 0,
+    "verification_calls": 1,
+    "critic_calls": 1,
+    "formal_failures": 0,
+    "critic_rejections": 0,
+    "final_source_lines": 174,
+    "builder_tokens": {
+      "input_tokens": 388951,
+      "cached_input_tokens": 340608,
+      "output_tokens": 7358,
+      "reasoning_output_tokens": 913
+    },
+    "critic_tokens": {
+      "input_tokens": 205624,
+      "cached_input_tokens": 176640,
+      "output_tokens": 2084,
+      "reasoning_output_tokens": 105
+    },
+    "roles": {
+      "planner": {
+        "calls": 1,
+        "wall_time_seconds": 46.77,
+        "tokens": {
+          "input_tokens": 50460,
+          "cached_input_tokens": 45568,
+          "output_tokens": 1937,
+          "reasoning_output_tokens": 376
+        }
+      },
+      "formalizer": {
+        "calls": 1,
+        "wall_time_seconds": 109.714,
+        "tokens": {
+          "input_tokens": 164407,
+          "cached_input_tokens": 157056,
+          "output_tokens": 3715,
+          "reasoning_output_tokens": 227
+        }
+      },
+      "prover": {
+        "calls": 1,
+        "wall_time_seconds": 61.993,
+        "tokens": {
+          "input_tokens": 174084,
+          "cached_input_tokens": 137984,
+          "output_tokens": 1706,
+          "reasoning_output_tokens": 310
+        }
+      },
+      "translator": {
+        "calls": 1,
+        "wall_time_seconds": 125.897,
+        "tokens": {
+          "input_tokens": 85715,
+          "cached_input_tokens": 73472,
+          "output_tokens": 5831,
+          "reasoning_output_tokens": 96
+        }
+      },
+      "judge": {
+        "calls": 1,
+        "wall_time_seconds": 55.219,
+        "tokens": {
+          "input_tokens": 63434,
+          "cached_input_tokens": 46976,
+          "output_tokens": 2286,
+          "reasoning_output_tokens": 155
+        }
+      }
+    },
+    "total_model_seconds": 464.77200000000005,
+    "total_model_calls": 6
+  },
+  "reuse": {
+    "approved": false,
+    "reason": "Review and remove target answers before freezing for a future run."
+  },
+  "candidate_lessons": [],
+  "semantic_review_status": "automated-calibration; expert validation pending"
+}

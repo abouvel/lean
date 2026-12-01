@@ -1,0 +1,3 @@
+Formalize /spec/source.txt in Research/Submission.lean. Use kernel-checkable proofs.
+
+Controller budget: pass 1/2; hard builder limit 300 seconds. Original time estimates do not override this limit.

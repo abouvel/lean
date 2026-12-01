@@ -1,0 +1,12 @@
+{
+  "inputs/source.pdf": "ee4efd1290c184537476a440a9be47162545fce71744d22f29b5c7854001d200",
+  "inputs/PROMPT.txt": "c5e8014a53457777b68e45c45ce31ba2cfbba1f35c9b30f7ad27557984e7df83",
+  "inputs/source.txt": "f2f6657d80e5a9c847b499f9561b0f664e8769693e1e2c3b9f9c1c09cf8a094c",
+  "evaluator/Research.lean": "cde6db415a0bb4f48616881e996c74d28d73620487ff087b0c29fb9aad893697",
+  "evaluator/requirements.json": "afd2246e1af880576edbbc2857a8a39e908174c0138996df23618c1abae03eb0",
+  "evaluator/verify.sh": "dc05e34574ee64fdd628f5a14fd3b5d5fbbe09d499f82eb3ce73181ff7d15ef6",
+  "evaluator/lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+  "evaluator/lakefile.toml": "f7a30d07baaa36a9569f8abb86d35e55c74e7f8075a3d33a203217f5efc9a909",
+  "evaluator/REVIEWER.txt": "9db0a11cd1bfba53c9730f85a482fa3fd88dc010c3c036a4e307f5e139a0a1d0",
+  "evaluator/lake-manifest.json": "504c0a3c7e4f543bd5786d646e64d3549e5e8e8a226f0edca597bc684d5b5939"
+}

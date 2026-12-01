@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "strategy": "Formalize both executable policies for three customers in Research/Submission.lean. Use positive natural weights (5,3,1) to exhibit the largest-remainder failure at capacities 4 and 5. Represent sequential weighted allocation as iteration from the zero allocation of an exact-comparison step that increments exactly one coordinate. Prove local step sum and coordinate inequalities, then derive the capacity and monotonicity theorems for that very executable recursion by induction/unfolding. Use ordinary kernel-checkable Lean proofs and reduction for the finite computations; do not replace either policy with a specification-only relation. No feedback file was present when planning. The construction is the explicit largest-remainder counterexample together with the executable sequential allocator; the former refutes the current policy promise and the latter supplies the algorithm to which the universal preservation theorem applies.",
+  "obligations": [
+    {
+      "id": "representation",
+      "description": "Define executable representations of three natural weights and three natural allocation counts with named A, B, C coordinates. State the universal theorem with arbitrary fixed weights satisfying 0 < wA, 0 < wB, 0 < wC and arbitrary natural capacity n; avoid restricting it to the counterexample weights."
+    },
+    {
+      "id": "largest_remainder_policy",
+      "description": "Implement the current policy with W = wA+wB+wC, bases n*wi / W, remainders n*wi % W, and leftover n minus the sum of bases. Rank each customer by decreasing remainder and break equal remainders in order A, B, C. One concrete implementation counts customers that outrank each customer and adds one precisely when its rank is below leftover, giving at most one extra per customer. Keep this definition executable and faithful to the specified ranking."
+    },
+    {
+      "id": "counterexample_arithmetic",
+      "description": "Use weights A=5, B=3, C=1, so W=9 and all weights are positive. At n=4 the bases are (2,1,0), remainders (2,3,4), leftover 1, and order C,B,A. At n=5 the bases are (2,1,0), remainders (7,6,5), leftover 2, and order A,B,C. Prove the remainder triples and their pairwise distinctness at both capacities."
+    },
+    {
+      "id": "counterexample_executable_results",
+      "description": "Prove by kernel-checkable concrete evaluation that the implemented largest-remainder function on (5,3,1) returns the complete allocation (2,1,1) at capacity 4 and (3,2,0) at capacity 5. Explicitly conclude that C decreases from 1 to 0. These equalities must mention the implemented policy, not just independent arithmetic tables."
+    },
+    {
+      "id": "exact_priority_selection",
+      "description": "Implement the proposed step using exact comparisons of wi/(2*gi+1), for example compare i with j by wi*(2*gj+1) >= wj*(2*gi+1). All denominators are positive. Use a priority-preserving tournament: compare A with B using >=, then compare that winner with C using >=; equality retains the earlier customer. Document or prove the connection between cross multiplication and the rational priorities, so selection honors greatest priority and ties A,B,C without floating point."
+    },
+    {
+      "id": "sequential_recursion",
+      "description": "Define the proposed allocation executable at capacity 0 as (0,0,0), and at capacity n+1 as the exact-priority step applied to its allocation at n with the same fixed weights. The step returns the previous triple with exactly the selected coordinate increased by one. Ensure the theorem is about this definition, with no independently postulated allocation sequence."
+    },
+    {
+      "id": "step_invariants",
+      "description": "Establish for every allocation and fixed weights that the executable step increases the sum of the three coordinates by exactly one and that each coordinate of the input is <= its output coordinate. Split the finite selector branches and use natural-number arithmetic. These structural facts may hold without positivity, but retain the requested positive-weight hypotheses in the public theorem."
+    },
+    {
+      "id": "universal_theorem",
+      "description": "Prove for every fixed positive weight triple and natural n that the sum of the three coordinates of the executable sequential allocation at n is n, using the zero case and the step-sum invariant. Prove all three inequalities allocation_i(n) <= allocation_i(n+1) by unfolding its successor equation and applying step monotonicity. Package the total-allocation and no-loss results together or as clearly connected theorems."
+    },
+    {
+      "id": "validation",
+      "description": "Complete Research/Submission.lean within the builder limit using available Lean/mathlib facilities, verify it with the project Lean build, and ensure all claims are kernel-checkable without sorry, admitted axioms, or unchecked computation. Prefer decide, rfl, norm_num, simplification and arithmetic tactics for the small example and branch-local invariants. The concrete weights and both full current-policy allocations must remain visible for replay."
+    }
+  ]
+}

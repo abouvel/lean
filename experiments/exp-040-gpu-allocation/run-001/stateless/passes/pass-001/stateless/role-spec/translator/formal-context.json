@@ -1,0 +1,693 @@
+{
+  "schema_version": 1,
+  "candidate_hash": "d1dcd556a467d2b76764865d9c1949424b1fdea861789b45dcf08069184d2954",
+  "targets": [
+    "Research.GPU.priorityGE_iff",
+    "Research.GPU.selectCustomer_correct",
+    "Research.GPU.largestRemainder_counterexample",
+    "Research.GPU.sequentialStep_invariants",
+    "Research.GPU.sequentialAllocation_guarantees"
+  ],
+  "construction_names": [
+    "Research.GPU.Customer",
+    "Research.GPU.Triple",
+    "Research.GPU.quotaBases",
+    "Research.GPU.quotaRemainders",
+    "Research.GPU.leftover",
+    "Research.GPU.remainderRank",
+    "Research.GPU.largestRemainder",
+    "Research.GPU.priority",
+    "Research.GPU.priorityGE",
+    "Research.GPU.selectCustomer",
+    "Research.GPU.award",
+    "Research.GPU.sequentialStep",
+    "Research.GPU.sequentialAllocation",
+    "Research.GPU.exampleWeights"
+  ],
+  "declarations": [
+    {
+      "body": "",
+      "dependencies": [
+        "Research.GPU.Customer.A",
+        "Research.GPU.Customer.B",
+        "Research.GPU.Customer.C"
+      ],
+      "kind": "inductive",
+      "module": "Research.Submission",
+      "name": "Research.GPU.Customer",
+      "type": "Type"
+    },
+    {
+      "body": "",
+      "dependencies": [
+        "Research.GPU.Customer"
+      ],
+      "kind": "constructor",
+      "module": "Research.Submission",
+      "name": "Research.GPU.Customer.A",
+      "type": "Research.GPU.Customer"
+    },
+    {
+      "body": "",
+      "dependencies": [
+        "Research.GPU.Customer"
+      ],
+      "kind": "constructor",
+      "module": "Research.Submission",
+      "name": "Research.GPU.Customer.B",
+      "type": "Research.GPU.Customer"
+    },
+    {
+      "body": "",
+      "dependencies": [
+        "Research.GPU.Customer"
+      ],
+      "kind": "constructor",
+      "module": "Research.Submission",
+      "name": "Research.GPU.Customer.C",
+      "type": "Research.GPU.Customer"
+    },
+    {
+      "body": "fun {motive} t A B C => Research.GPU.Customer.rec.{u} A B C t",
+      "dependencies": [
+        "Research.GPU.Customer",
+        "Research.GPU.Customer.A",
+        "Research.GPU.Customer.B",
+        "Research.GPU.Customer.C",
+        "Research.GPU.Customer",
+        "Research.GPU.Customer.A",
+        "Research.GPU.Customer.B",
+        "Research.GPU.Customer.C",
+        "Research.GPU.Customer.rec"
+      ],
+      "kind": "definition",
+      "module": "Research.Submission",
+      "name": "Research.GPU.Customer.casesOn",
+      "type": "{motive : Research.GPU.Customer \u2192 Sort u} \u2192\n  (t : Research.GPU.Customer) \u2192\n    motive Research.GPU.Customer.A \u2192 motive Research.GPU.Customer.B \u2192 motive Research.GPU.Customer.C \u2192 motive t"
+    },
+    {
+      "body": "fun x =>\n  match x with\n  | Research.GPU.Customer.A => 0\n  | Research.GPU.Customer.B => 1\n  | Research.GPU.Customer.C => 2",
+      "dependencies": [
+        "Research.GPU.Customer",
+        "Nat",
+        "Research.GPU.Customer",
+        "Research.GPU.instReprCustomer.repr.match_1",
+        "Nat",
+        "Unit",
+        "OfNat.ofNat",
+        "instOfNatNat"
+      ],
+      "kind": "definition",
+      "module": "Research.Submission",
+      "name": "Research.GPU.Customer.index",
+      "type": "Research.GPU.Customer \u2192 Nat"
+    },
+    {
+      "body": "fun w =>\n  And (LT.lt.{0} 0 (Research.GPU.Triple.A w))\n    (And (LT.lt.{0} 0 (Research.GPU.Triple.B w)) (LT.lt.{0} 0 (Research.GPU.Triple.C w)))",
+      "dependencies": [
+        "Research.GPU.Triple",
+        "Research.GPU.Triple",
+        "And",
+        "LT.lt",
+        "Nat",
+        "instLTNat",
+        "OfNat.ofNat",
+        "instOfNatNat",
+        "Research.GPU.Triple.A",
+        "Research.GPU.Triple.B",
+        "Research.GPU.Triple.C"
+      ],
+      "kind": "definition",
+      "module": "Research.Submission",
+      "name": "Research.GPU.PositiveWeights",
+      "type": "Research.GPU.Triple \u2192 Prop"
+    },
+    {
+      "body": "",
+      "dependencies": [
+        "Research.GPU.Triple.mk"
+      ],
+      "kind": "inductive",
+      "module": "Research.Submission",
+      "name": "Research.GPU.Triple",
+      "type": "Type"
+    },
+    {
+      "body": "fun self => self.1",
+      "dependencies": [
+        "Research.GPU.Triple",
+        "Nat",
+        "Research.GPU.Triple"
+      ],
+      "kind": "definition",
+      "module": "Research.Submission",
+      "name": "Research.GPU.Triple.A",
+      "type": "Research.GPU.Triple \u2192 Nat"
+    },
+    {
+      "body": "fun self => self.2",
+      "dependencies": [
+        "Research.GPU.Triple",
+        "Nat",
+        "Research.GPU.Triple"
+      ],
+      "kind": "definition",
+      "module": "Research.Submission",
+      "name": "Research.GPU.Triple.B",
+      "type": "Research.GPU.Triple \u2192 Nat"
+    },
+    {
+      "body": "fun self => self.3",
+      "dependencies": [
+        "Research.GPU.Triple",
+        "Nat",
+        "Research.GPU.Triple"
+      ],
+      "kind": "definition",
+      "module": "Research.Submission",
+      "name": "Research.GPU.Triple.C",
+      "type": "Research.GPU.Triple \u2192 Nat"
+    },
+    {
+      "body": "fun t x =>\n  match x with\n  | Research.GPU.Customer.A => Research.GPU.Triple.A t\n  | Research.GPU.Customer.B => Research.GPU.Triple.B t\n  | Research.GPU.Customer.C => Research.GPU.Triple.C t",
+      "dependencies": [
+        "Research.GPU.Triple",
+        "Research.GPU.Customer",
+        "Nat",
+        "Research.GPU.Triple",
+        "Research.GPU.Customer",
+        "Research.GPU.instReprCustomer.repr.match_1",
+        "Nat",
+        "Unit",
+        "Research.GPU.Triple.A",
+        "Research.GPU.Triple.B",
+        "Research.GPU.Triple.C"
+      ],
+      "kind": "definition",
+      "module": "Research.Submission",
+      "name": "Research.GPU.Triple.get",
+      "type": "Research.GPU.Triple \u2192 Research.GPU.Customer \u2192 Nat"
+    },
+    {
+      "body": "",
+      "dependencies": [
+        "Nat",
+        "Research.GPU.Triple"
+      ],
+      "kind": "constructor",
+      "module": "Research.Submission",
+      "name": "Research.GPU.Triple.mk",
+      "type": "Nat \u2192 Nat \u2192 Nat \u2192 Research.GPU.Triple"
+    },
+    {
+      "body": "fun t =>\n  HAdd.hAdd.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} (Research.GPU.Triple.A t) (Research.GPU.Triple.B t))\n    (Research.GPU.Triple.C t)",
+      "dependencies": [
+        "Research.GPU.Triple",
+        "Nat",
+        "Research.GPU.Triple",
+        "HAdd.hAdd",
+        "Nat",
+        "instHAdd",
+        "instAddNat",
+        "Research.GPU.Triple.A",
+        "Research.GPU.Triple.B",
+        "Research.GPU.Triple.C"
+      ],
+      "kind": "definition",
+      "module": "Research.Submission",
+      "name": "Research.GPU.Triple.total",
+      "type": "Research.GPU.Triple \u2192 Nat"
+    },
+    {
+      "body": "fun g x =>\n  match x with\n  | Research.GPU.Customer.A =>\n    { A := HAdd.hAdd.{0, 0, 0} (Research.GPU.Triple.A g) 1, B := Research.GPU.Triple.B g, C := Research.GPU.Triple.C g }\n  | Research.GPU.Customer.B =>\n    { A := Research.GPU.Triple.A g, B := HAdd.hAdd.{0, 0, 0} (Research.GPU.Triple.B g) 1, C := Research.GPU.Triple.C g }\n  | Research.GPU.Customer.C =>\n    { A := Research.GPU.Triple.A g, B := Research.GPU.Triple.B g, C := HAdd.hAdd.{0, 0, 0} (Research.GPU.Triple.C g) 1 }",
+      "dependencies": [
+        "Research.GPU.Triple",
+        "Research.GPU.Customer",
+        "Research.GPU.Triple",
+        "Research.GPU.Customer",
+        "Research.GPU.instReprCustomer.repr.match_1",
+        "Unit",
+        "Research.GPU.Triple.mk",
+        "HAdd.hAdd",
+        "Nat",
+        "instHAdd",
+        "instAddNat",
+        "Research.GPU.Triple.A",
+        "OfNat.ofNat",
+        "instOfNatNat",
+        "Research.GPU.Triple.B",
+        "Research.GPU.Triple.C"
+      ],
+      "kind": "definition",
+      "module": "Research.Submission",
+      "name": "Research.GPU.award",
+      "type": "Research.GPU.Triple \u2192 Research.GPU.Customer \u2192 Research.GPU.Triple"
+    },
+    {
+      "body": "{ A := 5, B := 3, C := 1 }",
+      "dependencies": [
+        "Research.GPU.Triple",
+        "Research.GPU.Triple.mk",
+        "OfNat.ofNat",
+        "Nat",
+        "instOfNatNat"
+      ],
+      "kind": "definition",
+      "module": "Research.Submission",
+      "name": "Research.GPU.exampleWeights",
+      "type": "Research.GPU.Triple"
+    },
+    {
+      "body": "fun w g i j =>\n  inferInstanceAs.{1}\n    (Decidable\n      (GE.ge.{0}\n        (HMul.hMul.{0, 0, 0} (Research.GPU.Triple.get w i)\n          (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (Research.GPU.Triple.get g j)) 1))\n        (HMul.hMul.{0, 0, 0} (Research.GPU.Triple.get w j)\n          (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (Research.GPU.Triple.get g i)) 1))))",
+      "dependencies": [
+        "Research.GPU.Triple",
+        "Research.GPU.Customer",
+        "Decidable",
+        "Research.GPU.priorityGE",
+        "Research.GPU.Triple",
+        "Research.GPU.Customer",
+        "inferInstanceAs",
+        "Decidable",
+        "GE.ge",
+        "Nat",
+        "instLENat",
+        "HMul.hMul",
+        "instHMul",
+        "instMulNat",
+        "Research.GPU.Triple.get",
+        "HAdd.hAdd",
+        "instHAdd",
+        "instAddNat",
+        "OfNat.ofNat",
+        "instOfNatNat",
+        "Nat.decLe"
+      ],
+      "kind": "definition",
+      "module": "Research.Submission",
+      "name": "Research.GPU.instDecidablePriorityGE",
+      "type": "(w g : Research.GPU.Triple) \u2192 (i j : Research.GPU.Customer) \u2192 Decidable (Research.GPU.priorityGE w g i j)"
+    },
+    {
+      "body": "fun motive x h_1 h_2 h_3 => Research.GPU.Customer.casesOn.{u_1} x (h_1 Unit.unit) (h_2 Unit.unit) (h_3 Unit.unit)",
+      "dependencies": [
+        "Research.GPU.Customer",
+        "Unit",
+        "Research.GPU.Customer.A",
+        "Research.GPU.Customer.B",
+        "Research.GPU.Customer.C",
+        "Research.GPU.Customer",
+        "Unit",
+        "Research.GPU.Customer.A",
+        "Research.GPU.Customer.B",
+        "Research.GPU.Customer.C",
+        "Research.GPU.Customer.casesOn",
+        "Unit.unit"
+      ],
+      "kind": "definition",
+      "module": "Research.Submission",
+      "name": "Research.GPU.instReprCustomer.repr.match_1",
+      "type": "(motive : Research.GPU.Customer \u2192 Sort u_1) \u2192\n  (x : Research.GPU.Customer) \u2192\n    (Unit \u2192 motive Research.GPU.Customer.A) \u2192\n      (Unit \u2192 motive Research.GPU.Customer.B) \u2192 (Unit \u2192 motive Research.GPU.Customer.C) \u2192 motive x"
+    },
+    {
+      "body": "fun w n =>\n  have b := Research.GPU.quotaBases w n;\n  have r := Research.GPU.quotaRemainders w n;\n  have l := Research.GPU.leftover w n;\n  {\n    A :=\n      HAdd.hAdd.{0, 0, 0} (Research.GPU.Triple.A b)\n        (ite.{1} (LT.lt.{0} (Research.GPU.remainderRank r Research.GPU.Customer.A) l) 1 0),\n    B :=\n      HAdd.hAdd.{0, 0, 0} (Research.GPU.Triple.B b)\n        (ite.{1} (LT.lt.{0} (Research.GPU.remainderRank r Research.GPU.Customer.B) l) 1 0),\n    C :=\n      HAdd.hAdd.{0, 0, 0} (Research.GPU.Triple.C b)\n        (ite.{1} (LT.lt.{0} (Research.GPU.remainderRank r Research.GPU.Customer.C) l) 1 0) }",
+      "dependencies": [
+        "Research.GPU.Triple",
+        "Nat",
+        "Research.GPU.Triple",
+        "Nat",
+        "Research.GPU.quotaBases",
+        "Research.GPU.quotaRemainders",
+        "Research.GPU.leftover",
+        "Research.GPU.Triple.mk",
+        "HAdd.hAdd",
+        "instHAdd",
+        "instAddNat",
+        "Research.GPU.Triple.A",
+        "ite",
+        "LT.lt",
+        "instLTNat",
+        "Research.GPU.remainderRank",
+        "Research.GPU.Customer.A",
+        "Nat.decLt",
+        "OfNat.ofNat",
+        "instOfNatNat",
+        "Research.GPU.Triple.B",
+        "Research.GPU.Customer.B",
+        "Research.GPU.Triple.C",
+        "Research.GPU.Customer.C"
+      ],
+      "kind": "definition",
+      "module": "Research.Submission",
+      "name": "Research.GPU.largestRemainder",
+      "type": "Research.GPU.Triple \u2192 Nat \u2192 Research.GPU.Triple"
+    },
+    {
+      "body": "",
+      "dependencies": [
+        "And",
+        "Research.GPU.PositiveWeights",
+        "Research.GPU.exampleWeights",
+        "Eq",
+        "Nat",
+        "Research.GPU.Triple.total",
+        "OfNat.ofNat",
+        "instOfNatNat",
+        "Research.GPU.Triple",
+        "Research.GPU.quotaBases",
+        "Research.GPU.Triple.mk",
+        "Research.GPU.quotaRemainders",
+        "Research.GPU.leftover",
+        "LT.lt",
+        "instLTNat",
+        "Research.GPU.Triple.A",
+        "Research.GPU.Triple.B",
+        "Research.GPU.Triple.C",
+        "Research.GPU.largestRemainder"
+      ],
+      "kind": "theorem",
+      "module": "Research.Submission",
+      "name": "Research.GPU.largestRemainder_counterexample",
+      "type": "And (Research.GPU.PositiveWeights Research.GPU.exampleWeights)\n  (And (Eq.{1} (Research.GPU.Triple.total Research.GPU.exampleWeights) 9)\n    (And (Eq.{1} (Research.GPU.quotaBases Research.GPU.exampleWeights 4) { A := 2, B := 1, C := 0 })\n      (And (Eq.{1} (Research.GPU.quotaBases Research.GPU.exampleWeights 5) { A := 2, B := 1, C := 0 })\n        (And (Eq.{1} (Research.GPU.quotaRemainders Research.GPU.exampleWeights 4) { A := 2, B := 3, C := 4 })\n          (And (Eq.{1} (Research.GPU.quotaRemainders Research.GPU.exampleWeights 5) { A := 7, B := 6, C := 5 })\n            (And (Eq.{1} (Research.GPU.leftover Research.GPU.exampleWeights 4) 1)\n              (And (Eq.{1} (Research.GPU.leftover Research.GPU.exampleWeights 5) 2)\n                (And\n                  (LT.lt.{0} (Research.GPU.Triple.A (Research.GPU.quotaRemainders Research.GPU.exampleWeights 4))\n                    (Research.GPU.Triple.B (Research.GPU.quotaRemainders Research.GPU.exampleWeights 4)))\n                  (And\n                    (LT.lt.{0} (Research.GPU.Triple.B (Research.GPU.quotaRemainders Research.GPU.exampleWeights 4))\n                      (Research.GPU.Triple.C (Research.GPU.quotaRemainders Research.GPU.exampleWeights 4)))\n                    (And\n                      (LT.lt.{0} (Research.GPU.Triple.C (Research.GPU.quotaRemainders Research.GPU.exampleWeights 5))\n                        (Research.GPU.Triple.B (Research.GPU.quotaRemainders Research.GPU.exampleWeights 5)))\n                      (And\n                        (LT.lt.{0} (Research.GPU.Triple.B (Research.GPU.quotaRemainders Research.GPU.exampleWeights 5))\n                          (Research.GPU.Triple.A (Research.GPU.quotaRemainders Research.GPU.exampleWeights 5)))\n                        (And\n                          (Eq.{1} (Research.GPU.largestRemainder Research.GPU.exampleWeights 4)\n                            { A := 2, B := 1, C := 1 })\n                          (And\n                            (Eq.{1} (Research.GPU.largestRemainder Research.GPU.exampleWeights 5)\n                              { A := 3, B := 2, C := 0 })\n                            (And\n                              (Eq.{1}\n                                (Research.GPU.Triple.C (Research.GPU.largestRemainder Research.GPU.exampleWeights 4)) 1)\n                              (And\n                                (Eq.{1}\n                                  (Research.GPU.Triple.C (Research.GPU.largestRemainder Research.GPU.exampleWeights 5))\n                                  0)\n                                (LT.lt.{0}\n                                  (Research.GPU.Triple.C (Research.GPU.largestRemainder Research.GPU.exampleWeights 5))\n                                  (Research.GPU.Triple.C\n                                    (Research.GPU.largestRemainder Research.GPU.exampleWeights 4))))))))))))))))))"
+    },
+    {
+      "body": "fun w n => HSub.hSub.{0, 0, 0} n (Research.GPU.Triple.total (Research.GPU.quotaBases w n))",
+      "dependencies": [
+        "Research.GPU.Triple",
+        "Nat",
+        "Research.GPU.Triple",
+        "Nat",
+        "HSub.hSub",
+        "instHSub",
+        "instSubNat",
+        "Research.GPU.Triple.total",
+        "Research.GPU.quotaBases"
+      ],
+      "kind": "definition",
+      "module": "Research.Submission",
+      "name": "Research.GPU.leftover",
+      "type": "Research.GPU.Triple \u2192 Nat \u2192 Nat"
+    },
+    {
+      "body": "fun w g i =>\n  HDiv.hDiv.{0, 0, 0} (\u2191(Research.GPU.Triple.get w i))\n    (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 \u2191(Research.GPU.Triple.get g i)) 1)",
+      "dependencies": [
+        "Research.GPU.Triple",
+        "Research.GPU.Customer",
+        "Rat",
+        "Research.GPU.Triple",
+        "Research.GPU.Customer",
+        "HDiv.hDiv",
+        "Rat",
+        "instHDiv",
+        "Rat.instDiv",
+        "Nat.cast",
+        "Rat.instNatCast",
+        "Research.GPU.Triple.get",
+        "HAdd.hAdd",
+        "instHAdd",
+        "Rat.instAdd",
+        "HMul.hMul",
+        "instHMul",
+        "Rat.instMul",
+        "OfNat.ofNat",
+        "Rat.instOfNat"
+      ],
+      "kind": "definition",
+      "module": "Research.Submission",
+      "name": "Research.GPU.priority",
+      "type": "Research.GPU.Triple \u2192 Research.GPU.Triple \u2192 Research.GPU.Customer \u2192 Rat"
+    },
+    {
+      "body": "fun w g i j =>\n  GE.ge.{0}\n    (HMul.hMul.{0, 0, 0} (Research.GPU.Triple.get w i)\n      (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (Research.GPU.Triple.get g j)) 1))\n    (HMul.hMul.{0, 0, 0} (Research.GPU.Triple.get w j)\n      (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 (Research.GPU.Triple.get g i)) 1))",
+      "dependencies": [
+        "Research.GPU.Triple",
+        "Research.GPU.Customer",
+        "Research.GPU.Triple",
+        "Research.GPU.Customer",
+        "GE.ge",
+        "Nat",
+        "instLENat",
+        "HMul.hMul",
+        "instHMul",
+        "instMulNat",
+        "Research.GPU.Triple.get",
+        "HAdd.hAdd",
+        "instHAdd",
+        "instAddNat",
+        "OfNat.ofNat",
+        "instOfNatNat"
+      ],
+      "kind": "definition",
+      "module": "Research.Submission",
+      "name": "Research.GPU.priorityGE",
+      "type": "Research.GPU.Triple \u2192 Research.GPU.Triple \u2192 Research.GPU.Customer \u2192 Research.GPU.Customer \u2192 Prop"
+    },
+    {
+      "body": "",
+      "dependencies": [
+        "Research.GPU.Triple",
+        "Research.GPU.Customer",
+        "Iff",
+        "Research.GPU.priorityGE",
+        "LE.le",
+        "Rat",
+        "Rat.instLE",
+        "Research.GPU.priority"
+      ],
+      "kind": "theorem",
+      "module": "Research.Submission",
+      "name": "Research.GPU.priorityGE_iff",
+      "type": "\u2200 (w g : Research.GPU.Triple) (i j : Research.GPU.Customer),\n  Iff (Research.GPU.priorityGE w g i j) (LE.le.{0} (Research.GPU.priority w g j) (Research.GPU.priority w g i))"
+    },
+    {
+      "body": "fun w n =>\n  { A := HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} n (Research.GPU.Triple.A w)) (Research.GPU.Triple.total w),\n    B := HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} n (Research.GPU.Triple.B w)) (Research.GPU.Triple.total w),\n    C := HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} n (Research.GPU.Triple.C w)) (Research.GPU.Triple.total w) }",
+      "dependencies": [
+        "Research.GPU.Triple",
+        "Nat",
+        "Research.GPU.Triple",
+        "Nat",
+        "Research.GPU.Triple.mk",
+        "HDiv.hDiv",
+        "instHDiv",
+        "Nat.instDiv",
+        "HMul.hMul",
+        "instHMul",
+        "instMulNat",
+        "Research.GPU.Triple.A",
+        "Research.GPU.Triple.total",
+        "Research.GPU.Triple.B",
+        "Research.GPU.Triple.C"
+      ],
+      "kind": "definition",
+      "module": "Research.Submission",
+      "name": "Research.GPU.quotaBases",
+      "type": "Research.GPU.Triple \u2192 Nat \u2192 Research.GPU.Triple"
+    },
+    {
+      "body": "fun w n =>\n  { A := HMod.hMod.{0, 0, 0} (HMul.hMul.{0, 0, 0} n (Research.GPU.Triple.A w)) (Research.GPU.Triple.total w),\n    B := HMod.hMod.{0, 0, 0} (HMul.hMul.{0, 0, 0} n (Research.GPU.Triple.B w)) (Research.GPU.Triple.total w),\n    C := HMod.hMod.{0, 0, 0} (HMul.hMul.{0, 0, 0} n (Research.GPU.Triple.C w)) (Research.GPU.Triple.total w) }",
+      "dependencies": [
+        "Research.GPU.Triple",
+        "Nat",
+        "Research.GPU.Triple",
+        "Nat",
+        "Research.GPU.Triple.mk",
+        "HMod.hMod",
+        "instHMod",
+        "Nat.instMod",
+        "HMul.hMul",
+        "instHMul",
+        "instMulNat",
+        "Research.GPU.Triple.A",
+        "Research.GPU.Triple.total",
+        "Research.GPU.Triple.B",
+        "Research.GPU.Triple.C"
+      ],
+      "kind": "definition",
+      "module": "Research.Submission",
+      "name": "Research.GPU.quotaRemainders",
+      "type": "Research.GPU.Triple \u2192 Nat \u2192 Research.GPU.Triple"
+    },
+    {
+      "body": "fun r x =>\n  match x with\n  | Research.GPU.Customer.A =>\n    HAdd.hAdd.{0, 0, 0} (ite.{1} (GT.gt.{0} (Research.GPU.Triple.B r) (Research.GPU.Triple.A r)) 1 0)\n      (ite.{1} (GT.gt.{0} (Research.GPU.Triple.C r) (Research.GPU.Triple.A r)) 1 0)\n  | Research.GPU.Customer.B =>\n    HAdd.hAdd.{0, 0, 0} (ite.{1} (GE.ge.{0} (Research.GPU.Triple.A r) (Research.GPU.Triple.B r)) 1 0)\n      (ite.{1} (GT.gt.{0} (Research.GPU.Triple.C r) (Research.GPU.Triple.B r)) 1 0)\n  | Research.GPU.Customer.C =>\n    HAdd.hAdd.{0, 0, 0} (ite.{1} (GE.ge.{0} (Research.GPU.Triple.A r) (Research.GPU.Triple.C r)) 1 0)\n      (ite.{1} (GE.ge.{0} (Research.GPU.Triple.B r) (Research.GPU.Triple.C r)) 1 0)",
+      "dependencies": [
+        "Research.GPU.Triple",
+        "Research.GPU.Customer",
+        "Nat",
+        "Research.GPU.Triple",
+        "Research.GPU.Customer",
+        "Research.GPU.instReprCustomer.repr.match_1",
+        "Nat",
+        "Unit",
+        "HAdd.hAdd",
+        "instHAdd",
+        "instAddNat",
+        "ite",
+        "GT.gt",
+        "instLTNat",
+        "Research.GPU.Triple.B",
+        "Research.GPU.Triple.A",
+        "Nat.decLt",
+        "OfNat.ofNat",
+        "instOfNatNat",
+        "Research.GPU.Triple.C",
+        "GE.ge",
+        "instLENat",
+        "Nat.decLe"
+      ],
+      "kind": "definition",
+      "module": "Research.Submission",
+      "name": "Research.GPU.remainderRank",
+      "type": "Research.GPU.Triple \u2192 Research.GPU.Customer \u2192 Nat"
+    },
+    {
+      "body": "fun w g =>\n  have first :=\n    ite.{1} (Research.GPU.priorityGE w g Research.GPU.Customer.A Research.GPU.Customer.B) Research.GPU.Customer.A\n      Research.GPU.Customer.B;\n  ite.{1} (Research.GPU.priorityGE w g first Research.GPU.Customer.C) first Research.GPU.Customer.C",
+      "dependencies": [
+        "Research.GPU.Triple",
+        "Research.GPU.Customer",
+        "Research.GPU.Triple",
+        "Research.GPU.Customer",
+        "ite",
+        "Research.GPU.priorityGE",
+        "Research.GPU.Customer.A",
+        "Research.GPU.Customer.B",
+        "Research.GPU.instDecidablePriorityGE",
+        "Research.GPU.Customer.C"
+      ],
+      "kind": "definition",
+      "module": "Research.Submission",
+      "name": "Research.GPU.selectCustomer",
+      "type": "Research.GPU.Triple \u2192 Research.GPU.Triple \u2192 Research.GPU.Customer"
+    },
+    {
+      "body": "",
+      "dependencies": [
+        "Research.GPU.Triple",
+        "And",
+        "Research.GPU.Customer",
+        "LE.le",
+        "Rat",
+        "Rat.instLE",
+        "Research.GPU.priority",
+        "Research.GPU.selectCustomer",
+        "Eq",
+        "Nat",
+        "instLENat",
+        "Research.GPU.Customer.index"
+      ],
+      "kind": "theorem",
+      "module": "Research.Submission",
+      "name": "Research.GPU.selectCustomer_correct",
+      "type": "\u2200 (w g : Research.GPU.Triple),\n  And\n    (\u2200 (i : Research.GPU.Customer),\n      LE.le.{0} (Research.GPU.priority w g i) (Research.GPU.priority w g (Research.GPU.selectCustomer w g)))\n    (\u2200 (i : Research.GPU.Customer),\n      Eq.{1} (Research.GPU.priority w g i) (Research.GPU.priority w g (Research.GPU.selectCustomer w g)) \u2192\n        LE.le.{0} (Research.GPU.Customer.index (Research.GPU.selectCustomer w g)) (Research.GPU.Customer.index i))"
+    },
+    {
+      "body": "fun w x =>\n  Nat.brecOn.{1} x fun x f =>\n    (match (motive := (x : Nat) \u2192 Nat.below.{1} x \u2192 Research.GPU.Triple) x with\n      | 0 => fun x => { A := 0, B := 0, C := 0 }\n      | Nat.succ n => fun x => Research.GPU.sequentialStep w x.1)\n      f",
+      "dependencies": [
+        "Research.GPU.Triple",
+        "Nat",
+        "Research.GPU.Triple",
+        "Nat",
+        "Nat.brecOn",
+        "Nat.below",
+        "Research.GPU.sequentialAllocation.match_1",
+        "Unit",
+        "OfNat.ofNat",
+        "instOfNatNat",
+        "Research.GPU.Triple.mk",
+        "Nat.succ",
+        "Research.GPU.sequentialStep"
+      ],
+      "kind": "definition",
+      "module": "Research.Submission",
+      "name": "Research.GPU.sequentialAllocation",
+      "type": "Research.GPU.Triple \u2192 Nat \u2192 Research.GPU.Triple"
+    },
+    {
+      "body": "fun motive x h_1 h_2 => Nat.casesOn.{u_1} x (h_1 Unit.unit) fun n => h_2 n",
+      "dependencies": [
+        "Nat",
+        "Unit",
+        "OfNat.ofNat",
+        "instOfNatNat",
+        "Nat.succ",
+        "Nat",
+        "Unit",
+        "OfNat.ofNat",
+        "instOfNatNat",
+        "Nat.succ",
+        "Nat.casesOn",
+        "Unit.unit"
+      ],
+      "kind": "definition",
+      "module": "Research.Submission",
+      "name": "Research.GPU.sequentialAllocation.match_1",
+      "type": "(motive : Nat \u2192 Sort u_1) \u2192 (x : Nat) \u2192 (Unit \u2192 motive 0) \u2192 ((n : Nat) \u2192 motive (Nat.succ n)) \u2192 motive x"
+    },
+    {
+      "body": "",
+      "dependencies": [
+        "Research.GPU.Triple",
+        "LT.lt",
+        "Nat",
+        "instLTNat",
+        "OfNat.ofNat",
+        "instOfNatNat",
+        "Research.GPU.Triple.A",
+        "Research.GPU.Triple.B",
+        "Research.GPU.Triple.C",
+        "And",
+        "Eq",
+        "Research.GPU.Triple.total",
+        "Research.GPU.sequentialAllocation",
+        "LE.le",
+        "instLENat",
+        "HAdd.hAdd",
+        "instHAdd",
+        "instAddNat"
+      ],
+      "kind": "theorem",
+      "module": "Research.Submission",
+      "name": "Research.GPU.sequentialAllocation_guarantees",
+      "type": "\u2200 (w : Research.GPU.Triple),\n  LT.lt.{0} 0 (Research.GPU.Triple.A w) \u2192\n    LT.lt.{0} 0 (Research.GPU.Triple.B w) \u2192\n      LT.lt.{0} 0 (Research.GPU.Triple.C w) \u2192\n        \u2200 (n : Nat),\n          And (Eq.{1} (Research.GPU.Triple.total (Research.GPU.sequentialAllocation w n)) n)\n            (And\n              (LE.le.{0} (Research.GPU.Triple.A (Research.GPU.sequentialAllocation w n))\n                (Research.GPU.Triple.A (Research.GPU.sequentialAllocation w (HAdd.hAdd.{0, 0, 0} n 1))))\n              (And\n                (LE.le.{0} (Research.GPU.Triple.B (Research.GPU.sequentialAllocation w n))\n                  (Research.GPU.Triple.B (Research.GPU.sequentialAllocation w (HAdd.hAdd.{0, 0, 0} n 1))))\n                (LE.le.{0} (Research.GPU.Triple.C (Research.GPU.sequentialAllocation w n))\n                  (Research.GPU.Triple.C (Research.GPU.sequentialAllocation w (HAdd.hAdd.{0, 0, 0} n 1))))))"
+    },
+    {
+      "body": "fun w g => Research.GPU.award g (Research.GPU.selectCustomer w g)",
+      "dependencies": [
+        "Research.GPU.Triple",
+        "Research.GPU.Triple",
+        "Research.GPU.award",
+        "Research.GPU.selectCustomer"
+      ],
+      "kind": "definition",
+      "module": "Research.Submission",
+      "name": "Research.GPU.sequentialStep",
+      "type": "Research.GPU.Triple \u2192 Research.GPU.Triple \u2192 Research.GPU.Triple"
+    },
+    {
+      "body": "",
+      "dependencies": [
+        "Research.GPU.Triple",
+        "And",
+        "Eq",
+        "Nat",
+        "Research.GPU.Triple.total",
+        "Research.GPU.sequentialStep",
+        "HAdd.hAdd",
+        "instHAdd",
+        "instAddNat",
+        "OfNat.ofNat",
+        "instOfNatNat",
+        "Research.GPU.Customer",
+        "LE.le",
+        "instLENat",
+        "Research.GPU.Triple.get"
+      ],
+      "kind": "theorem",
+      "module": "Research.Submission",
+      "name": "Research.GPU.sequentialStep_invariants",
+      "type": "\u2200 (w g : Research.GPU.Triple),\n  And\n    (Eq.{1} (Research.GPU.Triple.total (Research.GPU.sequentialStep w g))\n      (HAdd.hAdd.{0, 0, 0} (Research.GPU.Triple.total g) 1))\n    (\u2200 (i : Research.GPU.Customer),\n      LE.le.{0} (Research.GPU.Triple.get g i) (Research.GPU.Triple.get (Research.GPU.sequentialStep w g) i))"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.28.0",
+    "manifest_sha256": "504c0a3c7e4f543bd5786d646e64d3549e5e8e8a226f0edca597bc684d5b5939"
+  }
+}

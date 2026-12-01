@@ -1,0 +1,392 @@
+{
+  "builder": {
+    "condition": "stateless",
+    "kind": "production-pipeline",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "exit_code": 0,
+    "timed_out": false,
+    "api_cost": "unknown",
+    "aristotle_calls": 0,
+    "wall_time_seconds": 218.477,
+    "compiler_command_events": 9,
+    "token_usage": {
+      "input_tokens": 388951,
+      "cached_input_tokens": 340608,
+      "output_tokens": 7358,
+      "reasoning_output_tokens": 913
+    },
+    "roles": {
+      "planner": {
+        "condition": "stateless",
+        "kind": "planner",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "medium",
+        "started_unix": 1796085527.7389975,
+        "time_limit_seconds": 120,
+        "api_cost": "unknown",
+        "aristotle_calls": 0,
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_time_seconds": 46.77,
+        "token_usage": {
+          "input_tokens": 50460,
+          "cached_input_tokens": 45568,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1937,
+          "reasoning_output_tokens": 376
+        },
+        "compiler_command_events": 1,
+        "compiler_attempts_note": "Command events mentioning Lean/build, not individual lemma attempts."
+      },
+      "formalizer": {
+        "condition": "stateless",
+        "kind": "formalizer",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "medium",
+        "started_unix": 1796085575.1125753,
+        "time_limit_seconds": 300,
+        "api_cost": "unknown",
+        "aristotle_calls": 0,
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_time_seconds": 109.714,
+        "token_usage": {
+          "input_tokens": 164407,
+          "cached_input_tokens": 157056,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 3715,
+          "reasoning_output_tokens": 227
+        },
+        "compiler_command_events": 3,
+        "compiler_attempts_note": "Command events mentioning Lean/build, not individual lemma attempts."
+      },
+      "prover": {
+        "condition": "stateless",
+        "kind": "prover",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "medium",
+        "started_unix": 1796085701.7685611,
+        "time_limit_seconds": 300,
+        "api_cost": "unknown",
+        "aristotle_calls": 0,
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_time_seconds": 61.993,
+        "token_usage": {
+          "input_tokens": 174084,
+          "cached_input_tokens": 137984,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1706,
+          "reasoning_output_tokens": 310
+        },
+        "compiler_command_events": 5,
+        "compiler_attempts_note": "Command events mentioning Lean/build, not individual lemma attempts."
+      }
+    },
+    "statement": {
+      "schema_version": 1,
+      "targets": [
+        "Research.GPU.priorityGE_iff",
+        "Research.GPU.selectCustomer_correct",
+        "Research.GPU.largestRemainder_counterexample",
+        "Research.GPU.sequentialStep_invariants",
+        "Research.GPU.sequentialAllocation_guarantees"
+      ],
+      "construction_names": [
+        "Research.GPU.Customer",
+        "Research.GPU.Triple",
+        "Research.GPU.quotaBases",
+        "Research.GPU.quotaRemainders",
+        "Research.GPU.leftover",
+        "Research.GPU.remainderRank",
+        "Research.GPU.largestRemainder",
+        "Research.GPU.priority",
+        "Research.GPU.priorityGE",
+        "Research.GPU.selectCustomer",
+        "Research.GPU.award",
+        "Research.GPU.sequentialStep",
+        "Research.GPU.sequentialAllocation",
+        "Research.GPU.exampleWeights"
+      ],
+      "source_mapping": "Original /spec/source.txt and /spec/source.pdf copied unchanged to Research/source.txt and Research/source.pdf. All definitions and theorem statements are in Research/Submission.lean. largestRemainder implements integer quota bases, decreasing remainder rank, A/B/C ties, and at most one extra per customer. largestRemainder_counterexample proves positive weights (5,3,1), both base/remainder triples, strict remainder orders (hence pairwise distinctness), leftovers, complete allocations (2,1,1) at 4 and (3,2,0) at 5, and C loss from 1 to 0. priorityGE_iff and selectCustomer_correct specify exact rational priority maximization and A/B/C tie order for the executable cross-multiplication tournament. sequentialStep_invariants states one-unit total increase and coordinate monotonicity. sequentialAllocation_guarantees states total n and all three successor inequalities for the executable recursion, with three explicit positive-weight hypotheses and arbitrary n. Statement revision record: initial formalization, no prior statement revised; /spec/feedback.json was absent. The concrete counterexample is proved by decide; remaining theorem proofs are temporary sorry scaffolding for the next proof role. No construction definition contains sorry."
+    }
+  },
+  "verification": {
+    "verification_command": "bash pipeline/verify.sh",
+    "build_and_scans_exit_code": 0,
+    "nontrivial_submission": true,
+    "formal_gate_passed": true,
+    "semantic_review": "pending",
+    "wall_time_seconds": 12.367,
+    "source_files": [
+      "Research/Submission.lean"
+    ],
+    "source_lines": 174,
+    "limitation": "Compilation alone does not establish the original theorem or algorithm. Semantic review is required.",
+    "formal_audit": {
+      "schema_version": 1,
+      "unapproved_axioms": [],
+      "protected_source_failures": [],
+      "candidate_hash": "d1dcd556a467d2b76764865d9c1949424b1fdea861789b45dcf08069184d2954",
+      "passed": true,
+      "changed_declarations": []
+    }
+  },
+  "critic": {
+    "condition": "stateless",
+    "kind": "reviewer",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "started_unix": 1796085784.8219478,
+    "time_limit_seconds": 240,
+    "api_cost": "unknown",
+    "aristotle_calls": 0,
+    "exit_code": 0,
+    "timed_out": false,
+    "wall_time_seconds": 65.179,
+    "token_usage": {
+      "input_tokens": 205624,
+      "cached_input_tokens": 176640,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2084,
+      "reasoning_output_tokens": 105
+    },
+    "compiler_command_events": 4,
+    "compiler_attempts_note": "Command events mentioning Lean/build, not individual lemma attempts."
+  },
+  "status": "accepted",
+  "roles": {
+    "planner": {
+      "condition": "stateless",
+      "kind": "planner",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "medium",
+      "started_unix": 1796085527.7389975,
+      "time_limit_seconds": 120,
+      "api_cost": "unknown",
+      "aristotle_calls": 0,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_time_seconds": 46.77,
+      "token_usage": {
+        "input_tokens": 50460,
+        "cached_input_tokens": 45568,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1937,
+        "reasoning_output_tokens": 376
+      },
+      "compiler_command_events": 1,
+      "compiler_attempts_note": "Command events mentioning Lean/build, not individual lemma attempts."
+    },
+    "formalizer": {
+      "condition": "stateless",
+      "kind": "formalizer",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "medium",
+      "started_unix": 1796085575.1125753,
+      "time_limit_seconds": 300,
+      "api_cost": "unknown",
+      "aristotle_calls": 0,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_time_seconds": 109.714,
+      "token_usage": {
+        "input_tokens": 164407,
+        "cached_input_tokens": 157056,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3715,
+        "reasoning_output_tokens": 227
+      },
+      "compiler_command_events": 3,
+      "compiler_attempts_note": "Command events mentioning Lean/build, not individual lemma attempts."
+    },
+    "prover": {
+      "condition": "stateless",
+      "kind": "prover",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "medium",
+      "started_unix": 1796085701.7685611,
+      "time_limit_seconds": 300,
+      "api_cost": "unknown",
+      "aristotle_calls": 0,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_time_seconds": 61.993,
+      "token_usage": {
+        "input_tokens": 174084,
+        "cached_input_tokens": 137984,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1706,
+        "reasoning_output_tokens": 310
+      },
+      "compiler_command_events": 5,
+      "compiler_attempts_note": "Command events mentioning Lean/build, not individual lemma attempts."
+    },
+    "translator": {
+      "condition": "blind",
+      "kind": "translator",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "medium",
+      "started_unix": 1796085850.6486042,
+      "time_limit_seconds": 240,
+      "api_cost": "unknown",
+      "aristotle_calls": 0,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_time_seconds": 125.897,
+      "token_usage": {
+        "input_tokens": 85715,
+        "cached_input_tokens": 73472,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 5831,
+        "reasoning_output_tokens": 96
+      },
+      "compiler_command_events": 0,
+      "compiler_attempts_note": "Command events mentioning Lean/build, not individual lemma attempts."
+    },
+    "judge": {
+      "condition": "blind",
+      "kind": "judge",
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "medium",
+      "started_unix": 1796085976.9597394,
+      "time_limit_seconds": 180,
+      "api_cost": "unknown",
+      "aristotle_calls": 0,
+      "exit_code": 0,
+      "timed_out": false,
+      "wall_time_seconds": 55.219,
+      "token_usage": {
+        "input_tokens": 63434,
+        "cached_input_tokens": 46976,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2286,
+        "reasoning_output_tokens": 155
+      },
+      "compiler_command_events": 0,
+      "compiler_attempts_note": "Command events mentioning Lean/build, not individual lemma attempts."
+    }
+  },
+  "report": {
+    "schema_version": 2,
+    "candidate_hash": "d1dcd556a467d2b76764865d9c1949424b1fdea861789b45dcf08069184d2954",
+    "overall_verdict": "pass",
+    "phase": "final",
+    "lean_implies_source": true,
+    "source_implies_lean": true,
+    "relation": "faithful",
+    "delivery_complete": true,
+    "construction_complete": true,
+    "missing_formal_steps": [],
+    "target_evidence": "The final targets explicitly assert both complete counterexample allocations and the universal total and three coordinate monotonicity conclusions for the defined executable recurrence. Both policies have explicit arithmetic constructions. No final composition, inequality, induction, or linkage remains to be supplied.",
+    "requirements": [
+      {
+        "requirement_id": "counterexample",
+        "requirement": "Exhibit a tie-free 4-to-5 counterexample for the executable largest-remainder rule.",
+        "evidence": "largestRemainder_counterexample explicitly asserts positive exampleWeights=(5,3,1), total weight 9, bases (2,1,0) at both capacities, remainders (2,3,4) at 4 and (7,6,5) at 5, and leftovers 1 and 2. It asserts strict remainder orderings, actual largestRemainder outputs (2,1,1) and (3,2,0), and C=1 then C=0 with strict decrease. All computations refer to the same weights and the implemented rank-based rule. remainderRank counts preceding labels in descending remainder order with A,B,C ties; largestRemainder adds one exactly for ranks below leftover.",
+        "verdict": "pass",
+        "defect_categories": [],
+        "correction": ""
+      },
+      {
+        "requirement_id": "construction",
+        "requirement": "Implement the stated weighted priority repair with the fixed tie order.",
+        "evidence": "priorityGE uses exact integer cross products w_i*(2*g_j+1)>=w_j*(2*g_i+1). selectCustomer compares A against B, then their winner against C, retaining the earlier label on equality. priorityGE_iff explicitly certifies rational comparison equivalence and selectCustomer_correct explicitly certifies maximum priority and earliest-label ties. award increments the selected coordinate, sequentialStep uses this selector, and sequentialAllocation starts at zero and recurses with fixed w. These are explicit executable constructions for arbitrary positive weight triples. quotaBases, quotaRemainders, leftover, remainderRank, and largestRemainder likewise implement the specified current policy. Definitions on zero weights merely extend the requested domain.",
+        "verdict": "pass",
+        "defect_categories": [],
+        "correction": ""
+      },
+      {
+        "requirement_id": "guarantee",
+        "requirement": "Prove exact capacity and customer-by-customer monotonicity on the implemented repair for every capacity and every fixed positive weight triple.",
+        "evidence": "sequentialAllocation_guarantees explicitly quantifies over all natural triples with each weight positive and every natural capacity n. It asserts T(sequentialAllocation(w,n))=n and separately asserts the A, B, and C coordinate inequalities from sequentialAllocation(w,n) to sequentialAllocation(w,n+1). The object is exactly the recurrence applying sequentialStep with fixed w. These are already final conclusions, not merely single-step supporting lemmas, and no capacity bound or additional assumption is imposed.",
+        "verdict": "pass",
+        "defect_categories": [],
+        "correction": ""
+      }
+    ],
+    "assumptions_added": [],
+    "missing_obligations": [],
+    "limitations": []
+  },
+  "direct_report": {
+    "overall_verdict": "pass",
+    "phase": "final",
+    "target_evidence": "Research/Submission.lean:124-143 proves largestRemainder_counterexample for positive weights (5,3,1). Research/Submission.lean:157-172 proves sequentialAllocation_guarantees for every Triple w, each positive coordinate assumption, and every natural n: exact total n and all three coordinate inequalities from n to n+1, on sequentialAllocation defined at lines 88-90. The positivity assumptions are satisfiable and unnecessary for these invariants; there are no circular assumptions. selectCustomer_correct at lines 106-120 links the executable selector to the required rational priority and tie order.",
+    "requirements": [
+      {
+        "requirement_id": "counterexample",
+        "requirement": "Exhibit a tie-free 4-to-5 counterexample for the executable largest-remainder rule.",
+        "evidence": "Research/Submission.lean:37-61 implements natural-number quota floors, modulo remainders, leftovers and decreasing remainder ranks, with A before B before C on ties. largestRemainder_counterexample at lines 124-143 proves positivity of (5,3,1), total weight 9, bases (2,1,0) at both capacities, remainders (2,3,4) at 4 and (7,6,5) at 5, strict orders at both capacities, leftovers 1 and 2, and complete executable allocations (2,1,1) and (3,2,0). Independent Lean evaluation reproduced both allocations; the counterexample theorem has no axioms.",
+        "verdict": "pass",
+        "defect_categories": [],
+        "correction": ""
+      },
+      {
+        "requirement_id": "construction",
+        "requirement": "Implement the stated weighted priority repair with the fixed tie order.",
+        "evidence": "Research/Submission.lean:64-69 defines rational w/(2*g+1) and exact natural cross multiplication. priorityGE_iff at lines 96-102 proves agreement using positive denominators. selectCustomer at lines 75-77 retains A on an A/B tie, then retains the earlier winner on a tie with C. selectCustomer_correct at lines 106-120 proves maximal rational priority and minimal customer index among tied maximizers. award, sequentialStep and sequentialAllocation at lines 79-90 start empty and award exactly one GPU to that selector per step.",
+        "verdict": "pass",
+        "defect_categories": [],
+        "correction": ""
+      },
+      {
+        "requirement_id": "guarantee",
+        "requirement": "Prove exact capacity and customer-by-customer monotonicity on the implemented repair for every capacity and every fixed positive weight triple.",
+        "evidence": "Research/Submission.lean:146-152 proves exact total increment and coordinate monotonicity for sequentialStep itself. sequentialAllocation_guarantees at lines 157-172 quantifies arbitrary natural-coordinate weights with only 0<w.A, 0<w.B and 0<w.C, and arbitrary n. Induction proves total n; the actual recurrence and step lemma establish all three customer inequalities at n+1. The positive weight hypotheses are unused because these structural guarantees also hold for zero weights, which strengthens rather than weakens the result. Offline /evaluation/verification.json and verification.log report a successful build, no placeholders or unapproved axioms; an independent lake env lean Research/Submission.lean run exited 0. Independent axiom inspection found only standard propext, Classical.choice and Quot.sound dependencies for the selector and guarantee.",
+        "verdict": "pass",
+        "defect_categories": [],
+        "correction": ""
+      }
+    ],
+    "assumptions_added": [],
+    "missing_obligations": [],
+    "limitations": []
+  },
+  "roundtrip": {
+    "schema_version": 2,
+    "candidate_hash": "d1dcd556a467d2b76764865d9c1949424b1fdea861789b45dcf08069184d2954",
+    "overall_verdict": "pass",
+    "phase": "final",
+    "lean_implies_source": true,
+    "source_implies_lean": true,
+    "relation": "faithful",
+    "delivery_complete": true,
+    "construction_complete": true,
+    "missing_formal_steps": [],
+    "target_evidence": "The final targets explicitly assert both complete counterexample allocations and the universal total and three coordinate monotonicity conclusions for the defined executable recurrence. Both policies have explicit arithmetic constructions. No final composition, inequality, induction, or linkage remains to be supplied.",
+    "requirements": [
+      {
+        "requirement_id": "counterexample",
+        "requirement": "Exhibit a tie-free 4-to-5 counterexample for the executable largest-remainder rule.",
+        "evidence": "largestRemainder_counterexample explicitly asserts positive exampleWeights=(5,3,1), total weight 9, bases (2,1,0) at both capacities, remainders (2,3,4) at 4 and (7,6,5) at 5, and leftovers 1 and 2. It asserts strict remainder orderings, actual largestRemainder outputs (2,1,1) and (3,2,0), and C=1 then C=0 with strict decrease. All computations refer to the same weights and the implemented rank-based rule. remainderRank counts preceding labels in descending remainder order with A,B,C ties; largestRemainder adds one exactly for ranks below leftover.",
+        "verdict": "pass",
+        "defect_categories": [],
+        "correction": ""
+      },
+      {
+        "requirement_id": "construction",
+        "requirement": "Implement the stated weighted priority repair with the fixed tie order.",
+        "evidence": "priorityGE uses exact integer cross products w_i*(2*g_j+1)>=w_j*(2*g_i+1). selectCustomer compares A against B, then their winner against C, retaining the earlier label on equality. priorityGE_iff explicitly certifies rational comparison equivalence and selectCustomer_correct explicitly certifies maximum priority and earliest-label ties. award increments the selected coordinate, sequentialStep uses this selector, and sequentialAllocation starts at zero and recurses with fixed w. These are explicit executable constructions for arbitrary positive weight triples. quotaBases, quotaRemainders, leftover, remainderRank, and largestRemainder likewise implement the specified current policy. Definitions on zero weights merely extend the requested domain.",
+        "verdict": "pass",
+        "defect_categories": [],
+        "correction": ""
+      },
+      {
+        "requirement_id": "guarantee",
+        "requirement": "Prove exact capacity and customer-by-customer monotonicity on the implemented repair for every capacity and every fixed positive weight triple.",
+        "evidence": "sequentialAllocation_guarantees explicitly quantifies over all natural triples with each weight positive and every natural capacity n. It asserts T(sequentialAllocation(w,n))=n and separately asserts the A, B, and C coordinate inequalities from sequentialAllocation(w,n) to sequentialAllocation(w,n+1). The object is exactly the recurrence applying sequentialStep with fixed w. These are already final conclusions, not merely single-step supporting lemmas, and no capacity bound or additional assumption is imposed.",
+        "verdict": "pass",
+        "defect_categories": [],
+        "correction": ""
+      }
+    ],
+    "assumptions_added": [],
+    "missing_obligations": [],
+    "limitations": []
+  },
+  "number": 1,
+  "wall_time_seconds": 505.07351284900005,
+  "evidence": "stateless/passes/pass-001"
+}
