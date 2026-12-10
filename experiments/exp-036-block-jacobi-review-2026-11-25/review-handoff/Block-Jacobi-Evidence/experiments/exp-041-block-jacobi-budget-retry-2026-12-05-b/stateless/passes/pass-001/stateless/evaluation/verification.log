@@ -1,0 +1,8 @@
+⚠ [8026/8030] Built Research.Submission (5.0s)
+warning: Research/Submission.lean:199:8: declaration uses `sorry`
+✔ [8027/8030] Built Research.ErrorRecurrence (5.1s)
+✔ [8028/8030] Built Research.SourceAudit (5.8s)
+✔ [8029/8030] Built Research (3.5s)
+Build completed successfully (8030 jobs).
+Research/Submission.lean:225:  sorry
+Verification failed: unresolved proof placeholder found.

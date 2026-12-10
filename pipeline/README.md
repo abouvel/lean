@@ -14,6 +14,10 @@ It reuses the same sequential proof pass inside isolated worker subprocesses,
 with a durable queue, stateless-first scheduling, independent model/build/RAM
 limits, searchable results, and comparisons when each pair finishes.
 
+The [block Jacobi manuscript run](../experiments/exp-036-block-jacobi-review-2026-11-25/manuscript/README.md)
+checks all ten named results in one build and reports each theorem, its transitive
+axioms, and any compiler error that blocks it.
+
 ## Execution order
 
 ```text

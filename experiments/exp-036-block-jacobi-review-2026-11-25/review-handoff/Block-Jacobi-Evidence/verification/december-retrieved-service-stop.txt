@@ -1,0 +1,2 @@
+Service error in the retrieved prover's event stream: account usage limit reached.
+Prover exit code 1. Lean verification had not started.

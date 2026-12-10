@@ -1,0 +1,17 @@
+{
+  "verification_command": "bash pipeline/verify.sh",
+  "build_and_scans_exit_code": 1,
+  "nontrivial_submission": true,
+  "formal_gate_passed": false,
+  "semantic_review": "pending",
+  "wall_time_seconds": 22.734,
+  "source_files": [
+    "Research/Constructions.lean",
+    "Research/ErrorRecurrence.lean",
+    "Research/SourceAudit.lean",
+    "Research/ProofHelpers.lean",
+    "Research/Submission.lean"
+  ],
+  "source_lines": 587,
+  "limitation": "Compilation alone does not establish the original theorem or algorithm. Semantic review is required."
+}

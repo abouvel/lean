@@ -5,7 +5,7 @@ defaultTargets = ["Research"]
 [[lean_lib]]
 name = "Research"
 srcDir = "lean"
-globs = ["Research", "Research.Projects.BlockJacobi"]
+globs = ["Research", "Research.Projects.BlockJacobi.Manuscript"]
 
 [[require]]
 name = "mathlib"

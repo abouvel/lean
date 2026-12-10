@@ -1,0 +1,21 @@
+{
+  "source_head": "cebea0f72d8808dfdc12211b942737b89b3c9022",
+  "proof_source": "The working tree, with exact included proof files bound by SHA256SUMS.",
+  "lean": "leanprover/lean4:v4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "manuscript_sha256": "6e61d2a17d4ffe5ca618a4db312c205ae83bf4902f02aa6b85c880d01bcc4bb1",
+  "proof_fingerprint": "8f3ceea884c1c00171aaed9f9a61958869d54f630c4d100c6f701fdfa908141f",
+  "verification": {
+    "repository": {
+      "build_jobs": 8061,
+      "proved": 30,
+      "ledger": "experiments/exp-036-block-jacobi-review-2026-11-25/manuscript/verified-repository.md"
+    },
+    "standalone": {
+      "build_jobs": 8048,
+      "proved": 30,
+      "ledger": "experiments/exp-036-block-jacobi-review-2026-11-25/manuscript/verified-standalone.md"
+    }
+  },
+  "standalone_root_module": "lean/Research.lean imports Research.Projects.BlockJacobi.Manuscript."
+}

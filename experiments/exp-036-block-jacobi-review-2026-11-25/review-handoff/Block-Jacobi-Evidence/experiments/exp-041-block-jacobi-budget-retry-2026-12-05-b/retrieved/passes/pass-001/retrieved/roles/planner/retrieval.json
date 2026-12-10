@@ -1,0 +1,17 @@
+{
+  "search_queries": [
+    "mixed_precision_update|c_1|eta|Delta.*[dD]|conversion"
+  ],
+  "opened_artifacts": [
+    {
+      "artifact_id": "pilot-general-lean-001",
+      "path": "/memory/general-lean.md"
+    }
+  ],
+  "decisions_influenced": [
+    {
+      "artifact_id": "pilot-general-lean-001",
+      "decision": "Require explicit positivity of 1-eta and 1-alpha before division and rational coefficient normalization; treat generic Lean notes only as proof-engineering guidance."
+    }
+  ]
+}

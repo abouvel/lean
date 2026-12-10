@@ -1,0 +1,116 @@
+✔ [8026/8048] Built Research.Projects.BlockJacobi.Matvec (233s)
+✔ [8027/8048] Built Research.Projects.BlockJacobi.TriangularUpdate (233s)
+✔ [8028/8048] Built Research.Projects.BlockJacobi.Bounds (233s)
+✔ [8029/8048] Built Research.Projects.BlockJacobi (233s)
+✔ [8030/8048] Built Research.Projects.BlockJacobi.RealIteration (234s)
+⚠ [8031/8048] Built Research.Projects.BlockJacobi.CholeskySolve (237s)
+warning: lean/Research/Projects/BlockJacobi/CholeskySolve.lean:145:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: lean/Research/Projects/BlockJacobi/CholeskySolve.lean:272:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: lean/Research/Projects/BlockJacobi/CholeskySolve.lean:285:81: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: lean/Research/Projects/BlockJacobi/CholeskySolve.lean:285:77: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: lean/Research/Projects/BlockJacobi/CholeskySolve.lean:301:60: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: lean/Research/Projects/BlockJacobi/CholeskySolve.lean:344:74: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: lean/Research/Projects/BlockJacobi/CholeskySolve.lean:328:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: lean/Research/Projects/BlockJacobi/CholeskySolve.lean:344:74: 'linarith [heq]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: lean/Research/Projects/BlockJacobi/CholeskySolve.lean:545:28: unused variable `hb`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: lean/Research/Projects/BlockJacobi/CholeskySolve.lean:569:5: unused variable `hA`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: lean/Research/Projects/BlockJacobi/CholeskySolve.lean:605:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [8032/8048] Built Research.Projects.BlockJacobi.TriangularBounds (238s)
+⚠ [8033/8048] Built Research.Projects.BlockJacobi.CholeskyFactor (241s)
+warning: lean/Research/Projects/BlockJacobi/CholeskyFactor.lean:204:6: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: lean/Research/Projects/BlockJacobi/CholeskyFactor.lean:213:6: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: lean/Research/Projects/BlockJacobi/CholeskyFactor.lean:226:56: unused variable `hu`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: lean/Research/Projects/BlockJacobi/CholeskyFactor.lean:341:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: lean/Research/Projects/BlockJacobi/CholeskyFactor.lean:385:10: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: lean/Research/Projects/BlockJacobi/CholeskyFactor.lean:385:10: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: lean/Research/Projects/BlockJacobi/CholeskyFactor.lean:462:26: unused variable `hA_pos`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8034/8048] Built Research.Projects.BlockJacobi.TileSize (35s)
+✔ [8035/8048] Built Research.Projects.BlockJacobi.Precision (40s)
+✔ [8036/8048] Built Research.Projects.BlockJacobi.Resolvent (40s)
+✔ [8037/8048] Built Research.Projects.BlockJacobi.Residual (38s)
+⚠ [8038/8048] Built Research.Projects.BlockJacobi.SequentialDot (43s)
+warning: lean/Research/Projects/BlockJacobi/SequentialDot.lean:140:6: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: lean/Research/Projects/BlockJacobi/SequentialDot.lean:315:5: unused variable `htree`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8039/8048] Built Research.Projects.BlockJacobi.TreeDot (46s)
+warning: lean/Research/Projects/BlockJacobi/TreeDot.lean:123:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: lean/Research/Projects/BlockJacobi/TreeDot.lean:118:32: This simp argument is unused:
+  ReductionTree.leaves
+
+Hint: Omit it from the simp argument list.
+  simp [balancedTree,̵ ̵R̵e̵d̵u̵c̵t̵i̵o̵n̵T̵r̵e̵e̵.̵l̵e̵a̵v̵e̵s̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: lean/Research/Projects/BlockJacobi/TreeDot.lean:151:5: unused variable `hu`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: lean/Research/Projects/BlockJacobi/TreeDot.lean:418:39: unused variable `hn`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: lean/Research/Projects/BlockJacobi/TreeDot.lean:418:52: unused variable `hT`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: lean/Research/Projects/BlockJacobi/TreeDot.lean:426:15: unused variable `hn`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8040/8048] Built Research.Projects.BlockJacobi.BinaryTree (52s)
+warning: lean/Research/Projects/BlockJacobi/BinaryTree.lean:154:27: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: lean/Research/Projects/BlockJacobi/BinaryTree.lean:172:6: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [8041/8048] Built Research.Projects.BlockJacobi.TriangularSolve (47s)
+✔ [8042/8048] Built Research.Projects.BlockJacobi.MixedIteration (12s)
+✔ [8043/8048] Built Research.Projects.BlockJacobi.Componentwise (10s)
+✔ [8044/8048] Built Research.Projects.BlockJacobi.PrecisionLimit (11s)
+✔ [8045/8048] Built Research.Projects.BlockJacobi.CorrectionExample (11s)
+✔ [8046/8048] Built Research.Projects.BlockJacobi.Manuscript (7.2s)
+✔ [8047/8048] Built Research (5.6s)
+Build completed successfully (8048 jobs).
+Verification passed: build succeeds with no proof placeholders or custom axioms.
+
